@@ -1,0 +1,1721 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-Hant" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="google" content="notranslate">
+  <title>陸軍步兵訓練指揮部 士官長正規班「軍事美語」線上刷題</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts: Inter 與 Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            olive: {
+              950: '#141a10',
+              900: '#1e2618',
+              800: '#2a3522',
+              700: '#39482e',
+              600: '#4d613e',
+              100: '#eef2ea',
+              50: '#f7f9f5',
+            },
+            sand: {
+              100: '#f4f2ec',
+              200: '#e8e4d8',
+              300: '#d5cebc',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f4f2ec;
+      background-image: radial-gradient(#d5cebc 0.75px, transparent 0.75px);
+      background-size: 16px 16px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* 自訂捲軸美化 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #b5b0a1;
+      border-radius: 9999px;
+    }
+    .option-card {
+      transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card:active {
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col selection:bg-amber-300 selection:text-olive-950" translate="no">
+
+  <!-- 頂部軍事風格橫幅與控制列 -->
+  <header class="bg-olive-950 text-white shadow-xl border-b-2 border-amber-500/80 sticky top-0 z-30">
+    <div class="max-w-3xl mx-auto px-3.5 py-3 sm:px-5 sm:py-4">
+      <!-- 單位與標題列 -->
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2.5">
+          <!-- 軍徽圖示 -->
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-olive-800 border border-amber-400/50 flex items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L14.8 8.5L22 9.2L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.2L9.2 8.5L12 2Z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-bold tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                陸軍教育訓練暨準則發展指揮部
+              </span>
+              <span id="badge-mode-label" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-olive-800 text-olive-100 border border-olive-700">
+                即時練習模式
+              </span>
+            </div>
+            <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white mt-0.5">
+              士官長正規班「軍事美語」線上刷題
+            </h1>
+          </div>
+        </div>
+      </div>
+
+      <!-- 題數選擇列 (10 / 20 / 30 / 全測 61) -->
+      <div class="grid grid-cols-4 gap-1.5 sm:gap-2 mb-2.5 bg-olive-900/90 p-1.5 rounded-xl border border-olive-800">
+        <button onclick="setQuestionCount(10)" id="btn-count-10" class="count-btn py-1.5 px-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-center">
+          抽測 10 題
+        </button>
+        <button onclick="setQuestionCount(20)" id="btn-count-20" class="count-btn py-1.5 px-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-center">
+          抽測 20 題
+        </button>
+        <button onclick="setQuestionCount(30)" id="btn-count-30" class="count-btn py-1.5 px-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-center">
+          抽測 30 題
+        </button>
+        <button onclick="setQuestionCount('all')" id="btn-count-all" class="count-btn py-1.5 px-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-center">
+          全測 61 題
+        </button>
+      </div>
+
+      <!-- 題庫分類與作答模式切換列 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <!-- 分類篩選 -->
+        <div class="flex items-center bg-olive-900 rounded-lg p-1 border border-olive-800 text-xs">
+          <button onclick="setCategoryFilter('all')" id="cat-all" class="cat-btn px-2.5 py-1 rounded-md font-bold transition-all">
+            全部(61)
+          </button>
+          <button onclick="setCategoryFilter('vocab')" id="cat-vocab" class="cat-btn px-2.5 py-1 rounded-md font-bold transition-all">
+            一、字彙(31)
+          </button>
+          <button onclick="setCategoryFilter('trans')" id="cat-trans" class="cat-btn px-2.5 py-1 rounded-md font-bold transition-all">
+            二、英翻中(30)
+          </button>
+        </div>
+
+        <!-- 即時練習 / 模擬考試 切換 -->
+        <button onclick="toggleFeedbackMode()" id="btn-feedback-toggle" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-olive-800 hover:bg-olive-700 border border-olive-600 text-xs font-bold text-amber-300 transition-all">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+          </svg>
+          <span id="feedback-toggle-text">切換模擬考</span>
+        </button>
+      </div>
+
+      <!-- 狀態列與快捷功能按鈕 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-olive-800/80">
+        <div class="flex items-center gap-2 text-xs sm:text-sm">
+          <span class="bg-olive-900 border border-olive-700 px-2.5 py-1 rounded-lg font-medium text-olive-100">
+            已作答 <strong id="answered-count" class="text-amber-400 font-extrabold">0</strong> / <span id="total-count">20</span> 題
+          </span>
+          <span class="bg-olive-900 border border-olive-700 px-2.5 py-1 rounded-lg font-mono font-bold text-amber-300" id="timer-display">
+            00:00
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button onclick="restartQuiz()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-olive-800 hover:bg-olive-700 active:bg-olive-600 text-emerald-300 border border-emerald-500/30 text-xs font-bold transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            重新抽題
+          </button>
+          <button onclick="shareQuiz()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-olive-950 text-xs font-extrabold shadow transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+            分享同袍
+          </button>
+        </div>
+      </div>
+
+      <!-- 頂部進度條 -->
+      <div class="w-full h-1.5 bg-olive-900 rounded-full overflow-hidden mt-2.5">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-3.5 py-4 sm:px-5 sm:py-6 space-y-5">
+
+    <!-- 成績結算卡片 (交卷後顯示) -->
+    <section id="result-panel" class="hidden bg-white rounded-2xl shadow-lg border-2 border-amber-400 overflow-hidden">
+      <div class="bg-olive-900 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">測驗成績結算</span>
+          <h2 class="text-lg sm:text-xl font-extrabold mt-0.5" id="result-rank-title">戰力評估完成</h2>
+        </div>
+        <div class="text-right">
+          <div class="text-3xl sm:text-4xl font-black text-amber-400 leading-none" id="result-score">0</div>
+          <div class="text-[11px] text-olive-100 mt-1">總分 (滿分100)</div>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4">
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
+            <div class="text-xs font-bold text-emerald-700">答對題數</div>
+            <div class="text-xl font-black text-emerald-600 mt-0.5" id="result-correct">0</div>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-2.5">
+            <div class="text-xs font-bold text-rose-700">答錯題數</div>
+            <div class="text-xl font-black text-rose-600 mt-0.5" id="result-wrong">0</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+            <div class="text-xs font-bold text-slate-600">測驗耗時</div>
+            <div class="text-xl font-black text-slate-800 font-mono mt-0.5" id="result-time">00:00</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button onclick="toggleWrongOnly()" id="btn-wrong-only" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow transition-all">
+            只看錯題檢討
+          </button>
+          <button onclick="retryWrongQuestions()" id="btn-retry-wrong" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-olive-950 font-extrabold text-sm shadow transition-all">
+            錯題重新測驗
+          </button>
+          <button onclick="restartQuiz()" class="w-full sm:w-auto py-2.5 px-4 rounded-xl bg-olive-800 hover:bg-olive-700 text-white font-bold text-sm transition-all">
+            重新抽題再測
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 題號快速跳轉導覽列 (可展開/收合) -->
+    <section class="bg-white/95 backdrop-blur rounded-2xl shadow-sm border border-sand-300 p-3 sm:p-4">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-bold text-olive-800 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          題號快速導覽（點擊可跳至該題）
+        </span>
+        <span class="text-[11px] text-slate-500" id="nav-legend">綠：答對｜紅：答錯｜黃：已選</span>
+      </div>
+      <div id="question-nav-grid" class="grid grid-cols-10 sm:grid-cols-15 gap-1.5 max-h-36 overflow-y-auto pr-1">
+        <!-- 動態產生題號按鈕 -->
+      </div>
+    </section>
+
+    <!-- 題目列表容器 -->
+    <div id="quiz-container" class="space-y-4">
+      <!-- 動態產生題目卡片 -->
+    </div>
+
+    <!-- 底部交卷與操作區 -->
+    <div id="bottom-action-bar" class="pt-2 pb-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+      <button onclick="submitQuiz()" id="btn-submit-quiz" class="w-full sm:w-auto min-w-[240px] py-3.5 px-8 rounded-2xl bg-gradient-to-r from-olive-900 to-olive-800 hover:from-olive-800 hover:to-olive-700 text-amber-300 border-2 border-amber-400/70 font-black text-base shadow-xl transition-all flex items-center justify-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>交卷並查看總成績</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- 輕量提示訊息框 (取代 alert) -->
+  <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-3">
+    <div class="bg-olive-950 text-amber-300 border border-amber-400/60 px-4 py-2.5 rounded-xl shadow-2xl text-sm font-bold flex items-center gap-2 whitespace-nowrap">
+      <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-message">訊息提示</span>
+    </div>
+  </div>
+
+  <!-- 回到頂部浮動按鈕 -->
+  <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="回到頂部" class="fixed bottom-5 right-4 z-20 w-10 h-10 rounded-full bg-olive-900/90 hover:bg-olive-800 text-amber-400 border border-amber-400/40 shadow-lg flex items-center justify-center transition-all">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script>
+    // =========================================================================
+    // 完整軍事美語題庫資料 (共 61 題：一、字彙 31 題 + 二、英翻中 30 題)
+    // =========================================================================
+    const QUESTION_BANK = [
+      // -------------------- 一、字彙（共 31 題，含 28-1 與 28-2） --------------------
+      {
+        id: "V-01",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 1 題",
+        question: "I glanced at my watch and realized _______.",
+        options: {
+          A: "it was that time for class",
+          B: "it that time was for class",
+          C: "that it was time for class",
+          D: "for that time it was class"
+        },
+        answer: "C",
+        translation: "我瞥了一眼手錶，意識到該上課了。",
+        explanation: "realized 後接 that 引導的名詞子句，正確語序為「that + 主詞 (it) + 動詞 (was) + time for class（該是……的時間了）」。"
+      },
+      {
+        id: "V-02",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 2 題",
+        question: "On the first page of a newspaper, we generally find _______.",
+        options: {
+          A: "the want ads",
+          B: "the death notices",
+          C: "the editorial section",
+          D: "the headlines"
+        },
+        answer: "D",
+        translation: "在報紙的第一版（頭版），我們通常會看到頭條新聞。",
+        explanation: "(A) 徵人廣告 (B) 訃聞 (C) 社論版 (D) 頭條新聞（headlines）。頭版最醒目的即為頭條新聞。"
+      },
+      {
+        id: "V-03",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 3 題",
+        question: "They work _______ in the classroom.",
+        options: {
+          A: "good",
+          B: "well",
+          C: "slow",
+          D: "careful"
+        },
+        answer: "B",
+        translation: "他們在教室裡表現得很好（認真學習/工作）。",
+        explanation: "空格需填入副詞來修飾一般動詞 work；(A)(C)(D) 皆為形容詞，只有 (B) well 可作副詞「好地」。"
+      },
+      {
+        id: "V-04",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 4 題",
+        question: "When you are against an idea, you _______.",
+        options: {
+          A: "oppose it",
+          B: "agree with it",
+          C: "don't understand it",
+          D: "are trying it"
+        },
+        answer: "A",
+        translation: "當你反對某個想法時，你就是反對它。",
+        explanation: "be against 意為「反對」，與動詞 oppose（反對）同義。(B) 同意它 (C) 不了解它 (D) 正在嘗試它。"
+      },
+      {
+        id: "V-05",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 5 題",
+        question: "Tom had the chair _______ from the office.",
+        options: {
+          A: "removes",
+          B: "to remove",
+          C: "removing",
+          D: "removed"
+        },
+        answer: "D",
+        translation: "湯姆讓人把椅子從辦公室搬走了。",
+        explanation: "使役動詞句型「have + 受詞 (the chair) + 過去分詞 (removed)」，表示「讓某物被……」（椅子是被搬走的，故用被動過去分詞 removed）。"
+      },
+      {
+        id: "V-06",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 6 題",
+        question: "The class may go on a picnic tomorrow. It _______ on the weather.",
+        options: {
+          A: "determines",
+          B: "waits",
+          C: "depends",
+          D: "relies"
+        },
+        answer: "C",
+        translation: "全班明天可能會去野餐，這取決於天氣。",
+        explanation: "固定片語「depend on...」意為「視……而定、取決於……」。"
+      },
+      {
+        id: "V-07",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 7 題",
+        question: "Frank says that they're _______ English very well now.",
+        options: {
+          A: "can speak",
+          B: "spoke",
+          C: "spoken",
+          D: "speaking"
+        },
+        answer: "D",
+        translation: "法蘭克說他們現在英語講得非常流利。",
+        explanation: "they're = they are，後方接現在分詞 speaking 構成現在進行式（be + V-ing）。"
+      },
+      {
+        id: "V-08",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 8 題",
+        question: "If you are broke, you _______.",
+        options: {
+          A: "are well-trained",
+          B: "should see a doctor",
+          C: "have no money",
+          D: "prefer soft drinks"
+        },
+        answer: "C",
+        translation: "如果你身無分文（破產了），你就是沒有錢。",
+        explanation: "形容詞 broke 在口語中意為「身無分文的、破產的」，即 (C) have no money。(A) 訓練有素 (B) 應該看醫生 (D) 偏愛軟性飲料。"
+      },
+      {
+        id: "V-09",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 9 題",
+        question: "A pharmacist is a _______.",
+        options: {
+          A: "doctor",
+          B: "dentist",
+          C: "farmer",
+          D: "druggist"
+        },
+        answer: "D",
+        translation: "藥劑師就是藥師。",
+        explanation: "pharmacist（藥劑師）與 druggist（藥師/藥商）為同義字。(A) 醫生 (B) 牙醫 (C) 農夫。"
+      },
+      {
+        id: "V-10",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 10 題",
+        question: "She prepares breakfast for _______ and her husband.",
+        options: {
+          A: "himself",
+          B: "hers",
+          C: "she",
+          D: "herself"
+        },
+        answer: "D",
+        translation: "她為她自己和她丈夫準備早餐。",
+        explanation: "主詞為女性單數 She，動作對象包含主詞本人時需用反身代名詞 herself（她自己）。"
+      },
+      {
+        id: "V-11",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 11 題",
+        question: "A thermostat maintains and _______ the room temperature.",
+        options: {
+          A: "regulates",
+          B: "causes",
+          C: "requires",
+          D: "installs"
+        },
+        answer: "A",
+        translation: "恆溫器用來維持並調節室溫。",
+        explanation: "thermostat（恆溫器）的功能是維持並「調節（regulates）」溫度。(B) 引起 (C) 需要 (D) 安裝。"
+      },
+      {
+        id: "V-12",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 12 題",
+        question: "We are going to have a meeting at noon. Can you _______?",
+        options: {
+          A: "make it",
+          B: "do it",
+          C: "succeed it",
+          D: "go it"
+        },
+        answer: "A",
+        translation: "我們中午要開會，你能準時赴約（出席）嗎？",
+        explanation: "片語「make it」在約會或會議語境中意為「準時到達、能夠出席、辦到」。"
+      },
+      {
+        id: "V-13",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 13 題",
+        question: "Only people from the upper _______ of the company were there.",
+        options: {
+          A: "entrance",
+          B: "stage",
+          C: "echelon",
+          D: "place"
+        },
+        answer: "C",
+        translation: "只有公司高層人員在那裡。",
+        explanation: "echelon 意為「階層、梯隊」（軍事中亦指梯隊），upper echelon 指「高層、領導階層」。(A) 入口 (B) 階段/舞台 (D) 地方。"
+      },
+      {
+        id: "V-14",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 14 題",
+        question: "Are there any other boys in Don's family? Yes, he _______.",
+        options: {
+          A: "has two brothers",
+          B: "is the only child",
+          C: "has one sister",
+          D: "has a grandmother"
+        },
+        answer: "A",
+        translation: "唐的家中還有其他男孩嗎？是的，他有兩個兄弟。",
+        explanation: "問句詢問是否還有其他「男孩（other boys）」，肯定回答 Yes 後應接 (A) has two brothers（有兩個兄弟）。"
+      },
+      {
+        id: "V-15",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 15 題",
+        question: "I get paid twice a month. I receive my pay _______.",
+        options: {
+          A: "one time a month",
+          B: "two times a month",
+          C: "once every ten days",
+          D: "every weekend"
+        },
+        answer: "B",
+        translation: "我一個月領兩次薪水。我每月領薪兩次。",
+        explanation: "twice a month（一個月兩次）等同於 (B) two times a month。"
+      },
+      {
+        id: "V-16",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 16 題",
+        question: "They _______ already seen that movie.",
+        options: {
+          A: "were",
+          B: "had",
+          C: "having",
+          D: "are"
+        },
+        answer: "B",
+        translation: "他們已經看過那部電影了。",
+        explanation: "後方有過去分詞 seen，搭配助動詞 had 構成過去完成式「had + already + p.p.」。"
+      },
+      {
+        id: "V-17",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 17 題",
+        question: "When the continent was first discovered, there were vast tracts of unexplored _______.",
+        options: {
+          A: "districts",
+          B: "inhabitants",
+          C: "livestock",
+          D: "wilderness"
+        },
+        answer: "D",
+        translation: "當這塊大陸剛被發現時，有廣大未經探索的荒野。",
+        explanation: "unexplored wilderness 意為「未經探索的荒野」。(A) 行政區 (B) 居民 (C) 牲畜。"
+      },
+      {
+        id: "V-18",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 18 題",
+        question: "The headlines are printed in _______.",
+        options: {
+          A: "ordinary type",
+          B: "small type",
+          C: "large type",
+          D: "little letters"
+        },
+        answer: "C",
+        translation: "頭條新聞是用大號字體印刷的。",
+        explanation: "headlines（頭條標題）為了醒目，都是用大號字體（large type）印刷。"
+      },
+      {
+        id: "V-19",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 19 題",
+        question: "A pharmacist is a _______.",
+        options: {
+          A: "doctor",
+          B: "dentist",
+          C: "farmer",
+          D: "druggist"
+        },
+        answer: "D",
+        translation: "藥劑師就是藥師。",
+        explanation: "原卷重複題：pharmacist（藥劑師）= druggist（藥師）。"
+      },
+      {
+        id: "V-20",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 20 題",
+        question: "Jack gave a definite answer to the question. His answer was _______.",
+        options: {
+          A: "happy",
+          B: "firm",
+          C: "not clear",
+          D: "long"
+        },
+        answer: "B",
+        translation: "傑克對這個問題給了明確的答覆。他的回答很堅定。",
+        explanation: "definite（明確的、肯定的）與 (B) firm（堅定的、確定的）語意最相近。"
+      },
+      {
+        id: "V-21",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 21 題",
+        question: "I don't remember that song, but I _______ have heard it before.",
+        options: {
+          A: "can",
+          B: "will",
+          C: "would",
+          D: "might"
+        },
+        answer: "D",
+        translation: "我不記得那首歌了，但我以前可能聽過。",
+        explanation: "「might + have + p.p.」表示對過去事情的不確定推測，意為「過去可能已經……」。"
+      },
+      {
+        id: "V-22",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 22 題",
+        question: "If a wire has a rubber covering, it is _______.",
+        options: {
+          A: "inoculated",
+          B: "immobile",
+          C: "immaterial",
+          D: "insulated"
+        },
+        answer: "D",
+        translation: "如果電線有橡膠外皮包覆，它就是絕緣的。",
+        explanation: "insulated 意為「絕緣的、隔熱的」。(A) 接種疫苗的 (B) 無法移動的 (C) 無關緊要的。"
+      },
+      {
+        id: "V-23",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 23 題",
+        question: "John saw the accident. The accident _______ by John.",
+        options: {
+          A: "is seen",
+          B: "seeing",
+          C: "had seen",
+          D: "was seen"
+        },
+        answer: "D",
+        translation: "約翰目擊了這場意外。這場意外被約翰目擊了。",
+        explanation: "原句為過去式主動語態（saw），改為被動語態時須維持過去式「was/were + p.p.」，故選 (D) was seen。"
+      },
+      {
+        id: "V-24",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 24 題",
+        question: "I see the girl. Jake _______ also.",
+        options: {
+          A: "see it",
+          B: "sees her",
+          C: "say him",
+          D: "seen me"
+        },
+        answer: "B",
+        translation: "我看到那個女孩，傑克也看到她了。",
+        explanation: "主詞 Jake 為第三人稱單數現在式，動詞須加 s 成為 sees，且代替 the girl 的受格代名詞為 her。"
+      },
+      {
+        id: "V-25",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 25 題",
+        question: "There is nothing but empty space above the atmosphere. This condition can be called _______.",
+        options: {
+          A: "a breeze",
+          B: "atmospheric pressure",
+          C: "air layers",
+          D: "a vacuum"
+        },
+        answer: "D",
+        translation: "大氣層上方除了空無一物的空間外什麼都沒有，這種狀態可稱為真空。",
+        explanation: "empty space（無空氣的空間）稱為 vacuum（真空）。(A) 微風 (B) 大氣壓力 (C) 空氣層。"
+      },
+      {
+        id: "V-26",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 26 題",
+        question: "_______ in one place for such a long time was very uncomfortable.",
+        options: {
+          A: "Sitting",
+          B: "Sat",
+          C: "Sit",
+          D: "For sitting"
+        },
+        answer: "A",
+        translation: "在同一個地方坐這麼久非常不舒服。",
+        explanation: "動詞片語置於句首當作主詞時，必須使用動名詞（V-ing）或不定詞，故選 (A) Sitting。"
+      },
+      {
+        id: "V-27",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 27 題",
+        question: "The recurrent bad weather does not _______ well for the timely completion of the stadium.",
+        options: {
+          A: "predict",
+          B: "prognosticate",
+          C: "augur",
+          D: "foretell"
+        },
+        answer: "C",
+        translation: "反覆出現的惡劣天氣對體育場如期完工來說並不是好兆頭。",
+        explanation: "固定搭配「augur well/ill for...」意為「對……來說是個好／壞兆頭」，其餘選項不與 well 連用。"
+      },
+      {
+        id: "V-28-1",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 28-1 題",
+        question: "At noon the sun is directly _______ our heads.",
+        options: {
+          A: "by",
+          B: "under",
+          C: "over",
+          D: "before"
+        },
+        answer: "C",
+        translation: "正午時分，太陽就在我們的頭頂正上方。",
+        explanation: "directly over our heads 意為「在我們頭頂正上方」。"
+      },
+      {
+        id: "V-28-2",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 28-2 題",
+        question: "I am tired _______ reading. Let's go for a walk.",
+        options: {
+          A: "to",
+          B: "of",
+          C: "by",
+          D: "for"
+        },
+        answer: "B",
+        translation: "我看書看膩（看累）了，我們去散步吧。",
+        explanation: "固定片語「be tired of + V-ing/N」意為「對……感到厭倦、看膩了」。"
+      },
+      {
+        id: "V-29",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 29 題",
+        question: "Most of our woodlands are natural forests. They are _______.",
+        options: {
+          A: "not very dark",
+          B: "not planted by man",
+          C: "campgrounds",
+          D: "cultivated"
+        },
+        answer: "B",
+        translation: "我們大部分的林地都是天然森林，它們不是人工種植的。",
+        explanation: "natural forests（天然林）意指非人為栽種的（not planted by man）。(D) cultivated 為「人工栽培的」。"
+      },
+      {
+        id: "V-30",
+        category: "vocab",
+        categoryLabel: "一、字彙",
+        origNum: "第 30 題",
+        question: "When you are against an idea, you _______.",
+        options: {
+          A: "oppose it",
+          B: "agree with it",
+          C: "don't understand it",
+          D: "are trying it"
+        },
+        answer: "A",
+        translation: "當你反對某個想法時，你就是反對它。",
+        explanation: "原卷重複題：be against（反對）= oppose（反對）。"
+      },
+
+      // -------------------- 二、英翻中（共 30 題） --------------------
+      {
+        id: "T-01",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 1 題",
+        question: "「CCIR」(Commander's Critical Information Requirement)?",
+        options: {
+          A: "指揮所",
+          B: "友軍重要情報",
+          C: "友軍情報需求",
+          D: "指揮官重要情報需求"
+        },
+        answer: "D",
+        translation: "CCIR（指揮官重要情報需求），包含 PIR（優先情報需求）與 EEFI（友軍重要情報）。",
+        explanation: "Commander's（指揮官的）Critical（關鍵/重要的）Information（情報）Requirement（需求）。"
+      },
+      {
+        id: "T-02",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 2 題",
+        question: "「AO」(Area of Operations) 中文翻譯為何？",
+        options: {
+          A: "偵察地區",
+          B: "後勤地區",
+          C: "作戰地區",
+          D: "收容地區"
+        },
+        answer: "C",
+        translation: "AO 即為「作戰地區」（Area of Operations）。",
+        explanation: "Area（地區）of Operations（作戰），指執行軍事作戰任務所劃定的地理區域。"
+      },
+      {
+        id: "T-03",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 3 題",
+        question: "「JOCC」(Joint Operations Command Center)?",
+        options: {
+          A: "空軍作戰指揮部",
+          B: "國軍聯合作戰指揮中心",
+          C: "聯合作戰指揮部",
+          D: "國防部參謀本部"
+        },
+        answer: "B",
+        translation: "JOCC 為「國軍聯合作戰指揮中心」（Joint Operations Command Center）。",
+        explanation: "Joint（聯合）Operations（作戰）Command（指揮）Center（中心），俗稱衡山指揮所聯戰中心。"
+      },
+      {
+        id: "T-04",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 4 題",
+        question: "「JAOC」(Joint Air Operation Command)?",
+        options: {
+          A: "空軍作戰指揮部",
+          B: "國軍聯合作戰指揮中心",
+          C: "空軍戰情中心",
+          D: "聯合作戰指揮部"
+        },
+        answer: "A",
+        translation: "JAOC 為「空軍作戰指揮部」（Joint Air Operation Command）。",
+        explanation: "Joint Air Operation Command 對應我國「空軍作戰指揮部」。"
+      },
+      {
+        id: "T-05",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 5 題",
+        question: "「ECOA」(Enemy Course of Action)?",
+        options: {
+          A: "敵軍可能行動",
+          B: "最佳行動方案",
+          C: "敵接近路線",
+          D: "假想敵訓練"
+        },
+        answer: "A",
+        translation: "ECOA 為「敵軍可能行動」（Enemy Course of Action）。",
+        explanation: "Enemy（敵軍）Course of Action（行動方案/可能行動），為戰場情報準備（IPB）之重要產出。"
+      },
+      {
+        id: "T-06",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 6 題",
+        question: "「NCO」(Non-Commissioned Officer)?",
+        options: {
+          A: "士官",
+          B: "軍官",
+          C: "上士",
+          D: "士官長"
+        },
+        answer: "A",
+        translation: "NCO 為「士官」（Non-Commissioned Officer）。",
+        explanation: "Non-Commissioned Officer（非委任軍官，即士官），為部隊骨幹與基層領導者。"
+      },
+      {
+        id: "T-07",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 7 題",
+        question: "「HKX」(Han Kuang Exercise)?",
+        options: {
+          A: "漢光演習",
+          B: "漢光參謀訓練",
+          C: "漢光兵推",
+          D: "漢光實兵"
+        },
+        answer: "A",
+        translation: "HKX 為「漢光演習」（Han Kuang Exercise）。",
+        explanation: "Han Kuang（漢光）Exercise（演習），為國軍年度最高層級三軍聯合作戰演習。"
+      },
+      {
+        id: "T-08",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 8 題",
+        question: "「HPT」(High-Payoff Target)?",
+        options: {
+          A: "高價值目標",
+          B: "高效益目標",
+          C: "高威脅目標",
+          D: "優先摧毀目標"
+        },
+        answer: "B",
+        translation: "HPT 為「高效益目標」（High-Payoff Target）。",
+        explanation: "High-Payoff（高效益/高報酬）Target（目標），指摧毀後能對我方任務達成產生最大效益之敵方目標。"
+      },
+      {
+        id: "T-09",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 9 題",
+        question: "「HVT」(High-Value Target)?",
+        options: {
+          A: "高價值目標",
+          B: "高效益目標",
+          C: "高威脅目標",
+          D: "優先摧毀目標"
+        },
+        answer: "A",
+        translation: "HVT 為「高價值目標」（High-Value Target）。",
+        explanation: "High-Value（高價值）Target（目標），指敵軍指揮官完成其任務所不可或缺之關鍵資產或目標。"
+      },
+      {
+        id: "T-10",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 10 題",
+        question: "「ROE」(Rule of Engagement)?",
+        options: {
+          A: "接戰規則",
+          B: "任務清單",
+          C: "作戰程序",
+          D: "訓測講習"
+        },
+        answer: "A",
+        translation: "ROE 為「接戰規則」（Rule of Engagement）。",
+        explanation: "Rule（規則）of Engagement（交戰/接戰），規範部隊何時、何地及如何使用武力接戰。"
+      },
+      {
+        id: "T-11",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 11 題",
+        question: "「CTC2.0」(Combined Training Center 2.0)?",
+        options: {
+          A: "聯合作戰計畫",
+          B: "新式基地訓測模式2.0",
+          C: "國家撥交權",
+          D: "新式戰備訓練模式"
+        },
+        answer: "B",
+        translation: "CTC2.0 為「新式基地訓測模式2.0」（Combined Training Center 2.0）。",
+        explanation: "Combined Training Center（兵科/聯兵基地訓練中心）2.0，對應新式基地訓測模式 2.0。"
+      },
+      {
+        id: "T-12",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 12 題",
+        question: "「TRM2.0」(Field Training Model 2.0)?",
+        options: {
+          A: "聯合作戰計畫",
+          B: "新式基地訓測模式2.0",
+          C: "國家撥交權",
+          D: "新式戰備訓練模式"
+        },
+        answer: "D",
+        translation: "TRM2.0 為「新式戰備訓練模式」（Field Training Model 2.0）。",
+        explanation: "TRM 2.0 為國軍「新式戰備訓練模式」（Training Readiness Model / Field Training Model 2.0）。"
+      },
+      {
+        id: "T-13",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 13 題",
+        question: "「NAI」(Named Area of Interest)?",
+        options: {
+          A: "指定偵察區",
+          B: "利害目標區",
+          C: "作戰地區",
+          D: "情報責任區"
+        },
+        answer: "A",
+        translation: "NAI 為「指定偵察區」（Named Area of Interest）。",
+        explanation: "Named Area of Interest（指定偵察區），指為證實或否定敵軍特定行動方案而實施偵察監視之地理區域。"
+      },
+      {
+        id: "T-14",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 14 題",
+        question: "「KT」(Key Terrain)?",
+        options: {
+          A: "觀測與射擊",
+          B: "地形要點",
+          C: "障礙",
+          D: "接近路線"
+        },
+        answer: "B",
+        translation: "KT 為「地形要點」（Key Terrain）。",
+        explanation: "Key（關鍵/要點）Terrain（地形），指佔領或控制該處能對作戰雙方任一方產生顯著優勢之地點（OCOKA 要素之一）。"
+      },
+      {
+        id: "T-15",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 15 題",
+        question: "「PIR」(Prioity Intelligence Requiremet)?",
+        options: {
+          A: "友軍情報需求",
+          B: "指揮官重要情報需求",
+          C: "優先情報需求",
+          D: "指揮所情報需求"
+        },
+        answer: "C",
+        translation: "PIR 為「優先情報需求」（Priority Intelligence Requirement）。",
+        explanation: "Priority（優先）Intelligence（情報）Requirement（需求），是指揮官為下達決心所急需掌握之敵情與戰場環境情報。"
+      },
+      {
+        id: "T-16",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 16 題",
+        question: "「EEFI」(Essential Element of Friendly Information)?",
+        options: {
+          A: "指揮所情報需求",
+          B: "友軍重要情報",
+          C: "友軍情報需求",
+          D: "指揮官重要情報需求"
+        },
+        answer: "B",
+        translation: "EEFI 為「友軍重要情報」（Essential Element of Friendly Information）。",
+        explanation: "Essential Element of Friendly Information（友軍重要情報），指必須保密以防敵軍獲知我軍意圖或弱點之關鍵資訊。"
+      },
+      {
+        id: "T-17",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 17 題",
+        question: "「PL」(Phase Line)?",
+        options: {
+          A: "攻擊發起線",
+          B: "敵我接觸線即為攻擊發起線",
+          C: "統制線",
+          D: "防禦陣地前緣"
+        },
+        answer: "C",
+        translation: "PL 為「統制線」（Phase Line）。",
+        explanation: "Phase Line（統制線），利用明顯地形特徵所劃設之線條，用以管制與協調部隊機動進度。"
+      },
+      {
+        id: "T-18",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 18 題",
+        question: "「LD/LC」(The Line of Departure is the Line of Contact)?",
+        options: {
+          A: "攻擊發起線",
+          B: "敵我接觸線即為攻擊發起線",
+          C: "統制線",
+          D: "防禦陣地前緣"
+        },
+        answer: "B",
+        translation: "LD/LC 為「敵我接觸線即為攻擊發起線」（The Line of Departure is the Line of Contact）。",
+        explanation: "Line of Departure（攻擊發起線，LD）與 Line of Contact（敵我接觸線，LC）重合時，簡稱 LD/LC。"
+      },
+      {
+        id: "T-19",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 19 題",
+        question: "「NFL」(No Fires Line)?",
+        options: {
+          A: "禁射線",
+          B: "統制線",
+          C: "敵我接觸線即為攻擊發起線",
+          D: "防禦陣地前緣"
+        },
+        answer: "A",
+        translation: "NFL 為「禁射線」（No Fires Line）。",
+        explanation: "No Fires Line（禁射線），未經核准不得向該線以內實施火力射擊之火力協調管制線。"
+      },
+      {
+        id: "T-20",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 20 題",
+        question: "「TLP」(Troop Leading Procedure)?",
+        options: {
+          A: "部隊指揮程序",
+          B: "軍事決策程序",
+          C: "指揮所演習",
+          D: "戰場情報準備"
+        },
+        answer: "A",
+        translation: "TLP 為「部隊指揮程序」（Troop Leading Procedure）。",
+        explanation: "Troop Leading Procedure（部隊指揮程序，共八步驟），適用於連級（含）以下無參謀編組之基層部隊指揮官。"
+      },
+      {
+        id: "T-21",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 21 題",
+        question: "「IPB」(Intelligence Preparation Battlefield)?",
+        options: {
+          A: "部隊指揮程序",
+          B: "軍事決策程序",
+          C: "指揮所演習",
+          D: "戰場情報準備"
+        },
+        answer: "D",
+        translation: "IPB 為「戰場情報準備」（Intelligence Preparation of the Battlefield）。",
+        explanation: "Intelligence（情報）Preparation（準備）Battlefield（戰場），係有系統地分析敵情、天候與地形之持續性程序。"
+      },
+      {
+        id: "T-22",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 22 題",
+        question: "「MDMP」(Military Decision Making Process)?",
+        options: {
+          A: "部隊指揮程序",
+          B: "軍事決策程序",
+          C: "指揮所演習",
+          D: "戰場情報準備"
+        },
+        answer: "B",
+        translation: "MDMP 為「軍事決策程序」（Military Decision Making Process）。",
+        explanation: "Military Decision Making Process（軍事決策程序，共七步驟），適用於營級（含）以上設有參謀編組之指揮部。"
+      },
+      {
+        id: "T-23",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 23 題",
+        question: "「UAS」(Unmanned Ariel System)?",
+        options: {
+          A: "無人飛行系統",
+          B: "海馬士",
+          C: "無人機",
+          D: "反制無人飛行系統"
+        },
+        answer: "A",
+        translation: "UAS 為「無人飛行系統」（Unmanned Aerial System）。",
+        explanation: "Unmanned（無人）Aerial（空中/飛行）System（系統），包含無人載具本體、地面導控站與資料鏈路。"
+      },
+      {
+        id: "T-24",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 24 題",
+        question: "(Staff Sergeant)?",
+        options: {
+          A: "士兵",
+          B: "軍官",
+          C: "上士",
+          D: "士官長"
+        },
+        answer: "C",
+        translation: "Staff Sergeant 為「上士」。",
+        explanation: "軍階對照：Sergeant（中士）、Staff Sergeant（上士）、Sergeant Major / Master Sergeant（士官長）。"
+      },
+      {
+        id: "T-25",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 25 題",
+        question: "(Company)?",
+        options: {
+          A: "班",
+          B: "排",
+          C: "連",
+          D: "營"
+        },
+        answer: "C",
+        translation: "Company 為「連」。",
+        explanation: "部隊編制階層由小至大：Squad（班）→ Platoon（排）→ Company（連）→ Battalion（營）。"
+      },
+      {
+        id: "T-26",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 26 題",
+        question: "(Platoon)?",
+        options: {
+          A: "班",
+          B: "排",
+          C: "連",
+          D: "營"
+        },
+        answer: "B",
+        translation: "Platoon 為「排」。",
+        explanation: "Platoon 為「排」級單位，由若干個班（Squad）組成。"
+      },
+      {
+        id: "T-27",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 27 題",
+        question: "(Squad)?",
+        options: {
+          A: "班",
+          B: "排",
+          C: "連",
+          D: "營"
+        },
+        answer: "A",
+        translation: "Squad 為「班」。",
+        explanation: "Squad 為基層戰鬥單位「班」。"
+      },
+      {
+        id: "T-28",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 28 題",
+        question: "「TTP」(Tactics Techniques Procedures)?",
+        options: {
+          A: "無人飛行系統",
+          B: "戰術戰技及程序",
+          C: "無人機",
+          D: "反制無人機"
+        },
+        answer: "B",
+        translation: "TTP 為「戰術戰技及程序」（Tactics, Techniques, and Procedures）。",
+        explanation: "Tactics（戰術）、Techniques（戰技）、Procedures（程序），指部隊執行特定任務之標準作戰方法與步驟。"
+      },
+      {
+        id: "T-29",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 29 題",
+        question: "「FSCL」(Fire Support Coordination Line)?",
+        options: {
+          A: "火力支援協調線",
+          B: "（原卷空白）",
+          C: "前進限制線",
+          D: "我軍部署前緣"
+        },
+        answer: "A",
+        translation: "FSCL 為「火力支援協調線」（Fire Support Coordination Line）。",
+        explanation: "Fire Support（火力支援）Coordination（協調）Line（線），用以協調地面部隊與空中/遠程火力支援之管制線。"
+      },
+      {
+        id: "T-30",
+        category: "trans",
+        categoryLabel: "二、英翻中",
+        origNum: "第 30 題",
+        question: "「NVG」(Night Vision Goggle)?",
+        options: {
+          A: "夜視鏡",
+          B: "前進觀測官",
+          C: "夜間戰鬥",
+          D: "護目鏡"
+        },
+        answer: "A",
+        translation: "NVG 為「夜視鏡」（Night Vision Goggle）。",
+        explanation: "Night（夜間）Vision（視覺/視力）Goggle（護目鏡/鏡具），即單兵或飛行員配戴之夜視鏡。"
+      }
+    ];
+
+    // =========================================================================
+    // 應用程式狀態管理
+    // =========================================================================
+    let state = {
+      questionCount: 20,       // 預設抽測 20 題 (可選 10, 20, 30, 'all')
+      categoryFilter: 'all',   // 'all' | 'vocab' | 'trans'
+      instantFeedback: true,   // true = 即時練習模式, false = 模擬考試模式
+      currentQuestions: [],    // 本次抽出的題目陣列
+      userAnswers: {},         // { [index]: 'A' | 'B' | 'C' | 'D' }
+      isSubmitted: false,      // 是否已交卷
+      showWrongOnly: false,    // 交卷後是否只顯示錯題
+      secondsElapsed: 0,       // 計時秒數
+      timerInterval: null
+    };
+
+    // =========================================================================
+    // 初始化與核心邏輯
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateControlUI();
+      startNewQuiz();
+    });
+
+    // 洗牌演算法 (Fisher-Yates)
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // 切換抽題數量 (10, 20, 30, 'all')
+    function setQuestionCount(count) {
+      state.questionCount = count;
+      updateControlUI();
+      startNewQuiz();
+    }
+
+    // 切換分類篩選 ('all', 'vocab', 'trans')
+    function setCategoryFilter(cat) {
+      state.categoryFilter = cat;
+      updateControlUI();
+      startNewQuiz();
+    }
+
+    // 切換即時練習 / 模擬考模式
+    function toggleFeedbackMode() {
+      state.instantFeedback = !state.instantFeedback;
+      updateControlUI();
+      renderQuiz();
+      renderNavGrid();
+      showToast(state.instantFeedback ? '已切換為「即時練習模式」' : '已切換為「模擬考試模式」');
+    }
+
+    // 更新頂部按鈕樣式狀態
+    function updateControlUI() {
+      // 題數按鈕
+      const counts = [10, 20, 30, 'all'];
+      counts.forEach(c => {
+        const btn = document.getElementById(`btn-count-${c}`);
+        if (!btn) return;
+        if (state.questionCount === c) {
+          btn.className = 'count-btn py-1.5 px-2 rounded-lg text-xs sm:text-sm font-black transition-all text-center bg-amber-400 text-olive-950 shadow';
+        } else {
+          btn.className = 'count-btn py-1.5 px-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-center text-olive-100 hover:bg-olive-800';
+        }
+      });
+
+      // 分類按鈕
+      const cats = ['all', 'vocab', 'trans'];
+      cats.forEach(cat => {
+        const btn = document.getElementById(`cat-${cat}`);
+        if (!btn) return;
+        if (state.categoryFilter === cat) {
+          btn.className = 'cat-btn px-2.5 py-1 rounded-md font-extrabold transition-all bg-olive-700 text-amber-300 shadow-sm';
+        } else {
+          btn.className = 'cat-btn px-2.5 py-1 rounded-md font-semibold transition-all text-olive-100/80 hover:text-white';
+        }
+      });
+
+      // 模式標籤與切換鈕文字
+      const modeLabel = document.getElementById('badge-mode-label');
+      const toggleText = document.getElementById('feedback-toggle-text');
+      if (state.instantFeedback) {
+        modeLabel.textContent = '即時練習模式';
+        modeLabel.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+        toggleText.textContent = '切換模擬考';
+      } else {
+        modeLabel.textContent = '模擬考試模式';
+        modeLabel.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-400/30';
+        toggleText.textContent = '切換即時練習';
+      }
+    }
+
+    // 開始新測驗
+    function startNewQuiz(customQuestionList = null) {
+      stopTimer();
+      state.userAnswers = {};
+      state.isSubmitted = false;
+      state.showWrongOnly = false;
+      state.secondsElapsed = 0;
+
+      if (customQuestionList) {
+        state.currentQuestions = shuffleArray(customQuestionList);
+      } else {
+        // 依分類篩選題庫
+        let pool = QUESTION_BANK;
+        if (state.categoryFilter !== 'all') {
+          pool = QUESTION_BANK.filter(q => q.category === state.categoryFilter);
+        }
+
+        if (state.questionCount === 'all') {
+          // 全測依照原題庫順序出題，方便對照題本
+          state.currentQuestions = [...pool];
+        } else {
+          const targetLen = Math.min(state.questionCount, pool.length);
+          state.currentQuestions = shuffleArray(pool).slice(0, targetLen);
+        }
+      }
+
+      // 隱藏結算面板、重置按鈕狀態
+      document.getElementById('result-panel').classList.add('hidden');
+      const wrongOnlyBtn = document.getElementById('btn-wrong-only');
+      if (wrongOnlyBtn) wrongOnlyBtn.textContent = '只看錯題檢討';
+      document.getElementById('btn-submit-quiz').classList.remove('hidden');
+
+      updateStats();
+      renderNavGrid();
+      renderQuiz();
+      startTimer();
+    }
+
+    // 重新抽題
+    function restartQuiz() {
+      startNewQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('已重新抽取題目，測驗開始！');
+    }
+
+    // 錯題重新測驗
+    function retryWrongQuestions() {
+      const wrongList = state.currentQuestions.filter((q, idx) => state.userAnswers[idx] !== q.answer);
+      if (wrongList.length === 0) {
+        showToast('恭喜全對，目前沒有錯題！');
+        return;
+      }
+      startNewQuiz(wrongList);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`已載入 ${wrongList.length} 題錯題進行加強練習！`);
+    }
+
+    // 計時器控制
+    function startTimer() {
+      updateTimerDisplay();
+      state.timerInterval = setInterval(() => {
+        state.secondsElapsed++;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimerDisplay() {
+      document.getElementById('timer-display').textContent = formatTime(state.secondsElapsed);
+    }
+
+    // 更新作答進度與進度條
+    function updateStats() {
+      const total = state.currentQuestions.length;
+      const answered = Object.keys(state.userAnswers).length;
+      document.getElementById('answered-count').textContent = answered;
+      document.getElementById('total-count').textContent = total;
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    // 渲染題號快速跳轉網格
+    function renderNavGrid() {
+      const grid = document.getElementById('question-nav-grid');
+      grid.innerHTML = '';
+
+      state.currentQuestions.forEach((q, idx) => {
+        const userAns = state.userAnswers[idx];
+        const showResult = state.isSubmitted || (state.instantFeedback && userAns !== undefined);
+
+        let btnStyle = 'bg-sand-100 text-slate-600 border-sand-300 hover:bg-sand-200';
+        if (showResult) {
+          if (userAns === q.answer) {
+            btnStyle = 'bg-emerald-600 text-white border-emerald-700 font-extrabold';
+          } else {
+            btnStyle = 'bg-rose-600 text-white border-rose-700 font-extrabold';
+          }
+        } else if (userAns !== undefined) {
+          btnStyle = 'bg-amber-400 text-olive-950 border-amber-500 font-extrabold';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+        btn.className = `h-7 rounded-md border text-xs font-bold transition-all flex items-center justify-center ${btnStyle}`;
+        btn.onclick = () => {
+          const el = document.getElementById(`q-card-${idx}`);
+          if (el) {
+            const yOffset = -175;
+            const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+          }
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    // 渲染題目列表
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+
+      state.currentQuestions.forEach((q, idx) => {
+        const userAns = state.userAnswers[idx];
+        const isCorrect = userAns === q.answer;
+
+        // 若開啟「只看錯題」，隱藏答對的題目
+        if (state.isSubmitted && state.showWrongOnly && isCorrect) {
+          return;
+        }
+
+        const revealAnswer = state.isSubmitted || (state.instantFeedback && userAns !== undefined);
+
+        // 卡片外框狀態色
+        let cardBorder = 'border-sand-300';
+        if (revealAnswer) {
+          cardBorder = isCorrect ? 'border-emerald-400 ring-1 ring-emerald-400/40' : 'border-rose-400 ring-1 ring-rose-400/40';
+        }
+
+        const card = document.createElement('article');
+        card.id = `q-card-${idx}`;
+        card.className = `bg-white rounded-2xl shadow-sm border ${cardBorder} p-4 sm:p-5 transition-all`;
+
+        // 題目標頭列
+        const badgeColor = q.category === 'vocab'
+          ? 'bg-olive-100 text-olive-800 border-olive-200'
+          : 'bg-amber-50 text-amber-800 border-amber-200';
+
+        let statusBadge = '';
+        if (revealAnswer) {
+          if (isCorrect) {
+            statusBadge = `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✓ 答對</span>`;
+          } else {
+            statusBadge = `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">✕ 答錯 (正解: ${q.answer})</span>`;
+          }
+        }
+
+        // 建立選項 HTML
+        const optionKeys = ['A', 'B', 'C', 'D'];
+        const optionsHtml = optionKeys.map(key => {
+          const optText = q.options[key];
+          const isSelected = userAns === key;
+          const isRightOption = q.answer === key;
+
+          let optClass = 'bg-sand-50/70 hover:bg-sand-100 border-sand-300 text-slate-800';
+          let keyBadgeClass = 'bg-white border-sand-300 text-slate-700';
+
+          if (revealAnswer) {
+            if (isRightOption) {
+              optClass = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
+              keyBadgeClass = 'bg-emerald-600 border-emerald-600 text-white';
+            } else if (isSelected && !isRightOption) {
+              optClass = 'bg-rose-50 border-rose-500 text-rose-950 font-bold';
+              keyBadgeClass = 'bg-rose-600 border-rose-600 text-white';
+            } else {
+              optClass = 'bg-slate-50/60 border-slate-200 text-slate-400';
+              keyBadgeClass = 'bg-slate-100 border-slate-200 text-slate-400';
+            }
+          } else if (isSelected) {
+            optClass = 'bg-amber-50 border-amber-500 text-olive-950 font-bold shadow-sm';
+            keyBadgeClass = 'bg-amber-500 border-amber-500 text-olive-950';
+          }
+
+          return `
+            <button
+              type="button"
+              onclick="selectOption(${idx}, '${key}')"
+              class="option-card w-full text-left p-3 sm:p-3.5 rounded-xl border-2 flex items-start gap-3 ${optClass}"
+            >
+              <span translate="no" class="notranslate w-7 h-7 rounded-lg border font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5 ${keyBadgeClass}">
+                ${key}
+              </span>
+              <span class="text-sm sm:text-base leading-snug pt-0.5 break-words">${optText}</span>
+            </button>
+          `;
+        }).join('');
+
+        // 中文翻譯與詳解區塊
+        const explanationHtml = revealAnswer ? `
+          <div class="mt-3.5 p-3.5 rounded-xl bg-olive-50 border border-olive-200 text-xs sm:text-sm space-y-1.5">
+            <div class="font-bold text-olive-900 flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded bg-olive-800 text-amber-300 text-[11px]">中文翻譯</span>
+              <span>${q.translation}</span>
+            </div>
+            <div class="text-slate-600 leading-relaxed pl-1 border-l-2 border-amber-400">
+              <strong class="text-olive-800">重點解析：</strong>${q.explanation}
+            </div>
+          </div>
+        ` : '';
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-olive-900 text-amber-400 font-extrabold text-xs">
+                第 ${idx + 1} 題
+              </span>
+              <span class="px-2 py-0.5 rounded-md border text-xs font-bold ${badgeColor}">
+                ${q.categoryLabel}｜${q.origNum}
+              </span>
+            </div>
+            ${statusBadge}
+          </div>
+
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-3.5">
+            ${q.question}
+          </h3>
+
+          <div class="space-y-2.5">
+            ${optionsHtml}
+          </div>
+
+          ${explanationHtml}
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    // 選擇選項
+    function selectOption(qIndex, optionKey) {
+      // 若已交卷，鎖定不可更改
+      if (state.isSubmitted) return;
+
+      // 在即時練習模式下，若該題已作答過則鎖定（避免刷分），除非切換為模擬考模式
+      if (state.instantFeedback && state.userAnswers[qIndex] !== undefined) {
+        return;
+      }
+
+      state.userAnswers[qIndex] = optionKey;
+      updateStats();
+      renderNavGrid();
+      renderQuiz();
+
+      // 若全部題目皆已在即時模式下作答完成，自動提示可交卷
+      if (state.instantFeedback && Object.keys(state.userAnswers).length === state.currentQuestions.length && !state.isSubmitted) {
+        showToast('全數題目已作答完畢，可點擊下方「交卷並查看總成績」！');
+      }
+    }
+
+    // 交卷結算
+    function submitQuiz() {
+      const total = state.currentQuestions.length;
+      const answered = Object.keys(state.userAnswers).length;
+
+      if (answered < total && !state.isSubmitted) {
+        const unansweredCount = total - answered;
+        showToast(`尚有 ${unansweredCount} 題未作答，已為您直接結算成績！`);
+      }
+
+      stopTimer();
+      state.isSubmitted = true;
+
+      let correctCount = 0;
+      state.currentQuestions.forEach((q, idx) => {
+        if (state.userAnswers[idx] === q.answer) {
+          correctCount++;
+        }
+      });
+
+      const wrongCount = total - correctCount;
+      const score = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      // 評語等級
+      let rankTitle = '持續精進，再接再厲！';
+      if (score === 100) rankTitle = '滿分過關！卓越戰力！';
+      else if (score >= 90) rankTitle = '成績優異！穩操勝券！';
+      else if (score >= 80) rankTitle = '表現良好！保持水準！';
+      else if (score >= 60) rankTitle = '及格達標！建議複習錯題！';
+
+      document.getElementById('result-rank-title').textContent = rankTitle;
+      document.getElementById('result-score').textContent = score;
+      document.getElementById('result-correct').textContent = `${correctCount} 題`;
+      document.getElementById('result-wrong').textContent = `${wrongCount} 題`;
+      document.getElementById('result-time').textContent = formatTime(state.secondsElapsed);
+
+      const retryBtn = document.getElementById('btn-retry-wrong');
+      if (wrongCount === 0) {
+        retryBtn.classList.add('hidden');
+      } else {
+        retryBtn.classList.remove('hidden');
+      }
+
+      document.getElementById('result-panel').classList.remove('hidden');
+      document.getElementById('btn-submit-quiz').classList.add('hidden');
+
+      renderNavGrid();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 切換只看錯題
+    function toggleWrongOnly() {
+      const wrongCount = state.currentQuestions.filter((q, idx) => state.userAnswers[idx] !== q.answer).length;
+      if (wrongCount === 0) {
+        showToast('太強了！本次測驗全對，沒有錯題！');
+        return;
+      }
+      state.showWrongOnly = !state.showWrongOnly;
+      const btn = document.getElementById('btn-wrong-only');
+      btn.textContent = state.showWrongOnly ? '顯示全部題目' : '只看錯題檢討';
+      renderQuiz();
+    }
+
+    // 複製網址分享給同袍 (相容 iFrame 與手機瀏覽器)
+    function shareQuiz() {
+      const url = window.location.href;
+      const shareText = `陸軍步兵訓練指揮部 士官長正規班「軍事美語」線上刷題系統（支援10/20/30/全測61題）：\n${url}`;
+
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = shareText;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('已複製測驗連結，可直接貼上 LINE 群組分享！');
+      } catch (err) {
+        showToast('請直接複製瀏覽器上方網址分享給同袍！');
+      }
+    }
+
+    // 顯示輕量提示訊息
+    let toastTimeout = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-3');
+      box.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', 'translate-y-3');
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
+```
