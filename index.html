@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>士官長正規班「軍事美語」線上刷題系統（雙語＋戰績加權版）</title>
+  <title>士官長正規班「軍事美語」線上刷題系統（語音發音＋雙語＋戰績加權版）</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -89,6 +89,10 @@
 
         <!-- 右側快捷工具列 -->
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button type="button" onclick="toggleSpeechRate()" id="btn-speech-rate" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-olive-950/90 hover:bg-olive-700 text-sky-300 font-bold text-xs border border-sky-500/50 transition cursor-pointer" title="切換英文語音朗讀速度">
+            <span>🔊 語速：1.0x</span>
+          </button>
+
           <button type="button" onclick="toggleBilingual()" id="btn-bilingual" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-olive-950/90 hover:bg-olive-700 text-gold-400 font-bold text-xs border border-gold-500/50 transition cursor-pointer">
             <span>雙語對照：開</span>
           </button>
@@ -255,7 +259,7 @@
 
   <!-- 頁尾 -->
   <footer class="border-t border-sand-300 bg-sand-200/70 py-4 px-4 text-center text-xs text-gray-600 font-medium">
-    陸軍教育訓練暨準則發展指揮部 士官長正規班「軍事美語」線上刷題系統（61 題雙語註解 • 錯題加權抽考 • 歷史戰績紀錄）
+    陸軍教育訓練暨準則發展指揮部 士官長正規班「軍事美語」線上刷題系統（61 題美式語音發音 • 雙語註解 • 錯題加權抽考 • 歷史戰績）
   </footer>
 
   <!-- 測驗紀錄與錯題權重管理視窗 -->
@@ -1052,6 +1056,7 @@
       categoryFilter: 'all', // 'all' | 'vocab' | 'trans'
       showBilingual: true,
       instantMode: false, // false: 模擬考模式（交卷後批改） | true: 即時練習模式
+      speechRate: 1.0, // 1.0 | 0.8
       currentQuestions: [],
       userAnswers: {},
       isSubmitted: false,
@@ -1061,6 +1066,61 @@
       lastResultSummary: null,
       isRetryWrongMode: false
     };
+
+    /**
+     * 美式英語語音朗讀核心（Web Speech API）
+     */
+    function speakEnglish(rawText, event) {
+      if (event) {
+        event.stopPropagation();
+        event.preventDefault();
+      }
+      if (!('speechSynthesis' in window)) {
+        showToast('您的瀏覽器不支援語音朗讀功能，建議使用 Chrome / Safari / Edge！');
+        return;
+      }
+
+      // 停止前一段正在朗讀的語音
+      window.speechSynthesis.cancel();
+
+      // 清理填空底線並移除括號內中文註解
+      let cleanText = String(rawText || '')
+        .replace(/（[^）]*）/g, '')
+        .replace(/\([^)]*\)/g, '')
+        .replace(/_{2,}/g, ' ... ')
+        .trim();
+
+      if (!cleanText) return;
+
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.lang = 'en-US';
+      utterance.rate = state.speechRate;
+      utterance.pitch = 1.0;
+
+      // 優先挑選美式英語自然語音
+      const voices = window.speechSynthesis.getVoices();
+      if (voices && voices.length > 0) {
+        const enUsVoice =
+          voices.find(function (v) { return v.lang === 'en-US' && /Google|Samantha|Microsoft|Alex/i.test(v.name); }) ||
+          voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en-us') === 0; }) ||
+          voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; });
+        if (enUsVoice) utterance.voice = enUsVoice;
+      }
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    /**
+     * 切換語音朗讀速度（1.0x / 0.8x）
+     */
+    function toggleSpeechRate() {
+      state.speechRate = state.speechRate === 1.0 ? 0.8 : 1.0;
+      const btn = document.getElementById('btn-speech-rate');
+      if (btn) {
+        btn.innerHTML = '<span>🔊 語速：' + state.speechRate.toFixed(1) + 'x</span>';
+      }
+      showToast('英語語音朗讀速度已切換為 ' + state.speechRate.toFixed(1) + 'x');
+    }
 
     function getWrongWeights() {
       try {
@@ -1223,6 +1283,8 @@
     }
 
     function initQuiz(customPool) {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
       if (Array.isArray(customPool) && customPool.length > 0) {
         state.isRetryWrongMode = true;
         state.currentQuestions = shuffleArray(customPool);
@@ -1452,21 +1514,28 @@
 
         const optionsHtml = Object.keys(q.options).map(function (key) {
           const optHtml = formatOptionText(q.options[key], state.showBilingual);
+          // 字彙題選項為英文，附帶單字／片語發音按鈕
+          const optSpeakBtnHtml = q.category === 'vocab'
+            ? '<button type="button" onclick="speakEnglish(ENGLISH_BANK.find(x => x.id === ' + q.id + ').options[\'' + key + '\'], event)" class="px-2 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 font-bold text-[11px] shrink-0 transition cursor-pointer" title="朗讀此選項英文發音">🔊 發音</button>'
+            : '';
 
           if (!showFeedback) {
             const isSelected = userChoice === key;
             const btnClass = isSelected
-              ? 'w-full text-left p-3 sm:p-3.5 rounded-xl border-2 border-olive-800 bg-olive-800/10 transition flex items-start gap-3 cursor-pointer'
-              : 'w-full text-left p-3 sm:p-3.5 rounded-xl border border-sand-300 bg-sand-50 hover:bg-sand-100 hover:border-olive-500 transition flex items-start gap-3 cursor-pointer';
+              ? 'w-full text-left p-3 sm:p-3.5 rounded-xl border-2 border-olive-800 bg-olive-800/10 transition flex items-center justify-between gap-2.5 cursor-pointer'
+              : 'w-full text-left p-3 sm:p-3.5 rounded-xl border border-sand-300 bg-sand-50 hover:bg-sand-100 hover:border-olive-500 transition flex items-center justify-between gap-2.5 cursor-pointer';
             const circleClass = isSelected
               ? 'w-7 h-7 rounded-lg bg-olive-800 text-gold-400 font-black text-sm flex items-center justify-center shrink-0 mt-0.5'
               : 'w-7 h-7 rounded-lg bg-white text-gray-700 border border-sand-300 font-bold text-sm flex items-center justify-center shrink-0 mt-0.5';
 
             return (
-              '<button type="button" onclick="selectOption(' + idx + ', \'' + key + '\')" class="' + btnClass + '">' +
+              '<div role="button" tabindex="0" onclick="selectOption(' + idx + ', \'' + key + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){selectOption(' + idx + ', \'' + key + '\');}" class="' + btnClass + '">' +
+              '<div class="flex items-start gap-3">' +
               '<span class="' + circleClass + '">' + key + '</span>' +
               '<span class="text-sm sm:text-base leading-relaxed pt-0.5">' + optHtml + '</span>' +
-              '</button>'
+              '</div>' +
+              optSpeakBtnHtml +
+              '</div>'
             );
           } else {
             const isAnswerKey = key === q.answer;
@@ -1494,7 +1563,10 @@
               '<span class="' + circleClass + '">' + key + '</span>' +
               '<span class="text-sm sm:text-base leading-relaxed pt-0.5">' + optHtml + '</span>' +
               '</div>' +
+              '<div class="flex items-center gap-1.5 shrink-0">' +
+              optSpeakBtnHtml +
               badgeRight +
+              '</div>' +
               '</div>'
             );
           }
@@ -1521,7 +1593,12 @@
           '</div>' +
           statusHtml +
           '</div>' +
-          '<h3 class="text-base sm:text-lg font-black text-olive-950 leading-relaxed mb-2.5">' + q.question + '</h3>' +
+          '<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 mb-2.5">' +
+          '<h3 class="text-base sm:text-lg font-black text-olive-950 leading-relaxed">' + q.question + '</h3>' +
+          '<button type="button" onclick="speakEnglish(ENGLISH_BANK.find(x => x.id === ' + q.id + ').question, event)" class="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-600 active:scale-95 text-white font-bold text-xs shadow-sm shrink-0 transition cursor-pointer" title="點擊朗讀英文題目">' +
+          '<span>🔊 朗讀題目</span>' +
+          '</button>' +
+          '</div>' +
           zhBlockHtml +
           '<div class="space-y-2">' + optionsHtml + '</div>' +
           postAnswerZhHtml;
@@ -1843,7 +1920,7 @@
 
     function updateShareInvitePreview() {
       const url = document.getElementById('share-url-input').value.trim();
-      const base = '【士官長正規班「軍事美語」線上刷題系統】完整收錄 61 題雙語註解題庫，支援錯題加權抽考與歷史戰績追蹤！同袍們一起來刷題：';
+      const base = '【士官長正規班「軍事美語」線上刷題系統】完整收錄 61 題美式英語發音與雙語註解題庫，支援錯題加權抽考與歷史戰績追蹤！同袍們一起來刷題：';
       const full = url ? base + '\n' + url : base;
       document.getElementById('share-invite-preview').textContent = full;
       document.getElementById('line-share-anchor').href = 'https://line.me/R/msg/text/?' + encodeURIComponent(full);
@@ -1902,10 +1979,18 @@
       else btn.classList.add('hidden');
     });
 
+    // 預載瀏覽器語音清單
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = function () {
+        window.speechSynthesis.getVoices();
+      };
+    }
+
     window.onload = function () {
       refreshStorageBadges();
       initQuiz();
     };
   </script>
 </body>
-  </html>
+</html>
