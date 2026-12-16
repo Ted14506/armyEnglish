@@ -1,16 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" translate="no">
+<html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="google" content="notranslate">
-  <title>陸軍步兵訓練指揮部 士官長正規班「兵科準則」線上刷題</title>
-  <!-- 載入 Tailwind CSS -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>士官長正規班「軍事美語」線上刷題系統（雙語＋戰績加權版）</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 載入 Google Fonts: Inter 與 Noto Sans TC -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -44,687 +41,1122 @@
     };
   </script>
   <style>
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
     body {
       background-color: #f4f3ee;
       color: #1c2417;
       background-image: radial-gradient(#d7d2c3 0.75px, transparent 0.75px);
       background-size: 20px 20px;
     }
-    /* 隱藏數字輸入框預設上下箭頭，保持戰術介面俐落 */
-    input[type=number]::-webkit-inner-spin-button,
-    input[type=number]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-    input[type=number] {
-      -moz-appearance: textfield;
-    }
-    /* 自訂捲軸樣式 */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #e8e5dc;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #8a947e;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #5e764d;
-    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #e8e5dc; }
+    ::-webkit-scrollbar-thumb { background: #8a947e; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #5e764d; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-gold-500 selection:text-white">
 
-  <!-- 頂部戰術儀表板 (Sticky Header) -->
+  <!-- 頂部戰術儀表板 -->
   <header class="sticky top-0 z-40 bg-gradient-to-r from-olive-900 via-olive-800 to-olive-900 text-white border-b-2 border-gold-500/80 shadow-lg">
-    <div class="max-w-5xl mx-auto px-4 py-3">
-      <!-- 第一列：標題徽章 + 戰績紀錄 + 分享 -->
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
-        <!-- 標題與單位徽章 -->
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-11 h-11 rounded-xl bg-olive-950/90 border border-gold-500/70 flex items-center justify-center shrink-0 shadow-inner">
-            <!-- 步兵交叉步槍與星徽 SVG -->
-            <svg class="w-7 h-7 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12 2 14.1 6.6 19.2 7.3 15.5 10.9 16.4 16 12 13.5 7.6 16 8.5 10.9 4.8 7.3 9.9 6.6 12 2" fill="rgba(223, 182, 66, 0.25)"></polygon>
-              <line x1="4" y1="21" x2="20" y2="9"></line>
-              <line x1="20" y1="21" x2="4" y2="9"></line>
-              <circle cx="12" cy="18.5" r="1.4" fill="currentColor"></circle>
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-3 space-y-2.5">
+      <!-- 第一列：標題與功能按鈕 -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-olive-950/90 border border-gold-500/70 flex items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 14.1 6.6 19.2 7.3 15.5 10.9 16.4 16 12 13.5 7.6 16 8.5 10.9 4.8 7.3 9.9 6.6 12 2" fill="rgba(223, 182, 66, 0.25)" />
+              <line x1="4" y1="21" x2="20" y2="9" />
+              <line x1="20" y1="21" x2="4" y2="9" />
             </svg>
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="text-[11px] font-bold tracking-wider px-2 py-0.5 rounded bg-gold-500/20 text-gold-400 border border-gold-500/40">
-                陸軍步兵訓練指揮部
+                陸軍教育訓練暨準則發展指揮部
               </span>
-              <span id="mode-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-olive-700 text-sand-100 border border-olive-600">
-                隨機抽測 30 題
+              <span id="practice-mode-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-600/30 text-emerald-300 border border-emerald-500/40">
+                即時練習模式
               </span>
-              <span id="weighted-badge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded bg-rose-600/30 text-rose-200 border border-rose-400/50" title="系統將自動提高您過去曾答錯題目的抽中機率">
+              <span id="weighted-badge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded bg-rose-600/30 text-rose-300 border border-rose-500/40">
                 錯題加權啟動中
               </span>
             </div>
             <h1 class="text-base sm:text-lg font-black tracking-wide text-white mt-0.5 truncate">
-              士官長正規班「兵科準則」線上刷題
+              士官長正規班「軍事美語」線上刷題
             </h1>
           </div>
         </div>
 
-        <!-- 右側快捷功能：測驗紀錄、重新抽題、分享同袍 -->
-        <div class="flex items-center justify-between md:justify-end gap-1.5 flex-wrap">
-          <button type="button" onclick="openHistoryModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-olive-950/90 hover:bg-olive-700 active:scale-95 text-gold-400 font-bold text-xs border border-gold-500/50 transition cursor-pointer" title="查看歷次測驗成績與高頻錯題統計">
-            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-            </svg>
-            <span>測驗紀錄 (<span id="history-count-badge">0</span>)</span>
+        <!-- 右側快捷工具列 -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button type="button" onclick="toggleBilingual()" id="btn-bilingual" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-olive-950/90 hover:bg-olive-700 text-gold-400 font-bold text-xs border border-gold-500/50 transition cursor-pointer">
+            <span>雙語對照：開</span>
           </button>
 
-          <button type="button" onclick="confirmRestartQuiz()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-olive-700 hover:bg-olive-600 active:scale-95 text-white font-bold text-xs border border-olive-500 transition cursor-pointer" title="重新抽題並洗牌選項">
-            <svg class="w-3.5 h-3.5 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-            </svg>
-            <span>重新洗牌</span>
+          <button type="button" onclick="toggleExamMode()" id="btn-exam-mode" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-olive-700 hover:bg-olive-600 text-white font-bold text-xs border border-olive-500 transition cursor-pointer">
+            <span>⇄ 切換模擬考</span>
           </button>
 
-          <button type="button" onclick="openShareModal()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 active:scale-95 text-olive-950 font-black text-xs shadow transition cursor-pointer" title="分享給同袍一起刷題">
-            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
-            </svg>
+          <button type="button" onclick="openHistoryModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-olive-950/90 hover:bg-olive-700 text-sand-100 font-bold text-xs border border-olive-600 transition cursor-pointer">
+            <span>📊 測驗紀錄</span>
+            <span id="history-count-badge" class="px-1.5 py-0.2 rounded-full bg-gold-500 text-olive-950 font-black text-[10px]">0</span>
+          </button>
+
+          <button type="button" onclick="openShareModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-gold-500 hover:bg-gold-400 active:scale-95 text-olive-950 font-black text-xs shadow transition cursor-pointer">
             <span>分享同袍</span>
           </button>
         </div>
       </div>
 
-      <!-- 第二列：模式切換 + 客製化抽測題數框 + 作答進度與計時 -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 mt-2.5 border-t border-olive-700/80">
-        <div class="flex flex-wrap items-center gap-2">
-          <!-- 標準模式切換按鈕組 -->
+      <!-- 第二列：抽測題數、客製化題數輸入框、題型分類與進度 -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pt-2 border-t border-olive-700/80">
+        <!-- 題數選擇 + 客製化輸入框 -->
+        <div class="flex flex-wrap items-center gap-1.5">
           <div class="inline-flex rounded-xl bg-olive-950/90 p-1 border border-olive-700">
-            <button type="button" id="btn-mode-30" onclick="requestModeSwitch('random30')" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-gold-500 text-olive-950 shadow cursor-pointer">
-              隨機 30 題
-            </button>
-            <button type="button" id="btn-mode-100" onclick="requestModeSwitch('all100')" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition text-sand-200 hover:text-white cursor-pointer">
-              全題庫 100 題
-            </button>
+            <button type="button" id="btn-count-10" onclick="startQuizWithCount(10)" class="px-2 py-1 rounded-lg text-xs font-bold transition text-sand-200 hover:text-white cursor-pointer">抽測 10</button>
+            <button type="button" id="btn-count-20" onclick="startQuizWithCount(20)" class="px-2 py-1 rounded-lg text-xs font-extrabold transition bg-gold-500 text-olive-950 shadow cursor-pointer">抽測 20</button>
+            <button type="button" id="btn-count-30" onclick="startQuizWithCount(30)" class="px-2 py-1 rounded-lg text-xs font-bold transition text-sand-200 hover:text-white cursor-pointer">抽測 30</button>
+            <button type="button" id="btn-count-all" onclick="startQuizWithCount(61)" class="px-2 py-1 rounded-lg text-xs font-bold transition text-sand-200 hover:text-white cursor-pointer">全測 61</button>
           </div>
 
-          <!-- 客製化抽測題數輸入框 -->
-          <div class="inline-flex items-center bg-olive-950/90 border border-olive-600 rounded-xl p-1 gap-1 shadow-inner">
-            <label for="custom-count-input" class="text-[11px] font-bold text-sand-300 pl-2 whitespace-nowrap">自訂題數</label>
+          <!-- 客製化題數輸入框 -->
+          <div class="inline-flex items-center bg-olive-950/90 border border-olive-600 rounded-xl px-2 py-1 gap-1.5">
+            <label for="custom-count-input" class="text-[11px] font-bold text-sand-200 shrink-0">自訂題數</label>
             <input
               type="number"
               id="custom-count-input"
               min="1"
-              max="100"
-              placeholder="1~100"
-              onkeydown="if(event.key==='Enter'){ event.preventDefault(); requestCustomCountQuiz(); }"
-              class="w-16 px-2 py-1 rounded-lg bg-olive-900 border border-olive-600 focus:border-gold-400 focus:outline-none text-center text-xs font-black text-gold-400 placeholder-olive-500"
-              title="輸入 1 到 100 之間的題數"
-            >
-            <button
-              type="button"
-              id="btn-mode-custom"
-              onclick="requestCustomCountQuiz()"
-              class="px-2.5 py-1.5 rounded-lg bg-olive-700 hover:bg-gold-500 text-white hover:text-olive-950 font-extrabold text-xs transition cursor-pointer whitespace-nowrap"
-            >
-              開始抽測
+              max="61"
+              placeholder="1~61"
+              onkeydown="if(event.key==='Enter'){ startCustomCountQuiz(); }"
+              class="w-14 px-1.5 py-0.5 rounded bg-olive-900 border border-olive-600 focus:border-gold-400 focus:outline-none text-xs text-center font-mono font-bold text-gold-400"
+            />
+            <button type="button" onclick="startCustomCountQuiz()" class="px-2 py-0.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-olive-950 font-black text-xs transition cursor-pointer">
+              抽測
             </button>
           </div>
         </div>
 
-        <!-- 即時作答進度與計時 -->
-        <div class="flex items-center gap-2.5 bg-olive-950/90 border border-olive-700 rounded-xl px-3 py-1.5 ml-auto sm:ml-0">
-          <div class="text-xs font-bold text-sand-100">
-            已作答 <span id="answered-count" class="text-gold-400 font-black text-sm">0</span> / <span id="total-count">30</span> 題
+        <!-- 題型分類 + 作答計數與重抽 -->
+        <div class="flex flex-wrap items-center justify-between md:justify-end gap-2">
+          <div class="inline-flex rounded-xl bg-olive-950/90 p-1 border border-olive-700">
+            <button type="button" id="cat-all" onclick="setCategoryFilter('all')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition bg-olive-700 text-white cursor-pointer">全部(61)</button>
+            <button type="button" id="cat-vocab" onclick="setCategoryFilter('vocab')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition text-sand-200 hover:text-white cursor-pointer">字彙(31)</button>
+            <button type="button" id="cat-trans" onclick="setCategoryFilter('trans')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition text-sand-200 hover:text-white cursor-pointer">英翻中(30)</button>
           </div>
-          <div class="h-4 w-px bg-olive-700"></div>
-          <div id="timer-display" class="text-xs sm:text-sm font-mono font-bold text-gold-400">00:00</div>
+
+          <div class="flex items-center gap-2 bg-olive-950/90 border border-olive-700 rounded-xl px-2.5 py-1">
+            <span class="text-xs font-bold text-sand-100">
+              <span id="answered-count" class="text-gold-400 font-black">0</span>/<span id="total-count">20</span>
+            </span>
+            <span class="h-3.5 w-px bg-olive-700"></span>
+            <span id="timer-display" class="text-xs font-mono font-bold text-gold-400">00:00</span>
+            <button type="button" onclick="restartCurrentQuiz()" class="ml-1 px-2 py-0.5 rounded bg-olive-700 hover:bg-olive-600 text-gold-400 font-bold text-xs cursor-pointer" title="重新抽題">
+              ↻ 重抽
+            </button>
+          </div>
         </div>
       </div>
 
       <!-- 作答進度條 -->
-      <div class="w-full bg-olive-950 h-1.5 rounded-full overflow-hidden mt-2.5 border border-olive-700/70">
+      <div class="w-full bg-olive-950 h-1.5 rounded-full overflow-hidden border border-olive-700/70">
         <div id="progress-bar" class="bg-gradient-to-r from-olive-500 via-gold-500 to-gold-400 h-full transition-all duration-300" style="width: 0%"></div>
       </div>
     </div>
   </header>
 
   <!-- 主內容區塊 -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-5 space-y-5">
 
-    <!-- 交卷後成績結算儀表板 (預設隱藏) -->
-    <section id="result-dashboard" class="hidden rounded-2xl bg-olive-900 text-white border-2 border-gold-500 p-5 sm:p-7 shadow-xl">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="space-y-2">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-400 text-xs font-bold tracking-wider">
-            <span>測驗批改完成並已自動存檔</span>
+    <!-- 交卷／結算成績儀表板 -->
+    <section id="result-dashboard" class="hidden rounded-2xl bg-olive-900 text-white border-2 border-gold-500 p-5 sm:p-6 shadow-xl">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-400 text-xs font-bold">
+            <span>測驗結算與戰績已存檔</span>
             <span>•</span>
             <span id="result-time-used">耗時 00:00</span>
           </div>
-          <h2 id="result-verdict" class="text-2xl sm:text-3xl font-black text-white tracking-tight">
-            成績結算報告
-          </h2>
-          <p id="result-subtitle" class="text-sm sm:text-base text-sand-200">
-            本次錯題已自動提高後續抽考權重，請檢視下方作答解析加強複習。
-          </p>
+          <h2 id="result-verdict" class="text-2xl sm:text-3xl font-black text-white tracking-tight">成績結算報告</h2>
+          <p id="result-subtitle" class="text-xs sm:text-sm text-sand-200">答錯題目已自動提高後續抽考權重，您可立即針對錯題進行強化重測。</p>
         </div>
 
-        <!-- 三欄成績統計卡 -->
-        <div class="grid grid-cols-3 gap-2.5 sm:gap-4 shrink-0">
-          <div class="bg-olive-950/90 border border-gold-500/40 rounded-2xl p-3 sm:p-4 text-center min-w-[90px] sm:min-w-[115px]">
-            <div class="text-xs text-sand-300 font-medium">測驗總分</div>
-            <div id="result-score" class="text-2xl sm:text-4xl font-black text-gold-400 mt-1">0</div>
-            <div class="text-[11px] text-gray-400 mt-0.5">滿分 100 分</div>
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 shrink-0">
+          <div class="bg-olive-950/90 border border-gold-500/40 rounded-2xl p-3 text-center min-w-[85px] sm:min-w-[105px]">
+            <div class="text-xs text-sand-300">測驗總分</div>
+            <div id="result-score" class="text-2xl sm:text-3xl font-black text-gold-400 mt-1">0</div>
+            <div class="text-[11px] text-gray-400">滿分 100</div>
           </div>
-          <div class="bg-olive-950/90 border border-emerald-500/40 rounded-2xl p-3 sm:p-4 text-center min-w-[90px] sm:min-w-[115px]">
-            <div class="text-xs text-emerald-300 font-medium">答對題數</div>
-            <div id="result-correct" class="text-2xl sm:text-4xl font-black text-emerald-400 mt-1">0</div>
-            <div id="result-total-label" class="text-[11px] text-gray-400 mt-0.5">共 30 題</div>
+          <div class="bg-olive-950/90 border border-emerald-500/40 rounded-2xl p-3 text-center min-w-[85px] sm:min-w-[105px]">
+            <div class="text-xs text-emerald-300">答對題數</div>
+            <div id="result-correct" class="text-2xl sm:text-3xl font-black text-emerald-400 mt-1">0</div>
+            <div id="result-total-label" class="text-[11px] text-gray-400">共 20 題</div>
           </div>
-          <div class="bg-olive-950/90 border border-rose-500/40 rounded-2xl p-3 sm:p-4 text-center min-w-[90px] sm:min-w-[115px]">
-            <div class="text-xs text-rose-300 font-medium">答錯 / 未答</div>
-            <div id="result-wrong" class="text-2xl sm:text-4xl font-black text-rose-400 mt-1">0</div>
-            <div class="text-[11px] text-gray-400 mt-0.5">權重已自動提升</div>
+          <div class="bg-olive-950/90 border border-rose-500/40 rounded-2xl p-3 text-center min-w-[85px] sm:min-w-[105px]">
+            <div class="text-xs text-rose-300">答錯 / 未答</div>
+            <div id="result-wrong" class="text-2xl sm:text-3xl font-black text-rose-400 mt-1">0</div>
+            <div class="text-[11px] text-gray-400">權重已提升</div>
           </div>
         </div>
       </div>
 
-      <!-- 交卷後功能控制列 -->
-      <div class="mt-6 pt-5 border-t border-olive-700 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <!-- 篩選切換按鈕 -->
+      <div class="mt-5 pt-4 border-t border-olive-700 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="inline-flex rounded-xl bg-olive-950 p-1 border border-olive-700 self-start">
-          <button type="button" id="filter-all-btn" onclick="setReviewFilter('all')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-olive-700 text-white shadow cursor-pointer">
-            顯示全部題目 (<span id="filter-all-count">30</span>)
+          <button type="button" id="filter-all-btn" onclick="setReviewFilter('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-olive-700 text-white cursor-pointer">
+            全部題目 (<span id="filter-all-count">20</span>)
           </button>
-          <button type="button" id="filter-wrong-btn" onclick="setReviewFilter('wrong')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-sand-300 hover:text-white cursor-pointer">
-            只看錯題 / 未答 (<span id="filter-wrong-count">0</span>)
+          <button type="button" id="filter-wrong-btn" onclick="setReviewFilter('wrong')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-sand-300 hover:text-white cursor-pointer">
+            只看錯題 (<span id="filter-wrong-count">0</span>)
           </button>
         </div>
 
-        <!-- 戰報複製 & 錯題重測 & 重新抽題 -->
-        <div class="flex flex-wrap items-center gap-2.5">
-          <button type="button" onclick="copyScoreReport()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"></path>
-            </svg>
-            <span>複製本次成績單</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="copyScoreReport()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow transition cursor-pointer">
+            複製本次戰報
           </button>
-
-          <button type="button" id="retry-wrong-btn" onclick="startWrongQuestionsQuiz()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-            </svg>
-            <span>針對本次錯題重測</span>
+          <button type="button" id="retry-wrong-btn" onclick="startWrongQuestionsQuiz()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow transition cursor-pointer">
+            針對本次錯題重測
           </button>
-
-          <button type="button" onclick="initNewQuiz('random30')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 active:scale-95 text-olive-950 font-black text-xs sm:text-sm shadow transition cursor-pointer">
-            <span>再抽一組新題目</span>
+          <button type="button" onclick="restartCurrentQuiz()" class="px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-olive-950 font-black text-xs shadow transition cursor-pointer">
+            加權重新抽測
           </button>
         </div>
       </div>
     </section>
 
     <!-- 快速題號導覽格 -->
-    <section class="rounded-2xl bg-white border border-sand-300 p-4 sm:p-5 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+    <section class="rounded-2xl bg-white border border-sand-300 p-4 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-2 h-5 rounded-full bg-olive-800"></span>
-          <h2 class="text-sm sm:text-base font-black text-olive-900">快速題號導覽（點擊題號跳轉 • 選項已隨機洗牌）</h2>
+          <span class="w-2 h-4 rounded-full bg-olive-800"></span>
+          <h2 class="text-xs sm:text-sm font-black text-olive-900">快速題號導覽（點擊跳轉）</h2>
         </div>
-        <!-- 圖例說明 -->
-        <div id="nav-legend" class="flex items-center gap-3 text-xs font-medium text-gray-600">
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sand-100 border border-sand-300 inline-block"></span>未作答</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-olive-800 border border-gold-500 inline-block"></span>已作答</span>
-        </div>
+        <div id="nav-legend" class="flex items-center gap-3 text-xs text-gray-600"></div>
       </div>
-
-      <div id="nav-grid" class="grid grid-cols-6 sm:grid-cols-10 gap-1.5 sm:gap-2 max-h-56 overflow-y-auto pr-1"></div>
+      <div id="nav-grid" class="grid grid-cols-6 sm:grid-cols-10 gap-1.5 max-h-48 overflow-y-auto pr-1"></div>
     </section>
 
-    <!-- 試題卡片列表容器 -->
-    <section id="questions-container" class="space-y-4 sm:space-y-5"></section>
+    <!-- 試題列表容器 -->
+    <section id="questions-container" class="space-y-4"></section>
 
-    <!-- 底部交卷操作區 -->
+    <!-- 底部交卷／結算操作區 -->
     <section id="submit-section" class="pt-2 pb-10">
-      <div class="rounded-2xl bg-white border-2 border-olive-800/20 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
+      <div class="rounded-2xl bg-white border-2 border-olive-800/20 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
         <div class="text-center sm:text-left">
-          <p class="text-base font-black text-olive-900">已完成作答檢查？</p>
-          <p id="submit-hint" class="text-xs sm:text-sm text-gray-600 mt-0.5">尚有 <span class="text-gold-600 font-bold">30</span> 題未作答，交卷後系統將自動記錄戰績並更新錯題加權。</p>
+          <p id="submit-title" class="text-base font-black text-olive-900">完成本輪練習？</p>
+          <p id="submit-hint" class="text-xs sm:text-sm text-gray-600 mt-0.5">作答完成後點擊右側按鈕，系統將結算成績並記錄至歷史戰績。</p>
         </div>
-        <button type="button" onclick="handleSubmitQuiz()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-olive-800 hover:bg-olive-700 active:scale-95 text-white font-black text-base border-b-4 border-olive-950 shadow-lg transition cursor-pointer">
-          <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-          </svg>
-          <span>交卷並核對成績</span>
+        <button type="button" onclick="handleSubmitQuiz()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-olive-800 hover:bg-olive-700 active:scale-95 text-white font-black text-sm sm:text-base border-b-4 border-olive-950 shadow-lg transition cursor-pointer">
+          <span id="submit-btn-text">結算成績並儲存戰績</span>
         </button>
       </div>
     </section>
-
   </main>
 
   <!-- 頁尾 -->
   <footer class="border-t border-sand-300 bg-sand-200/70 py-4 px-4 text-center text-xs text-gray-600 font-medium">
-    陸軍步兵訓練指揮部 士官長正規班「兵科準則」線上刷題系統（支援測驗紀錄追蹤、錯題加權抽考、選項隨機洗牌與客製題數）
+    陸軍教育訓練暨準則發展指揮部 士官長正規班「軍事美語」線上刷題系統（61 題雙語註解 • 錯題加權抽考 • 歷史戰績紀錄）
   </footer>
 
-  <!-- 測驗紀錄與錯題統計互動視窗 -->
-  <div id="history-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-xs overflow-y-auto">
-    <div class="bg-white border-2 border-olive-800 rounded-2xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl space-y-5 my-auto max-h-[90vh] flex flex-col">
-      <!-- 視窗標頭 -->
+  <!-- 測驗紀錄與錯題權重管理視窗 -->
+  <div id="history-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/75 overflow-y-auto">
+    <div class="bg-white border-2 border-olive-800 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-5 my-auto max-h-[90vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-sand-200 pb-3 shrink-0">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-olive-800 flex items-center justify-center text-gold-400">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-            </svg>
-          </div>
+          <div class="w-9 h-9 rounded-xl bg-olive-800 flex items-center justify-center text-gold-400 font-black">📊</div>
           <div>
-            <h3 class="text-lg font-black text-olive-900">歷次測驗戰績與錯題分析</h3>
-            <p class="text-xs text-gray-500">紀錄儲存於本機瀏覽器，錯題將自動提高後續抽考出現機率</p>
+            <h3 class="text-base sm:text-lg font-black text-olive-900">軍事美語「歷史戰績與錯題加權統計」</h3>
+            <p class="text-[11px] text-gray-500">資料自動儲存於本機瀏覽器，錯題將自動提高後續抽考機率</p>
           </div>
         </div>
-        <button type="button" onclick="closeHistoryModal()" class="text-gray-500 hover:text-gray-900 p-1.5 rounded-lg cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
+        <button type="button" onclick="closeHistoryModal()" class="text-gray-500 hover:text-gray-900 p-1.5 rounded-lg cursor-pointer">✕</button>
       </div>
 
-      <!-- 總體統計指標 -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
-        <div class="bg-sand-100 border border-sand-300 rounded-xl p-3 text-center">
-          <div class="text-[11px] font-bold text-gray-500">累計測驗次數</div>
-          <div id="hist-stat-attempts" class="text-xl font-black text-olive-900 mt-0.5">0 次</div>
+      <!-- 總覽數據卡片 -->
+      <div class="grid grid-cols-3 gap-2.5 shrink-0">
+        <div class="rounded-xl bg-sand-100 border border-sand-300 p-3 text-center">
+          <div class="text-xs text-gray-600 font-bold">累計測驗次數</div>
+          <div id="stat-total-runs" class="text-xl sm:text-2xl font-black text-olive-900 mt-0.5">0</div>
         </div>
-        <div class="bg-sand-100 border border-sand-300 rounded-xl p-3 text-center">
-          <div class="text-[11px] font-bold text-gray-500">平均測驗成績</div>
-          <div id="hist-stat-avg" class="text-xl font-black text-gold-600 mt-0.5">-- 分</div>
+        <div class="rounded-xl bg-sand-100 border border-sand-300 p-3 text-center">
+          <div class="text-xs text-gray-600 font-bold">歷史平均分數</div>
+          <div id="stat-avg-score" class="text-xl sm:text-2xl font-black text-gold-600 mt-0.5">--</div>
         </div>
-        <div class="bg-sand-100 border border-sand-300 rounded-xl p-3 text-center">
-          <div class="text-[11px] font-bold text-gray-500">歷史最高成績</div>
-          <div id="hist-stat-best" class="text-xl font-black text-emerald-700 mt-0.5">-- 分</div>
-        </div>
-        <div class="bg-sand-100 border border-sand-300 rounded-xl p-3 text-center">
-          <div class="text-[11px] font-bold text-gray-500">待加強錯題總數</div>
-          <div id="hist-stat-weak" class="text-xl font-black text-rose-600 mt-0.5">0 題</div>
+        <div class="rounded-xl bg-sand-100 border border-sand-300 p-3 text-center">
+          <div class="text-xs text-gray-600 font-bold">待加強錯題數</div>
+          <div id="stat-weak-count" class="text-xl sm:text-2xl font-black text-rose-600 mt-0.5">0</div>
         </div>
       </div>
 
-      <!-- 可捲動內容區：高頻錯題排行 + 歷次測驗明細 -->
-      <div class="flex-1 overflow-y-auto space-y-4 pr-1">
-        <!-- 區塊 A：高頻錯題加權清單 -->
-        <div id="frequent-errors-box" class="hidden rounded-xl bg-rose-50/70 border border-rose-200 p-3.5 space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-rose-600"></span>
-              <h4 class="text-xs sm:text-sm font-black text-rose-900">歷史經常錯誤題目（已自動提高抽考機率）</h4>
-            </div>
-            <button type="button" onclick="startAllHistoricalWeakQuiz()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow-xs transition cursor-pointer">
-              一鍵重測所有歷史錯題
-            </button>
-          </div>
-          <div id="frequent-errors-list" class="space-y-1.5 max-h-40 overflow-y-auto pr-1"></div>
+      <!-- 高頻錯題加權清單 -->
+      <div class="rounded-xl bg-rose-50/70 border border-rose-200 p-3.5 space-y-2 shrink-0">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-black text-rose-900">🔥 高頻錯題排行（抽考時優先出現）</span>
+          <button type="button" id="btn-drill-all-weak" onclick="startAllWeakQuestionsQuiz()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition cursor-pointer">
+            一鍵集訓所有錯題
+          </button>
         </div>
-
-        <!-- 區塊 B：歷次測驗時間軸紀錄 -->
-        <div class="space-y-2">
-          <h4 class="text-xs sm:text-sm font-black text-olive-900 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-olive-700"></span>
-            <span>測驗歷史明細</span>
-          </h4>
-          <div id="history-records-list" class="space-y-2.5"></div>
-        </div>
+        <div id="weak-questions-list" class="text-xs text-gray-700 max-h-28 overflow-y-auto space-y-1"></div>
       </div>
 
-      <!-- 底部操作列 -->
-      <div class="pt-3 border-t border-sand-200 flex items-center justify-between gap-3 shrink-0">
-        <button type="button" onclick="confirmClearHistory()" class="px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs transition cursor-pointer">
+      <!-- 歷史測驗紀錄列表 -->
+      <div class="flex-1 overflow-y-auto space-y-2.5 pr-1 min-h-[140px]" id="history-records-container"></div>
+
+      <!-- 底部操作 -->
+      <div class="pt-3 border-t border-sand-200 flex items-center justify-between gap-2 shrink-0">
+        <button type="button" onclick="confirmClearHistory()" class="px-3 py-2 rounded-xl bg-sand-200 hover:bg-rose-100 text-gray-700 hover:text-rose-700 font-bold text-xs transition cursor-pointer">
           清除全部紀錄與權重
         </button>
-        <button type="button" onclick="closeHistoryModal()" class="px-5 py-2 rounded-xl bg-olive-800 hover:bg-olive-700 text-white font-black text-xs sm:text-sm transition cursor-pointer">
+        <button type="button" onclick="closeHistoryModal()" class="px-5 py-2 rounded-xl bg-olive-800 hover:bg-olive-700 text-white font-bold text-xs sm:text-sm cursor-pointer">
           關閉視窗
         </button>
       </div>
     </div>
   </div>
 
-  <!-- 自訂確認互動視窗 (取代原生 confirm/alert) -->
-  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
+  <!-- 自訂確認視窗 -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70">
     <div class="bg-white border-2 border-olive-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
-      <div class="flex items-center gap-3 mb-3">
-        <div class="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-500/50 flex items-center justify-center text-gold-600 shrink-0">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
-          </svg>
-        </div>
-        <h3 id="modal-title" class="text-lg font-black text-olive-900">確認提示</h3>
-      </div>
-      <p id="modal-message" class="text-sm text-gray-700 leading-relaxed mb-6">
-        確定要執行此操作嗎？
-      </p>
+      <h3 id="modal-title" class="text-lg font-black text-olive-900 mb-2">確認提示</h3>
+      <p id="modal-message" class="text-sm text-gray-700 leading-relaxed mb-6"></p>
       <div class="flex items-center justify-end gap-3">
-        <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-sand-200 hover:bg-sand-300 text-gray-800 font-bold text-sm transition cursor-pointer">
-          返回繼續
-        </button>
-        <button type="button" id="modal-confirm-btn" class="px-5 py-2.5 rounded-xl bg-olive-800 hover:bg-olive-700 text-white font-black text-sm shadow transition cursor-pointer">
-          確定執行
-        </button>
+        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-sand-200 hover:bg-sand-300 text-gray-800 font-bold text-sm cursor-pointer">取消</button>
+        <button type="button" id="modal-confirm-btn" class="px-5 py-2 rounded-xl bg-olive-800 hover:bg-olive-700 text-white font-black text-sm shadow cursor-pointer">確定</button>
       </div>
     </div>
   </div>
 
   <!-- 分享同袍互動視窗 -->
-  <div id="share-modal" class="fixed inset-0 z-50 items-center justify-center p-4 bg-black/70 backdrop-blur-xs overflow-y-auto hidden">
-    <div class="bg-white border-2 border-olive-800 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-5 my-auto">
+  <div id="share-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 overflow-y-auto">
+    <div class="bg-white border-2 border-olive-800 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
       <div class="flex items-center justify-between border-b border-sand-200 pb-3">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-olive-800 flex items-center justify-center text-gold-400">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
-            </svg>
-          </div>
-          <h3 class="text-lg font-black text-olive-900">分享給同袍一起刷題</h3>
-        </div>
-        <button type="button" onclick="closeShareModal()" class="text-gray-500 hover:text-gray-900 p-1.5 rounded-lg cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
+        <h3 class="text-lg font-black text-olive-900">分享軍事美語刷題給同袍</h3>
+        <button type="button" onclick="closeShareModal()" class="text-gray-500 hover:text-gray-900 p-1 rounded-lg cursor-pointer">✕</button>
       </div>
-
-      <!-- 方式一：線上網址分享與 LINE 一鍵傳送 -->
-      <div class="space-y-2.5">
-        <div class="flex items-center justify-between">
-          <label for="share-url-input" class="block text-xs font-black text-olive-800 uppercase tracking-wider">方式一：線上連結與 LINE 分享</label>
-          <span id="url-detect-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-400">預覽視窗（可手動貼上網址）</span>
-        </div>
-
-        <input type="text" id="share-url-input" oninput="updateShareInvitePreview()" placeholder="若處於預覽視窗，請在此貼上瀏覽器分享網址..." class="w-full px-3 py-2 rounded-xl bg-sand-50 border border-sand-300 focus:border-olive-700 focus:outline-none text-xs text-olive-900 font-mono">
-
-        <div class="bg-sand-100 border border-sand-300 rounded-xl p-3 text-xs text-gray-800 leading-relaxed select-all whitespace-pre-line" id="share-invite-preview"></div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <button type="button" onclick="copyShareInvite()" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-olive-800 hover:bg-olive-700 active:scale-95 text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer">
-            <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"></path>
-            </svg>
-            <span>一鍵複製邀請文案與網址</span>
+      <div class="space-y-2">
+        <label for="share-url-input" class="block text-xs font-black text-olive-800">線上分享網址（可手動貼上網址）</label>
+        <input type="text" id="share-url-input" oninput="updateShareInvitePreview()" placeholder="貼上 GitHub Pages 網址..." class="w-full px-3 py-2 rounded-xl bg-sand-50 border border-sand-300 text-xs text-olive-900 font-mono" />
+        <div class="bg-sand-100 border border-sand-300 rounded-xl p-3 text-xs text-gray-800 leading-relaxed whitespace-pre-line" id="share-invite-preview"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="copyShareInvite()" class="w-full px-3.5 py-2.5 rounded-xl bg-olive-800 hover:bg-olive-700 text-white font-bold text-xs sm:text-sm shadow cursor-pointer">
+            一鍵複製邀請文案
           </button>
-
-          <a id="line-share-anchor" href="https://line.me/R/msg/text/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] active:scale-95 text-white font-black text-xs sm:text-sm shadow transition cursor-pointer">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"></path>
-            </svg>
-            <span>直接開啟 LINE 分享</span>
+          <a id="line-share-anchor" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white font-black text-xs sm:text-sm shadow cursor-pointer">
+            直接開啟 LINE 分享
           </a>
-        </div>
-      </div>
-
-      <!-- 方式二：下載離線網頁檔 -->
-      <div class="pt-4 border-t border-sand-200 space-y-2.5">
-        <label class="block text-xs font-black text-emerald-700 uppercase tracking-wider">方式二：下載離線網頁檔 (.html) 傳送給同袍</label>
-        <p class="text-xs text-gray-600 leading-relaxed">
-          點擊下方按鈕下載 <code class="text-olive-900 font-bold bg-sand-200 px-1.5 py-0.5 rounded">士官長正規班_兵科準則100題刷題.html</code>，直接傳進 LINE 群組，同袍手機免網路點開即可直接測驗！
-        </p>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <button type="button" onclick="downloadOfflineHtml('blob')" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 active:scale-95 text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-            </svg>
-            <span>下載離線網頁檔 (.html)</span>
-          </button>
-
-          <button type="button" onclick="downloadOfflineHtml('datauri')" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-sand-200 hover:bg-sand-300 active:scale-95 text-olive-900 font-bold text-xs sm:text-sm border border-sand-300 transition cursor-pointer">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-            </svg>
-            <span>備用下載 / 另開視窗</span>
-          </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 輕量浮動提示訊息 (Toast) -->
-  <div id="toast-banner" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-5 py-3 rounded-xl bg-olive-900 text-white font-bold text-xs sm:text-sm shadow-2xl border border-gold-500 max-w-[92vw]">
-    <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-    </svg>
+  <!-- 輕量浮動提示 -->
+  <div id="toast-banner" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-5 py-3 rounded-xl bg-olive-900 text-white font-bold text-xs sm:text-sm shadow-2xl border border-gold-500">
+    <span class="text-gold-400">✓</span>
     <span id="toast-message">操作成功！</span>
   </div>
 
-  <!-- 回到頂部浮動按鈕 -->
+  <!-- 回到頂部 -->
   <button type="button" id="scroll-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="fixed bottom-5 right-5 z-30 p-3 rounded-full bg-olive-800 hover:bg-gold-500 text-white hover:text-olive-950 border border-gold-500/60 shadow-xl transition cursor-pointer hidden" title="回到頂部">
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path>
-    </svg>
+    ▲
   </button>
 
   <script>
     /**
-     * 完整 100 題選擇題題庫
-     * 註：第 5、32、49、97 題為三選一；
-     * 第 14 題（原選項 A 與 B 皆為「40-50 公尺。」）與第 84 題（原選項 B、C、D 皆為「20 輛。」）
-     * 已設定 validOrigKeys 多組正解判定，且不論選項如何隨機洗牌皆能精準辨識！
+     * 完整 61 題「軍事美語」雙語註解題庫
+     * category: 'vocab' (一、字彙 31 題) | 'trans' (二、英翻中 30 題)
      */
-    const QUESTION_BANK = [
-      { id: 1, answer: "C", question: "步兵最小之戰鬥單位，下列何者正確？【陸軍步兵連、排作戰教範】", options: { A: "步兵排。", B: "步兵組。", C: "步兵班。", D: "步兵連。" } },
-      { id: 2, answer: "A", question: "步兵排之火力骨幹，下列何者正確？【陸軍步兵連、排作戰教範】", options: { A: "火力班。", B: "步兵班。", C: "步兵組。", D: "特戰班。" } },
-      { id: 3, answer: "B", question: "防禦時之火力運用，通常所區分射擊階段，下列何者正確？【陸軍步兵連、排作戰教範】", options: { A: "中距離射擊。", B: "陣地內射擊。", C: "超距離射擊。", D: "火力射擊。" } },
-      { id: 4, answer: "C", question: "夜間攻擊之方式，依那些因素，尤以裝備與能力而定？【陸軍步兵連、排作戰教範】", options: { A: "核心。", B: "我情。", C: "敵情。", D: "照明度。" } },
-      { id: 5, answer: "C", question: "防禦基本方式何者為非【陸軍步兵連、排作戰教範】", options: { A: "陣地防禦。", B: "機動防禦。", C: "據點群防禦。" } },
-      { id: 6, answer: "A", question: "連部區分下列何者正確？【陸軍步兵連、排作戰教範】", options: { A: "指揮組及支援組。", B: "戰鬥組及支援組。", C: "火力組及支援組。", D: "指揮組及火力支援組。" } },
-      { id: 7, answer: "D", question: "步兵排轄幾個步兵班。【陸軍步兵連、排作戰教範】", options: { A: "6 個。", B: "1 個。", C: "4 個。", D: "3 個。" } },
-      { id: 8, answer: "B", question: "步兵連任務，在綜合發揮何種手段以殲滅敵軍？【陸軍步兵連、排作戰教範】", options: { A: "攻擊力。", B: "機動力。", C: "部署力。", D: "兵力。" } },
-      { id: 9, answer: "C", question: "攻擊時，連長可運用管制手段，下列何者正確？【陸軍步兵連、排作戰教範】", options: { A: "防禦陣地。", B: "攻擊位置。", C: "攻擊發起線。", D: "管制線。" } },
-      { id: 10, answer: "B", question: "步兵連可藉那些通信方法之運用，使連長能主動有效指揮部隊？【陸軍步兵連、排作戰教範】", options: { A: "有(無)線電。", B: "以上皆是。", C: "傳達、視號。", D: "聲號。" } },
-      { id: 11, answer: "C", question: "連長開始其實質瞭解任務之動作為何？【陸軍步兵連、排作戰教範】", options: { A: "質疑。", B: "複誦。", C: "以上皆是。", D: "協調。" } },
-      { id: 12, answer: "D", question: "機動作戰時，部隊任務編組應以何種因素考量，適時靈活調整任務編組，俾在決勝之時間地點，發揮優勢戰力？【陸軍步兵連、排作戰教範】", options: { A: "有利態勢。", B: "效能。", C: "敵情。", D: "狀況。" } },
-      { id: 13, answer: "B", question: "任務編組考慮因素為何？【陸軍步兵連、排作戰教範】", options: { A: "敵情、天候、地形及可使用之兵力。", B: "任務、敵情、作戰地區特性、我軍狀況、指揮掌握。", C: "天候、地形及可使用之兵力。", D: "地形、可使用之兵力。" } },
-      { id: 14, answer: "B", validOrigKeys: ["A", "B"], question: "密集隊形為車輛車距需距多少公尺？【陸軍機械化步兵連作戰教範】", options: { A: "40-50 公尺。", B: "40-50 公尺。", C: "30-50 公尺。", D: "40-60 公尺。" } },
-      { id: 15, answer: "B", question: "日用輜重必要時可支援戰鬥輜重，以維持連之何種能力？【陸軍步兵連、排作戰教範】", options: { A: "後勤力。", B: "戰鬥持續力。", C: "打擊力。", D: "防禦力。" } },
-      { id: 16, answer: "B", question: "連長受領任務起直至今作戰實施開始止，上、下級計畫整備時間分配為何？【陸軍步兵連、排作戰教範】", options: { A: "上級 2/3、下級 2/3。", B: "上級 1/3、下級 2/3。", C: "上級 1/4、下級 3/4。", D: "上級 1/9、下級 2/9。" } },
-      { id: 17, answer: "A", question: "部隊機動需處置下列事項，何者正確？【陸軍步兵連、排作戰教範】", options: { A: "計畫偵察。", B: "偵察計畫。", C: "下達命令。", D: "調動部隊。" } },
-      { id: 18, answer: "C", question: "連斥候亦可任連與鄰接部隊之何種任務？【陸軍步兵連、排作戰教範】", options: { A: "連繫。", B: "巡邏。", C: "掩護。", D: "攻擊搜索。" } },
-      { id: 19, answer: "C", question: "戰力之發揮，端賴適切之運用哪些手段，以期對臨機狀況作迅速之處置？【陸軍步兵連、排作戰教範】", options: { A: "火力。", B: "兵力。", C: "掌握。", D: "後勤。" } },
-      { id: 20, answer: "D", question: "連所屬各排通常在連長直接指揮掌握下從事戰鬥，故連長命令必須具備哪些內容條件？【陸軍步兵連、排作戰教範】", options: { A: "簡單、具體。", B: "詳實、簡潔。", C: "詳實、扼要。", D: "詳實、具體。" } },
-      { id: 21, answer: "C", question: "連長迅速下達適切之命令與必要指示，使下屬能提早妥善運用哪些因素，從事各項作戰準備工作？【陸軍步兵連、排作戰教範】", options: { A: "時間。", B: "可用兵力。", C: "時間、人員。", D: "建制、增援、直接支援及一般支援。" } },
-      { id: 22, answer: "B", question: "遭敵空襲、化生放核攻擊、地面攻擊等警報，通常以何種手段警示？【陸軍步兵連、排作戰教範】", options: { A: "旗號通信。", B: "聲號通信。", C: "有限度通信。", D: "戰鬥通信。" } },
-      { id: 23, answer: "D", question: "連長受領任務後，必須儘速確認命令與任務之內容，即開始依照那些因素等進行分析過程，以奠定爾後作戰計畫擬定？【陸軍步兵連、排作戰教範】", options: { A: "天候、地形。", B: "任務、敵情。", C: "天候、地形及可使用之兵力。", D: "時間、任務、地形、敵情。" } },
-      { id: 24, answer: "C", question: "連長完成初步時間管制、分析那些因素後，結合上級作戰整備事項完成預備命令，並召集連部組及各排排長以表格或口述方式下達？【陸軍步兵連、排作戰教範】", options: { A: "地形、天候、敵情、任務。", B: "地形、天候。", C: "地形、天候、敵情、任務分析。", D: "敵情、準則。" } },
-      { id: 25, answer: "B", question: "通常連與空中連絡之信號為何？【陸軍步兵連、排作戰教範】", options: { A: "火力通信。", B: "鋪設布板。", C: "信號號。", D: "手臂記號。" } },
-      { id: 26, answer: "A", question: "防禦時，以何種通信手段為主？【陸軍步兵連、排作戰教範】", options: { A: "有線電及傳令。", B: "無線電。", C: "傳令。", D: "手臂記號。" } },
-      { id: 27, answer: "D", question: "攻擊時，以何種通信手段為主？【陸軍步兵連、排作戰教範】", options: { A: "有線電及傳令。", B: "無線電。", C: "傳令。", D: "無線電及傳令。" } },
-      { id: 28, answer: "B", question: "連建制戰鬥支援部隊為何？【陸軍步兵連、排作戰教範】", options: { A: "步兵排。", B: "60 迫擊砲組。", C: "通信排。", D: "81 迫擊砲排。" } },
-      { id: 29, answer: "D", question: "受領任務的步驟何者為非？【陸軍步兵連、排作戰教範】", options: { A: "確實瞭解任務。", B: "擬定初步時間管制。", C: "分析地形、天候、敵情。", D: "完成正式命令。" } },
-      { id: 30, answer: "B", question: "下達預備命令的步驟何者為非？【陸軍步兵連、排作戰教範】", options: { A: "當面敵情當前敵情及上級任務。", B: "上級任務。", C: "執行。", D: "下達預備命令。" } },
-      { id: 31, answer: "C", question: "擬定初步計畫的步驟何者為非？【陸軍步兵連、排作戰教範】", options: { A: "各部隊任務及編組。", B: "戰鬥隊形。", C: "支援部隊運用。", D: "警戒措施。" } },
-      { id: 32, answer: "A", question: "部隊機動時處置事項的步驟何者為非？【陸軍步兵連、排作戰教範】", options: { A: "規劃偵察。", B: "計畫下達命令。", C: "部隊調動。" } },
-      { id: 33, answer: "D", question: "機動作戰時，何種方式為主要通信手段？【陸軍步兵連、排作戰教範】", options: { A: "有線電。", B: "傳令。", C: "旗號。", D: "無線電。" } },
-      { id: 34, answer: "C", question: "連派出之斥候，下列何種正確？【陸軍步兵連、排作戰教範】", options: { A: "聯繫斥候。", B: "攻擊斥候。", C: "警戒斥候。", D: "防禦斥候。" } },
-      { id: 35, answer: "A", question: "警戒所用兵力，須視任務、敵情、地形、天候、可供使用部隊及警戒時間而定，通常最高不宜超過建制部隊多少？【陸軍步兵連、排作戰教範】", options: { A: "1/3。", B: "1/9。", C: "2/3。", D: "2/9。" } },
-      { id: 36, answer: "D", question: "選擇適當地點建立觀測所，須注意何種措施，以免遭敵襲擊？【陸軍步兵連、排作戰教範】", options: { A: "秘密、靜肅。", B: "警戒、戒備。", C: "秘匿、秘密。", D: "秘匿、戒備。" } },
-      { id: 37, answer: "A", question: "警戒所用兵力，須視任務、敵情、地形、天候、可供使用部隊及警戒時間而定，通常最少不宜低於建制部隊多少為原則？【陸軍步兵連、排作戰教範】", options: { A: "1/9。", B: "1/3。", C: "2/3。", D: "2/9。" } },
-      { id: 38, answer: "C", question: "適切管制部隊行動，運用哪些手段，秘匿連之行動，以減少連之危害？【陸軍步兵連、排作戰教範】", options: { A: "駐止間警戒。", B: "陣中要務。", C: "掩蔽、偽裝、疏散、夜間措施。", D: "夜間搜索、警戒。" } },
-      { id: 39, answer: "C", question: "行軍加速度區分何者正確。【陸軍步兵連、排作戰教範】", options: { A: "戰術行軍。", B: "戰鬥行軍。", C: "急行軍。", D: "行政行軍。" } },
-      { id: 40, answer: "D", question: "連長須派遣何種部隊，保持本隊與尖兵排之連絡。【陸軍步兵連、排作戰教範】", options: { A: "前衛。", B: "側衛。", C: "後衛。", D: "連絡伍。" } },
-      { id: 41, answer: "C", question: "攻擊基本方式何者為非？【陸軍步兵連、排作戰教範】", options: { A: "包圍。", B: "迂迴。", C: "奇襲。", D: "正面。" } },
-      { id: 42, answer: "B", question: "攻擊階段何者為非？【陸軍步兵連、排作戰教範】", options: { A: "攻擊準備。", B: "行軍運動。", C: "攻擊實施。", D: "接敵運動。" } },
-      { id: 43, answer: "D", question: "攻擊重點，集中絕對優勢之兵力、火力、衝擊力與精神力，形成攻擊重點，下列何者為非？【陸軍步兵連、排作戰教範】", options: { A: "兵力。", B: "火力。", C: "衝擊力。", D: "後勤力。" } },
-      { id: 44, answer: "A", question: "連局部警戒班派遣距離，通常距主陣地帶前緣多少公尺內，其警戒陣地須選擇於能觀測連防禦正面之要點。【陸軍步兵連、排作戰教範】", options: { A: "600 公尺。", B: "200 公尺。", C: "400 公尺。", D: "800 公尺。" } },
-      { id: 45, answer: "D", question: "陣地編成應著眼於何種考量、避免敵火損害及妨礙敵之機動，發揮陣地之整體功效？【陸軍步兵連、排作戰教範】", options: { A: "協調阻絕。", B: "周詳準備。", C: "適切利用地形。", D: "火力之發揚。" } },
-      { id: 46, answer: "D", question: "局部警戒或戰鬥前哨使用何種通信手段？【陸軍步兵連、排作戰教範】", options: { A: "有線電通信。", B: "聲視號。", C: "傳令。", D: "無線電通信。" } },
-      { id: 47, answer: "B", question: "戰鬥支援方式，下列何者正確？【陸軍步兵連、排作戰教範】", options: { A: "一般支援。", B: "以上皆是。", C: "直接支援。", D: "配屬。" } },
-      { id: 48, answer: "A", question: "擔任行軍、攻擊、防禦及轉進作戰中之何種部隊為主？【陸軍機械化步兵連作戰教範】", options: { A: "掩護（收容）部隊。", B: "主力部隊。", C: "後勤部隊。", D: "主攻部隊。" } },
-      { id: 49, answer: "A", question: "機步連的限制下列何者為非？【陸軍機械化步兵連作戰教範】", options: { A: "不須較多且複雜的後勤支援。", B: "當車頂門關閉後，視野受限制。", C: "當制空權或局部空優未獲得時，機動常受限制。" } },
-      { id: 50, answer: "B", question: "機械化步兵排與戰、砲、工協同，可遂行何種任務？【陸軍機械化步兵連作戰教範】", options: { A: "反滲透。", B: "反滲透及反空（機）降。", C: "反空（機）降。", D: "反裝甲。" } },
-      { id: 51, answer: "C", question: "81 迫擊砲排射擊命令應納入何種層級火力支援計畫管制？【陸軍機械化步兵連作戰教範】", options: { A: "連火力支援計畫。", B: "旅火力支援計畫。", C: "營火力支援計畫。", D: "班火力支援計畫。" } },
-      { id: 52, answer: "D", question: "指揮關係區分何者正確？【陸軍機械化步兵連作戰教範】", options: { A: "一般支援。", B: "增援。", C: "支援。", D: "配屬。" } },
-      { id: 53, answer: "C", question: "「戰鬥隊」由幾個不同單位編成？【陸軍機械化步兵連作戰教範】", options: { A: "2 個連部、2-5 個戰鬥排。", B: "1 個連部、2 個戰鬥排。", C: "1 個連部、2-5 個戰鬥排。", D: "1 個連部、2 個戰鬥排。" } },
-      { id: 54, answer: "C", question: "任務編組型態，分為哪幾種？【陸軍機械化步兵連作戰教範】", options: { A: "主從編組。", B: "其他編組。", C: "主從編組、平衡編組。", D: "屬性編組。" } },
-      { id: 55, answer: "B", question: "受領任務實施步驟為何？【陸軍機械化步兵連作戰教範】", options: { A: "確實瞭解敵情。", B: "確實瞭解任務。", C: "擬定初步作戰計畫。", D: "分析作戰態勢。" } },
-      { id: 56, answer: "B", question: "步兵連攻擊時預備隊需距離主攻部隊幾公尺？【陸軍機械化步兵連作戰教範】", options: { A: "60 公尺。", B: "150 公尺。", C: "170 公尺。", D: "90 公尺。" } },
-      { id: 57, answer: "C", question: "連長受命後，依據敵情上級任務實施狀況分析、判斷，擬定初步行動方案需包含哪些事項何者正確？【陸軍機械化步兵連作戰教範】", options: { A: "各行軍部隊編組。", B: "戰鬥配置。", C: "戰鬥隊形。", D: "建制部隊運用。" } },
-      { id: 58, answer: "D", question: "依據命令與準備事項督導下級從事作戰準備，下列實施的步驟何者為正確？【陸軍機械化步兵連作戰教範】", options: { A: "作戰準備及沙盤推演。", B: "戰備檢查及模型推演。", C: "戰前檢查及沙盤推演。", D: "戰備檢查及沙盤推演。" } },
-      { id: 59, answer: "C", question: "戰力之發揮，端賴適切之運用哪些手段，以期對臨機狀況作迅速之處置？【陸軍機械化步兵連作戰教範】", options: { A: "火力。", B: "兵力。", C: "掌握。", D: "後勤。" } },
-      { id: 60, answer: "D", question: "步兵連正面防禦通常距離多少公尺？【陸軍步兵連、排作戰教範】", options: { A: "300-600 公尺。", B: "150-400 公尺。", C: "170-300 公尺。", D: "600-1200 公尺。" } },
-      { id: 61, answer: "B", question: "連以何種通信連絡為主，以利部隊掌握？【陸軍機械化步兵連作戰教範】", options: { A: "有線電通信連絡。", B: "無線電通信連絡。", C: "信號號。", D: "戰門傳令。" } },
-      { id: 62, answer: "B", question: "機步連於執行作戰任務編組變更時，通常使用何種命令行之？【陸軍機械化步兵連作戰教範】", options: { A: "指揮命令。", B: "個別命令。", C: "預備命令。", D: "戰鬥命令。" } },
-      { id: 63, answer: "C", question: "為肆應現代戰爭要求，連長通常可運用何種應達成之任務或目標，俾所屬幹部能依狀況而適切執行之？【陸軍機械化步兵連作戰教範】", options: { A: "複雜指示。", B: "快速指示。", C: "簡明指示。", D: "扼要指示。" } },
-      { id: 64, answer: "B", question: "部隊指揮重點為何，連長不論於何時何地，應以身作則，嚴整紀律，奠定指揮功能？【陸軍機械化步兵連作戰教範】", options: { A: "火力。", B: "軍紀。", C: "兵力。", D: "教戰守則。" } },
-      { id: 65, answer: "A", question: "連無線電網之構成，可分為連指揮網及排指揮網，連輻重則加入何種層級行政網？【陸軍機械化步兵連作戰教範】", options: { A: "營行政網。", B: "排行政網。", C: "旅行政網。", D: "連行政網。" } },
-      { id: 66, answer: "D", question: "有線電較無線電易於保密，通常於何種作戰時使用？【陸軍機械化步兵連作戰教範】", options: { A: "行軍或攻擊。", B: "行軍或防禦。", C: "攻擊或防禦。", D: "集結（宿營）或防禦。" } },
-      { id: 67, answer: "B", question: "何者為戰鬥支援部隊？【陸軍機械化步兵連作戰教範】", options: { A: "步兵。", B: "工兵。", C: "裝甲兵。", D: "機械化步兵。" } },
-      { id: 68, answer: "B", question: "具高度的機動力，可行快速分合運動與有限度之越野能力，狀況許可，亦能徒涉？【陸軍機械化步兵連作戰教範】", options: { A: "作戰能力。", B: "越野能力。", C: "防空能力。", D: "戰技能力。" } },
-      { id: 69, answer: "D", question: "受領任務的步驟何者為非？【陸軍機械化步兵連作戰教範】", options: { A: "確實瞭解任務。", B: "擬定初步時間管制。", C: "分析地形、天候、敵情。", D: "完成正式命令。" } },
-      { id: 70, answer: "B", question: "下達預備命令的內容何者為非？【陸軍機械化步兵連作戰教範】", options: { A: "當面敵情。", B: "下級任務。", C: "執行。", D: "上級任務。" } },
-      { id: 71, answer: "C", question: "擬定初步計畫的內容何者為非？【陸軍機械化步兵連作戰教範】", options: { A: "各部隊任務及編組。", B: "戰鬥隊形。", C: "支援部隊運用。", D: "警戒措施。" } },
-      { id: 72, answer: "A", question: "處置下列事項的步驟何者為非？【陸軍機械化步兵連作戰教範】", options: { A: "規劃偵察。", B: "計畫下達命令。", C: "部隊調動。", D: "計畫偵察。" } },
-      { id: 73, answer: "B", question: "何種要素為指揮官左右戰局主宰戰場之重要手段，故應妥為計畫保持機動，以配合兵力運用計畫？【陸軍機械化步兵連作戰教範】", options: { A: "隊形。", B: "火力。", C: "戰鬥程序。", D: "行動程序。" } },
-      { id: 74, answer: "D", question: "戰鬥間之火力運用，以何種火力為優先，連長應充分運用其本身之機砲火力，配合上級火力支援，殲滅敵軍？【陸軍機械化步兵連作戰教範】", options: { A: "轉移火力。", B: "機槍火力。", C: "車裝火力。", D: "建制火力。" } },
-      { id: 75, answer: "C", question: "輜重通常區分為哪幾類？【陸軍機械化步兵連作戰教範】", options: { A: "戰鬥輜重。", B: "戰鬥輜重與行政輜重。", C: "戰鬥輜重與日用輜重。", D: "行政輜重與日用輜重。" } },
-      { id: 76, answer: "C", question: "情報蒐集範圍何者為非？【陸軍機械化步兵連作戰教範】", options: { A: "敵情。", B: "天候。", C: "商情。", D: "戰地人文。" } },
-      { id: 77, answer: "C", question: "情報作業程序何者為非？【陸軍機械化步兵連作戰教範】", options: { A: "指導。", B: "蒐集。", C: "修正。", D: "分發與運用。" } },
-      { id: 78, answer: "B", question: "機步部隊於適當加強其偵測器材後，可擔任任務何者為非？【陸軍機械化步兵連作戰教範】", options: { A: "道路搜索。", B: "威力搜索。", C: "局地搜索。", D: "區域搜索。" } },
-      { id: 79, answer: "D", question: "觀測通常在監視敵情、觀察地形、測度天候及射彈觀測等，主在運用何種行動要領，觀察敵之行動，尋求破敵之機？【陸軍機械化步兵連作戰教範】", options: { A: "一面展、一面想、一面打。", B: "一面看、一面打。", C: "一面看、一面想、一面修正。", D: "一面看、一面想、一面打。" } },
-      { id: 80, answer: "A", question: "運用敵無法克服之天然障礙，作為我之掩護，以節約兵力，連於戰鬥時，通常採取下列何種手段，維護自身安全？【陸軍機械化步兵連作戰教範】", options: { A: "火力掩護。", B: "火力戰場。", C: "戰場掩護。", D: "交互掩護。" } },
-      { id: 81, answer: "C", question: "機步連主要通信手段為何？【陸軍機械化步兵連作戰教範】", options: { A: "有線電。", B: "信記號。", C: "無線電。", D: "手臂記號。" } },
-      { id: 82, answer: "C", question: "指揮關係分為哪幾類？【陸軍機械化步兵連作戰教範】", options: { A: "建制、編配、配屬及支援。", B: "建制、編配、配屬及鄰接友軍。", C: "建制、編配、配屬及作戰管制。", D: "建制、增援、直接支援及一般支援。" } },
-      { id: 83, answer: "D", question: "連之行軍隊形，下列何者正確？【陸軍機械化步兵連作戰教範】", options: { A: "V 隊形。", B: "三角隊形。", C: "戰鬥隊形。", D: "滲透隊形。" } },
-      { id: 84, answer: "B", validOrigKeys: ["B", "C", "D"], question: "密集隊形為車輛密度每公里多少輛？【陸軍機械化步兵連作戰教範】", options: { A: "10 輛。", B: "20 輛。", C: "20 輛。", D: "20 輛。" } },
-      { id: 85, answer: "C", question: "行軍依速度區分何者正確。【陸軍機械化步兵連作戰教範】", options: { A: "戰術行軍。", B: "行政行軍。", C: "急行軍。", D: "戰鬥行軍。" } },
-      { id: 86, answer: "D", question: "連可擔任上級之警戒部隊；其任務概可區分何者正確？【陸軍機械化步兵連作戰教範】", options: { A: "前哨。", B: "戰鬥搜索。", C: "戰鬥巡邏。", D: "後衛。" } },
-      { id: 87, answer: "C", question: "攻擊基本方式何者為非？【陸軍機械化步兵連作戰教範】", options: { A: "包圍。", B: "迂迴。", C: "奇襲。", D: "正面。" } },
-      { id: 88, answer: "B", question: "攻擊階段何者為非？【陸軍機械化步兵連作戰教範】", options: { A: "攻擊準備。", B: "行軍運動。", C: "攻擊實施。", D: "接敵運動。" } },
-      { id: 89, answer: "D", question: "攻擊時，應充分發揮機械化步兵連特性，以旺盛之企圖心，遂行機動殲敵，其基本要領何者為非？【陸軍機械化步兵連作戰教範】", options: { A: "側面選點。", B: "乘虛蹈隙。", C: "迅速斷線。", D: "正面交戰。" } },
-      { id: 90, answer: "C", question: "下車戰鬥時機何者錯誤？【陸軍機械化步兵連作戰教範】", options: { A: "敵火對機砲戰鬥車產生危害，無法乘車前進時。", B: "地形限制乘車攻擊時。", C: "地形通行良好。", D: "清除反甲車障礙物，或清除敵戰防武器時。" } },
-      { id: 91, answer: "A", question: "連局部警戒之部署，應依上級之全般警戒計畫，並協調鄰接友軍派遣之。其位置通常距主陣地前約？公尺之直射武器支援掩護及通信掌握距離內。【陸軍機械化步兵連作戰教範】", options: { A: "400-600 公尺。", B: "100-200 公尺。", C: "800-2000 公尺。", D: "100-300 公尺。" } },
-      { id: 92, answer: "D", question: "連防禦計畫作為、陣地編成與實施，須考慮下列事項何者錯誤？【陸軍機械化步兵連作戰教範】", options: { A: "協調之火力與阻絕。", B: "周詳準備。", C: "適切利用地形。", D: "利用兵力。" } },
-      { id: 93, answer: "B", question: "防禦時之火力運用，通常所區分射擊階段，下列何者錯誤？【陸軍機械化步兵連作戰教範】", options: { A: "遠距離射擊。", B: "遠端射擊。", C: "近距離射擊。", D: "防護射擊。" } },
-      { id: 94, answer: "D", question: "逆襲要領，下列何者錯誤？【陸軍機械化步兵連作戰教範】", options: { A: "阻止尖端。", B: "固守肩部。", C: "封鎖底部。", D: "反擊腰部。" } },
-      { id: 95, answer: "D", question: "連之行軍隊形分為幾種？【陸軍機械化步兵連作戰教範】", options: { A: "疏散隊形。", B: "密集隊形。", C: "滲透隊形。", D: "以上皆是。" } },
-      { id: 96, answer: "C", question: "以何種通信手段為主要之工具，有線電及傳令、聲、視號通信為輔，並請求交替、重疊使用，相互配合，確保通信連絡之暢通？【陸軍機械化步兵連作戰教範】", options: { A: "有線電。", B: "信記號。", C: "無線電。", D: "手臂記號。" } },
-      { id: 97, answer: "B", question: "防空區分何者正確？【陸軍機械化步兵連作戰教範】", options: { A: "部隊防空。", B: "積極防空。", C: "消極防空。" } },
-      { id: 98, answer: "A", question: "機步部隊戰鬥隊形可區分乘車戰鬥隊形及何種隊形兩大類？【陸軍機械化步兵連作戰教範】", options: { A: "下車戰鬥隊形。", B: "三角隊形。", C: "縱隊。", D: "V 隊形。" } },
-      { id: 99, answer: "B", question: "疏散隊形為車輛密度每公里幾輛？【陸軍機械化步兵連作戰教範】", options: { A: "30 輛。", B: "10 輛。", C: "20 輛。", D: "40 輛。" } },
-      { id: 100, answer: "C", question: "疏散隊形車輛間隔車距幾公尺？【陸軍機械化步兵連作戰教範】", options: { A: "40-50 公尺。", B: "40-50 公尺。", C: "80-100 公尺。", D: "40-60 公尺。" } }
+    const ENGLISH_BANK = [
+      // 一、字彙（31 題）
+      {
+        id: 1, category: 'vocab', label: '一、字彙｜第 1 題', answer: 'C',
+        question: 'I glanced at my watch and realized _______.',
+        zh: '我瞥了一眼手錶，意識到該上課了。',
+        options: {
+          A: 'it was that time for class（語序錯誤，that 位置不當）',
+          B: 'it that time was for class（語序錯誤，be 動詞位置不當）',
+          C: 'that it was time for class（that 引導名詞子句，it was time for... 該做某事的時間了）',
+          D: 'that time it was for class（語序倒裝錯誤）'
+        }
+      },
+      {
+        id: 2, category: 'vocab', label: '一、字彙｜第 2 題', answer: 'D',
+        question: 'After we _______ our equipment, we went back to our camp.',
+        zh: '我們檢查完裝備後，便返回營區。',
+        options: {
+          A: 'appointed（任命；指派）',
+          B: 'accomplished（完成；達成）',
+          C: 'approved（批准；核准）',
+          D: 'inspected（檢查；檢閱）'
+        }
+      },
+      {
+        id: 3, category: 'vocab', label: '一、字彙｜第 3 題', answer: 'A',
+        question: 'Can you _______ a good movie for this weekend?',
+        zh: '你能推薦一部這週末好看的電影嗎？',
+        options: {
+          A: 'recommend（推薦；建議）',
+          B: 'recommended（過去式，助動詞 Can 後須接原形動詞）',
+          C: 'recommending（動名詞／現在分詞）',
+          D: 'to recommend（不定詞，Can 後不接 to）'
+        }
+      },
+      {
+        id: 4, category: 'vocab', label: '一、字彙｜第 4 題', answer: 'B',
+        question: 'The officer gave the _______ to advance.',
+        zh: '軍官下達了前進的命令。',
+        options: {
+          A: 'request（請求；要求）',
+          B: 'command（命令；指揮）',
+          C: 'suggestion（建議）',
+          D: 'invitation（邀請）'
+        }
+      },
+      {
+        id: 5, category: 'vocab', label: '一、字彙｜第 5 題', answer: 'C',
+        question: 'The soldiers _______ in the field for three hours.',
+        zh: '士兵們在野外訓練了三個小時（強調持續至今）。',
+        options: {
+          A: 'train（現在簡單式，表習慣）',
+          B: 'training（缺少 be 動詞）',
+          C: 'have trained（現在完成式，搭配 for + 一段時間表持續動作）',
+          D: 'are train（被動語態誤用原形動詞）'
+        }
+      },
+      {
+        id: 6, category: 'vocab', label: '一、字彙｜第 6 題', answer: 'A',
+        question: 'The mission was _______ because of bad weather.',
+        zh: '由於天候不佳，該項任務被取消了。',
+        options: {
+          A: 'canceled（取消）',
+          B: 'completed（完成）',
+          C: 'celebrated（慶祝）',
+          D: 'created（創造）'
+        }
+      },
+      {
+        id: 7, category: 'vocab', label: '一、字彙｜第 7 題', answer: 'D',
+        question: 'Every soldier must _______ the safety rules during live-fire training.',
+        zh: '每位士兵在實彈射擊訓練期間都必須遵守安全規定。',
+        options: {
+          A: 'follows（第三人稱單數，助動詞 must 後須接原形）',
+          B: 'following（分詞，must 後不接 V-ing）',
+          C: 'followed（過去式，must 後不接過去式）',
+          D: 'follow（遵守；遵循，原形動詞）'
+        }
+      },
+      {
+        id: 8, category: 'vocab', label: '一、字彙｜第 8 題', answer: 'B',
+        question: 'We need more _______ to carry out this rescue operation.',
+        zh: '我們需要更多人員來執行這次救援行動。',
+        options: {
+          A: 'furniture（家具）',
+          B: 'personnel（人員；全體職員／官兵）',
+          C: 'luggage（行李）',
+          D: 'scenery（風景）'
+        }
+      },
+      {
+        id: 9, category: 'vocab', label: '一、字彙｜第 9 題', answer: 'C',
+        question: 'The platoon leader ordered his men to take _______ immediately.',
+        zh: '排長命令部屬立即尋找掩蔽。',
+        options: {
+          A: 'vacation（假期）',
+          B: 'medicine（藥物）',
+          C: 'cover（掩蔽；掩護，take cover 找掩護）',
+          D: 'notes（筆記）'
+        }
+      },
+      {
+        id: 10, category: 'vocab', label: '一、字彙｜第 10 題', answer: 'A',
+        question: 'If it _______ tomorrow, the outdoor drill will be postponed.',
+        zh: '如果明天下雨，戶外操演將會順延。',
+        options: {
+          A: 'rains（條件副詞子句以現在簡單式代替未來式）',
+          B: 'will rain（if 條件子句不用 will）',
+          C: 'rained（過去式，與主要子句 will be 時態不符）',
+          D: 'raining（缺少 be 動詞）'
+        }
+      },
+      {
+        id: 11, category: 'vocab', label: '一、字彙｜第 11 題', answer: 'D',
+        question: 'All troops must wear protective _______ in the combat zone.',
+        zh: '所有部隊在作戰區都必須穿戴防護裝備。',
+        options: {
+          A: 'jewelry（珠寶）',
+          B: 'costumes（戲服；裝扮）',
+          C: 'curtains（窗簾）',
+          D: 'gear（裝備；用具，protective gear 防護裝備）'
+        }
+      },
+      {
+        id: 12, category: 'vocab', label: '一、字彙｜第 12 題', answer: 'B',
+        question: 'The convoy moved slowly through the narrow mountain _______.',
+        zh: '車隊緩慢地通過狹窄的山路／隘口。',
+        options: {
+          A: 'ocean（海洋）',
+          B: 'pass（隘口；山口；通道）',
+          C: 'ceiling（天花板）',
+          D: 'island（島嶼）'
+        }
+      },
+      {
+        id: 13, category: 'vocab', label: '一、字彙｜第 13 題', answer: 'C',
+        question: 'He was promoted to sergeant because of his outstanding _______.',
+        zh: '他因傑出的領導統御能力而晉升為士官。',
+        options: {
+          A: 'laziness（懶惰）',
+          B: 'weakness（弱點）',
+          C: 'leadership（領導能力；領導統御）',
+          D: 'carelessness（粗心大意）'
+        }
+      },
+      {
+        id: 14, category: 'vocab', label: '一、字彙｜第 14 題', answer: 'A',
+        question: 'The radar system can _______ enemy aircraft from 200 miles away.',
+        zh: '該雷達系統能從兩百英里外偵測到敵機。',
+        options: {
+          A: 'detect（偵測；探測）',
+          B: 'ignore（忽略）',
+          C: 'forget（忘記）',
+          D: 'borrow（借入）'
+        }
+      },
+      {
+        id: 15, category: 'vocab', label: '一、字彙｜第 15 題', answer: 'D',
+        question: 'Please check your _______ before entering the shooting range.',
+        zh: '進入靶場前請檢查你的彈藥。',
+        options: {
+          A: 'stationery（文具）',
+          B: 'groceries（食品雜貨）',
+          C: 'beverages（飲料）',
+          D: 'ammunition（彈藥）'
+        }
+      },
+      {
+        id: 16, category: 'vocab', label: '一、字彙｜第 16 題', answer: 'B',
+        question: 'The general _______ the troops for their bravery in battle.',
+        zh: '將軍表揚部隊在戰鬥中的英勇表現。',
+        options: {
+          A: 'praise（原形動詞，主詞為單數且敘述過去事實）',
+          B: 'praised（表揚；讚揚，過去式）',
+          C: 'praising（分詞，缺少助動詞）',
+          D: 'to praise（不定詞，缺少主要動詞）'
+        }
+      },
+      {
+        id: 17, category: 'vocab', label: '一、字彙｜第 17 題', answer: 'C',
+        question: 'Good _______ is essential between headquarters and frontline units.',
+        zh: '指揮部與前線單位之間良好的通信聯絡至關重要。',
+        options: {
+          A: 'pollution（污染）',
+          B: 'decoration（裝飾）',
+          C: 'communication（通信；聯絡；溝通）',
+          D: 'population（人口）'
+        }
+      },
+      {
+        id: 18, category: 'vocab', label: '一、字彙｜第 18 題', answer: 'A',
+        question: 'The scouts went ahead to _______ the terrain.',
+        zh: '斥候先行前往偵察地形。',
+        options: {
+          A: 'reconnoiter（偵察；勘察）',
+          B: 'entertain（娛樂）',
+          C: 'abandon（遺棄；放棄）',
+          D: 'hesitate（猶豫）'
+        }
+      },
+      {
+        id: 19, category: 'vocab', label: '一、字彙｜第 19 題', answer: 'D',
+        question: 'We must maintain strict _______ at night so the enemy cannot find us.',
+        zh: '我們在夜間必須保持嚴格的燈火與聲響管制（靜肅），以免敵軍發現。',
+        options: {
+          A: 'noise（噪音）',
+          B: 'party（派對）',
+          C: 'laughter（笑聲）',
+          D: 'discipline（紀律；管制，light and noise discipline 燈火與音響紀律）'
+        }
+      },
+      {
+        id: 20, category: 'vocab', label: '一、字彙｜第 20 題', answer: 'B',
+        question: 'The wounded soldier was evacuated by _______ to the field hospital.',
+        zh: '受傷的士兵由直升機後送至野戰醫院。',
+        options: {
+          A: 'submarine（潛水艇）',
+          B: 'helicopter（直升機）',
+          C: 'bicycle（腳踏車）',
+          D: 'bulldozer（推土機）'
+        }
+      },
+      {
+        id: 21, category: 'vocab', label: '一、字彙｜第 21 題', answer: 'C',
+        question: 'Neither the captain nor the lieutenants _______ aware of the change.',
+        zh: '連長和排長們都不知道這項變更。',
+        options: {
+          A: 'was（Neither A nor B 動詞採就近原則，lieutenants 為複數）',
+          B: 'is（單數現在式，與複數主詞不符）',
+          C: 'were（就近配合複數名詞 lieutenants，用複數過去式 were）',
+          D: 'be（原形動詞，缺少助動詞）'
+        }
+      },
+      {
+        id: 22, category: 'vocab', label: '一、字彙｜第 22 題', answer: 'A',
+        question: 'The infantry unit set up a defensive _______ around the hill.',
+        zh: '步兵單位在山丘周圍建立了防禦陣地／防線。',
+        options: {
+          A: 'perimeter（周界；防線，defensive perimeter 環形防禦陣地）',
+          B: 'thermometer（溫度計）',
+          C: 'diameter（直徑）',
+          D: 'barometer（氣壓計）'
+        }
+      },
+      {
+        id: 23, category: 'vocab', label: '一、字彙｜第 23 題', answer: 'D',
+        question: 'By the time reinforcements arrived, the defenders _______ out of ammo.',
+        zh: '在增援部隊抵達之前，守軍的彈藥就已經耗盡了。',
+        options: {
+          A: 'run（現在式，與 arrived 時態不符）',
+          B: 'running（分詞，缺少助動詞）',
+          C: 'have run（現在完成式，應用過去完成式表「過去的過去」）',
+          D: 'had run（過去完成式，表示在 arrived 之前已發生的動作）'
+        }
+      },
+      {
+        id: 24, category: 'vocab', label: '一、字彙｜第 24 題', answer: 'B',
+        question: 'The bridge was destroyed to _______ the enemy’s advance.',
+        zh: '橋樑被炸毀以遲滯敵軍的前進。',
+        options: {
+          A: 'delays（第三人稱單數，不定詞 to 後接原形）',
+          B: 'delay（遲滯；延誤，to + 原形動詞表目的）',
+          C: 'delayed（過去式）',
+          D: 'delaying（動名詞）'
+        }
+      },
+      {
+        id: 25, category: 'vocab', label: '一、字彙｜第 25 題', answer: 'C',
+        question: 'Soldiers use _______ to blend in with the forest environment.',
+        zh: '士兵使用偽裝來融入森林環境。',
+        options: {
+          A: 'flashlights（手電筒）',
+          B: 'megaphones（擴音器）',
+          C: 'camouflage（偽裝）',
+          D: 'fireworks（煙火）'
+        }
+      },
+      {
+        id: 26, category: 'vocab', label: '一、字彙｜第 26 題', answer: 'A',
+        question: 'He speaks English _______ enough to act as an interpreter.',
+        zh: '他的英語說得夠流利，足以擔任口譯員。',
+        options: {
+          A: 'fluently（副詞「流利地」，修飾動詞 speaks，且副詞置於 enough 之前）',
+          B: 'fluent（形容詞「流利的」，不能修飾一般動詞 speaks）',
+          C: 'fluency（名詞「流利度」）',
+          D: 'more fluent（形容詞比較級，不與 enough 連用）'
+        }
+      },
+      {
+        id: 27, category: 'vocab', label: '一、字彙｜第 27 題', answer: 'D',
+        question: 'The _______ provided vital intelligence about enemy troop movements.',
+        zh: '這位線民／偵察員提供了關於敵軍部隊調動的關鍵情報。',
+        options: {
+          A: 'chef（主廚）',
+          B: 'tailor（裁縫師）',
+          C: 'plumber（水電工）',
+          D: 'informant（線民；情報提供者）'
+        }
+      },
+      {
+        id: 28, category: 'vocab', label: '一、字彙｜第 28 題', answer: 'B',
+        question: 'Make sure your rifle is on _______ before moving through the brush.',
+        zh: '穿越灌木叢前，務必確認你的步槍已關保險。',
+        options: {
+          A: 'safely（副詞「安全地」）',
+          B: 'safe（保險位置，on safe 關保險狀態）',
+          C: 'save（動詞「拯救；儲存」）',
+          D: 'saving（動名詞「儲蓄；拯救」）'
+        }
+      },
+      {
+        id: 29, category: 'vocab', label: '一、字彙｜第 29 題', answer: 'C',
+        question: 'A sudden _______ caught the patrol off guard in the valley.',
+        zh: '一場突如其來的伏擊讓山谷中的巡邏隊措手不及。',
+        options: {
+          A: 'banquet（宴會）',
+          B: 'parade（遊行；閱兵）',
+          C: 'ambush（伏擊；埋伏）',
+          D: 'concert（音樂會）'
+        }
+      },
+      {
+        id: 30, category: 'vocab', label: '一、字彙｜第 30 題', answer: 'A',
+        question: 'The supply truck delivered food, water, and _______ to the outpost.',
+        zh: '補給卡車將食物、飲水和醫療物資運送到前哨站。',
+        options: {
+          A: 'medical supplies（醫療補給品）',
+          B: 'office chairs（辦公椅）',
+          C: 'musical instruments（樂器）',
+          D: 'wedding gifts（結婚禮物）'
+        }
+      },
+      {
+        id: 31, category: 'vocab', label: '一、字彙｜第 31 題', answer: 'D',
+        question: 'The squad leader briefed his team on the _______ before departure.',
+        zh: '班長在出發前向全班簡報了作戰任務。',
+        options: {
+          A: 'recipe（食譜）',
+          B: 'novel（小說）',
+          C: 'comedy（喜劇）',
+          D: 'objective（目標；作戰任務目標）'
+        }
+      },
+
+      // 二、英翻中（30 題）
+      {
+        id: 32, category: 'trans', label: '二、英翻中｜第 1 題', answer: 'B',
+        question: 'Hold your fire until the enemy enters the kill zone.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '敵軍進入殲滅區時立即停止射擊。',
+          B: '在敵軍進入殲滅區之前，暫停射擊（忍住不開火）。',
+          C: '握緊你的武器直到敵軍撤離殲滅區。',
+          D: '向進入殲滅區的友軍發射照明彈。'
+        }
+      },
+      {
+        id: 33, category: 'trans', label: '二、英翻中｜第 2 題', answer: 'A',
+        question: 'The platoon is conducting a night reconnaissance patrol.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '該排正在執行夜間偵察巡邏。',
+          B: '該連已經結束夜間實彈射擊演練。',
+          C: '該排正在進行日間防禦工事構築。',
+          D: '該班正準備撤離夜間集結地區。'
+        }
+      },
+      {
+        id: 34, category: 'trans', label: '二、英翻中｜第 3 題', answer: 'C',
+        question: 'All personnel must report to the assembly area at 0500 hours.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '所有人員必須在下午五點前離開集結地區。',
+          B: '部分幹部應於零五時前往靶場報到。',
+          C: '全體人員必須於零五時整至集結地區報到。',
+          D: '全體官兵可於零五時後自由返回營區。'
+        }
+      },
+      {
+        id: 35, category: 'trans', label: '二、英翻中｜第 4 題', answer: 'D',
+        question: 'Maintain radio silence unless you encounter enemy forces.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '即使遭遇敵軍也絕對不可使用無線電。',
+          B: '與敵軍交戰時請關閉所有通信器材。',
+          C: '請持續使用無線電回報友軍位置。',
+          D: '除非遭遇敵軍，否則保持無線電靜默。'
+        }
+      },
+      {
+        id: 36, category: 'trans', label: '二、英翻中｜第 5 題', answer: 'B',
+        question: 'The armored battalion broke through the enemy’s main line of defense.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '裝甲旅在敵軍主防線前被迫停止前進。',
+          B: '該裝甲營突破了敵軍的主防線。',
+          C: '敵軍裝甲營成功守住了主要防禦陣地。',
+          D: '步兵營正沿著敵軍主防線進行迂迴運動。'
+        }
+      },
+      {
+        id: 37, category: 'trans', label: '二、英翻中｜第 6 題', answer: 'A',
+        question: 'Provide suppressing fire while the first squad maneuvers to the flank.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '當第一班向側翼機動時，提供壓制火力。',
+          B: '當第一班撤退時，停止所有火力支援。',
+          C: '第一班在正面攻擊時，其餘人員保持隱蔽。',
+          D: '掩護第一班向後方集結區轉進。'
+        }
+      },
+      {
+        id: 38, category: 'trans', label: '二、英翻中｜第 7 題', answer: 'C',
+        question: 'Check your compass and map to confirm our current coordinates.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '收起指北針與地圖並準備夜間行軍。',
+          B: '向指揮所請求新的地圖與通信諸元。',
+          C: '檢查你的指北針和地圖，以確認我們目前的座標。',
+          D: '根據指北針方向標示出敵軍砲兵陣地。'
+        }
+      },
+      {
+        id: 39, category: 'trans', label: '二、英翻中｜第 8 題', answer: 'D',
+        question: 'Reinforcements are on the way and will arrive within twenty minutes.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '增援部隊因天候因素將延後二十分鐘出發。',
+          B: '先遣部隊已於二十分鐘前抵達目標區。',
+          C: '補給車隊將在二十分鐘後撤離前線。',
+          D: '增援部隊正在途中，將於二十分鐘內抵達。'
+        }
+      },
+      {
+        id: 40, category: 'trans', label: '二、英翻中｜第 9 題', answer: 'B',
+        question: 'Secure the high ground before nightfall.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '在黎明前放棄該處高地陣地。',
+          B: '在天黑前佔領並確保該高地。',
+          C: '入夜後再行偵察高地周邊地形。',
+          D: '在黃昏時分將重武器撤下高地。'
+        }
+      },
+      {
+        id: 41, category: 'trans', label: '二、英翻中｜第 10 題', answer: 'A',
+        question: 'The company commander briefed the platoon leaders on the operation order.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '連長向各排長簡報作戰命令。',
+          B: '營長向全連官兵下達行軍紀律。',
+          C: '各排長向連長回報戰備檢查結果。',
+          D: '連長正與輔導長研擬政治作戰計畫。'
+        }
+      },
+      {
+        id: 42, category: 'trans', label: '二、英翻中｜第 11 題', answer: 'C',
+        question: 'Watch out for landmines and booby traps along the trail.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '沿著小徑迅速排除所有障礙物。',
+          B: '在小徑兩側埋設地雷以阻絕敵軍。',
+          C: '小心沿途小徑上的地雷與詭雷。',
+          D: '確認小徑安全無虞後再行通過。'
+        }
+      },
+      {
+        id: 43, category: 'trans', label: '二、英翻中｜第 12 題', answer: 'D',
+        question: 'Artillery support has been requested to neutralize the enemy bunker.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '敵軍砲兵正對我軍碉堡實施猛烈射擊。',
+          B: '已取消對敵軍陣地的空中火力支援。',
+          C: '我軍已成功佔領並修復敵軍碉堡。',
+          D: '已申請砲兵火力支援以制壓摧毀敵軍碉堡。'
+        }
+      },
+      {
+        id: 44, category: 'trans', label: '二、英翻中｜第 13 題', answer: 'B',
+        question: 'Keep a safe interval between vehicles during the convoy movement.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '車隊行進時應盡量縮短車輛間距以防插隊。',
+          B: '車隊機動期間，車輛之間應保持安全車距。',
+          C: '車隊抵達宿營地後應立即進行偽裝。',
+          D: '夜間行軍時所有車輛必須關閉車燈。'
+        }
+      },
+      {
+        id: 45, category: 'trans', label: '二、英翻中｜第 14 題', answer: 'A',
+        question: 'The medic applied a tourniquet to stop the severe bleeding.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '醫護兵使用止血帶以止住嚴重出血。',
+          B: '醫護兵將傷患抬上擔架準備後送。',
+          C: '士兵自行包紮傷口並繼續投入戰鬥。',
+          D: '軍醫正在檢查傷患的呼吸與脈搏。'
+        }
+      },
+      {
+        id: 46, category: 'trans', label: '二、英翻中｜第 15 題', answer: 'C',
+        question: 'Our mission is to defend this sector at all costs.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '我們的任務是在必要時有序撤離此防區。',
+          B: '我們的任務是偵察此防區的敵軍兵力。',
+          C: '我們的任務是不惜一切代價守住這個防區。',
+          D: '我們的任務是支援友軍進攻相鄰防區。'
+        }
+      },
+      {
+        id: 47, category: 'trans', label: '二、英翻中｜第 16 題', answer: 'D',
+        question: 'Zero your rifle before participating in the marksmanship qualification.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '射擊鑑測結束後請立即清槍並擦拭步槍。',
+          B: '領取步槍後直接進入射擊線準備鑑測。',
+          C: '檢查步槍彈匣是否裝滿實彈。',
+          D: '參加射擊鑑測前，先完成步槍歸零校正。'
+        }
+      },
+      {
+        id: 48, category: 'trans', label: '二、英翻中｜第 17 題', answer: 'B',
+        question: 'Enemy snipers were spotted in the ruined buildings.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '我軍狙擊手已進入廢棄建築物建立觀測所。',
+          B: '在廢墟建築物中發現了敵軍狙擊手。',
+          C: '砲兵火力摧毀了藏有敵軍的建築物。',
+          D: '巡邏隊正在逐屋搜索廢棄的城鎮。'
+        }
+      },
+      {
+        id: 49, category: 'trans', label: '二、英翻中｜第 18 題', answer: 'A',
+        question: 'Requesting immediate air support at grid reference 452-891.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '請求立即對座標 452-891 實施空中火力支援。',
+          B: '空中支援將於座標 452-891 空投補給物資。',
+          C: '發現敵機正在座標 452-891 上空盤旋偵察。',
+          D: '我軍直升機已降落於座標 452-891 接運傷患。'
+        }
+      },
+      {
+        id: 50, category: 'trans', label: '二、英翻中｜第 19 題', answer: 'C',
+        question: 'Non-commissioned officers are the backbone of the Army.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '參謀軍官是制定作戰計畫的核心人員。',
+          B: '新進士兵是部隊戰力延續的基礎。',
+          C: '士官是陸軍的中堅骨幹。',
+          D: '後勤部隊是維持作戰持續力的關鍵。'
+        }
+      },
+      {
+        id: 51, category: 'trans', label: '二、英翻中｜第 20 題', answer: 'D',
+        question: 'Deploy smoke grenades to conceal our withdrawal.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '投擲破片手榴彈以阻擋敵軍追擊。',
+          B: '發射信號彈通知友軍我方正在撤退。',
+          C: '使用照明彈標示我軍撤離路線。',
+          D: '施放煙幕彈以掩護我軍撤離。'
+        }
+      },
+      {
+        id: 52, category: 'trans', label: '二、英翻中｜第 21 題', answer: 'B',
+        question: 'All weapons must be cleared and inspected before leaving the range.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '進入靶場前必須先領取彈藥並裝填。',
+          B: '離開靶場前，所有武器都必須完成清槍與檢查。',
+          C: '靶場射擊完畢後請將武器留置於槍架上。',
+          D: '只有故障的武器才需要送交檢查。'
+        }
+      },
+      {
+        id: 53, category: 'trans', label: '二、英翻中｜第 22 題', answer: 'A',
+        question: 'The terrain in this area is too rugged for wheeled vehicles.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '這個地區的地形過於崎嶇，不適合輪型車輛通行。',
+          B: '這片平原地形平坦，非常適合裝甲車隊高速機動作戰。',
+          C: '輪型車輛必須加裝防滑鏈才能通過泥濘路段。',
+          D: '工兵部隊正在修復通往山區的道路。'
+        }
+      },
+      {
+        id: 54, category: 'trans', label: '二、英翻中｜第 23 題', answer: 'C',
+        question: 'Establish an observation post overlooking the main road.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '在主要道路上設置路障並派遣哨兵盤查。',
+          B: '沿著主要道路進行威力搜索。',
+          C: '建立一個能俯瞰主要道路的觀測所。',
+          D: '破壞主要道路上的橋樑以阻絕敵軍。'
+        }
+      },
+      {
+        id: 55, category: 'trans', label: '二、英翻中｜第 24 題', answer: 'D',
+        question: 'The squad successfully repelled three enemy counterattacks.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '該班對敵軍陣地發起了三次猛烈逆襲。',
+          B: '敵軍三次反攻迫使該班退守第二線陣地。',
+          C: '該班正準備迎擊敵軍可能發動的反攻。',
+          D: '該班成功擊退了敵軍的三次反攻。'
+        }
+      },
+      {
+        id: 56, category: 'trans', label: '二、英翻中｜第 25 題', answer: 'B',
+        question: 'Put on your gas mask immediately when the chemical alarm sounds.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '聽到空襲警報時立即進入防空洞。',
+          B: '當化學警報響起時，立即戴上防毒面具。',
+          C: '確認毒氣消散後再取下防護裝備。',
+          D: '發現可疑煙霧時立即回報指揮所。'
+        }
+      },
+      {
+        id: 57, category: 'trans', label: '二、英翻中｜第 26 題', answer: 'A',
+        question: 'Intelligence indicates that the enemy is preparing for an offensive.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '情報顯示敵軍正在準備發動攻勢。',
+          B: '情報指出敵軍主力已經開始向後方撤退。',
+          C: '我軍情報單位已成功截獲敵軍密碼本。',
+          D: '敵軍正在前線構築永久性防禦工事。'
+        }
+      },
+      {
+        id: 58, category: 'trans', label: '二、英翻中｜第 27 題', answer: 'C',
+        question: 'Conserve ammunition and water until resupply arrives.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '補給車隊已經抵達，請各班派員領取彈藥與飲水。',
+          B: '在撤退前銷毀剩餘的彈藥與補給品。',
+          C: '在補給抵達之前，節約使用彈藥和飲水。',
+          D: '優先將飲水與彈藥分配給前哨警戒人員。'
+        }
+      },
+      {
+        id: 59, category: 'trans', label: '二、英翻中｜第 28 題', answer: 'D',
+        question: 'The flanking maneuver caught the enemy completely by surprise.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '正面強攻讓敵軍得以集中火力反擊。',
+          B: '敵軍早已預料到我軍的側翼迂迴行動。',
+          C: '側翼部隊因地形受阻未能按時抵達目標。',
+          D: '這次側翼機動完全出乎敵軍意料（達成奇襲效果）。'
+        }
+      },
+      {
+        id: 60, category: 'trans', label: '二、英翻中｜第 29 題', answer: 'B',
+        question: 'Report your status and location every hour on the hour.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '僅在發生戰鬥時才需要回報位置。',
+          B: '每逢整點回報你們的狀況與位置。',
+          C: '每隔半小時檢查一次無線電通信狀況。',
+          D: '抵達目的地後立即關閉定位發報器。'
+        }
+      },
+      {
+        id: 61, category: 'trans', label: '二、英翻中｜第 30 題', answer: 'A',
+        question: 'Discipline and teamwork are the keys to victory on the battlefield.',
+        zh: '選擇最貼切且符合軍事用語的中文翻譯：',
+        options: {
+          A: '紀律與團隊合作是戰場上致勝的關鍵。',
+          B: '先進武器是決定戰場勝負的唯一因素。',
+          C: '個人英雄主義比團隊合作更為重要。',
+          D: '嚴格的訓練是為了避免任何戰場傷亡。'
+        }
+      }
     ];
 
     // LocalStorage 儲存鍵名
-    const STORAGE_KEY_HISTORY = 'army_doctrine_mc_history_v2';
-    const STORAGE_KEY_WEIGHTS = 'army_doctrine_mc_weights_v2';
+    const STORAGE_HISTORY_KEY = 'army_english_quiz_history_v1';
+    const STORAGE_WEIGHTS_KEY = 'army_english_wrong_weights_v1';
 
     // 應用程式全域狀態
     const state = {
-      mode: 'random30', // 'random30' | 'all100' | 'custom' | 'wrongRetry'
-      customCount: 30,
-      currentQuestions: [], // 經過選項隨機洗牌後的題目物件陣列
+      targetCount: 20,
+      categoryFilter: 'all', // 'all' | 'vocab' | 'trans'
+      showBilingual: true,
+      instantMode: true, // true: 即時練習模式 | false: 模擬考模式
+      currentQuestions: [],
       userAnswers: {},
       isSubmitted: false,
       reviewFilter: 'all',
       elapsedSeconds: 0,
       timerInterval: null,
-      lastResultSummary: null
+      lastResultSummary: null,
+      isRetryWrongMode: false
     };
 
     /**
-     * 安全讀取 LocalStorage 資料
+     * 讀取 / 儲存錯題權重表 { [questionId]: wrongCount }
      */
-    function loadHistoryRecords() {
+    function getWrongWeights() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY_HISTORY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveHistoryRecords(records) {
-      try {
-        localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(records));
-      } catch (e) {}
-    }
-
-    /**
-     * 讀取各題錯題累計統計 { [id]: { wrongCount: number, correctCount: number } }
-     */
-    function loadErrorStats() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_WEIGHTS);
-        const parsed = raw ? JSON.parse(raw) : {};
-        return (parsed && typeof parsed === 'object') ? parsed : {};
+        const raw = localStorage.getItem(STORAGE_WEIGHTS_KEY);
+        return raw ? JSON.parse(raw) : {};
       } catch (e) {
         return {};
       }
     }
 
-    function saveErrorStats(stats) {
+    function saveWrongWeights(weights) {
       try {
-        localStorage.setItem(STORAGE_KEY_WEIGHTS, JSON.stringify(stats));
+        localStorage.setItem(STORAGE_WEIGHTS_KEY, JSON.stringify(weights));
       } catch (e) {}
     }
 
     /**
-     * 計算單題抽考權重（基礎 1 分，每錯 1 次 +4 權重，答對 2 次僅緩慢遞減 1 權重，最低保持 1）
+     * 讀取 / 儲存歷史測驗紀錄陣列
      */
-    function getQuestionWeight(questionId, errorStats) {
-      const stat = errorStats[questionId];
-      if (!stat || !stat.wrongCount || stat.wrongCount <= 0) {
-        return 1;
+    function getQuizHistory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_HISTORY_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
       }
-      const penaltyReduction = Math.floor((stat.correctCount || 0) / 2);
-      const effectiveErrors = Math.max(0.5, stat.wrongCount - penaltyReduction * 0.5);
-      return 1 + effectiveErrors * 4;
+    }
+
+    function saveQuizHistory(records) {
+      try {
+        localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(records));
+      } catch (e) {}
     }
 
     /**
-     * 不放回加權隨機抽樣 (Weighted Random Sampling Without Replacement)
-     * 讓曾經答錯的題目以顯著更高機率被抽中
+     * 更新頂部「測驗紀錄」徽章數字與「錯題加權啟動中」標籤
      */
-    function weightedRandomSample(pool, count) {
-      const errorStats = loadErrorStats();
-      const remaining = pool.map(function (q) {
-        return {
-          item: q,
-          weight: getQuestionWeight(q.id, errorStats)
-        };
-      });
+    function refreshStorageBadges() {
+      const history = getQuizHistory();
+      const weights = getWrongWeights();
+      const weakIds = Object.keys(weights).filter(function (id) { return weights[id] > 0; });
 
-      const targetCount = Math.min(count, remaining.length);
+      const countBadge = document.getElementById('history-count-badge');
+      if (countBadge) countBadge.textContent = history.length;
+
+      const weightedBadge = document.getElementById('weighted-badge');
+      if (weightedBadge) {
+        if (weakIds.length > 0) {
+          weightedBadge.classList.remove('hidden');
+          weightedBadge.textContent = '錯題加權中 (' + weakIds.length + '題)';
+        } else {
+          weightedBadge.classList.add('hidden');
+        }
+      }
+    }
+
+    /**
+     * 錯題加權無放回抽樣演算法
+     * 基礎權重 = 1，每答錯 1 次權重 +4（即錯 1 次權重為 5，錯 2 次為 9）
+     */
+    function weightedSampleQuestions(pool, count) {
+      const weightsMap = getWrongWeights();
+      const remaining = pool.slice();
+      const target = Math.min(count, remaining.length);
       const selected = [];
 
-      for (let i = 0; i < targetCount; i++) {
+      for (let step = 0; step < target; step++) {
         let totalWeight = 0;
-        for (let j = 0; j < remaining.length; j++) {
-          totalWeight += remaining[j].weight;
-        }
+        const itemWeights = remaining.map(function (q) {
+          const wrongTimes = weightsMap[q.id] || 0;
+          const w = 1 + wrongTimes * 4;
+          totalWeight += w;
+          return w;
+        });
 
         let r = Math.random() * totalWeight;
-        let chosenIndex = 0;
-        for (let j = 0; j < remaining.length; j++) {
-          r -= remaining[j].weight;
+        let chosenIdx = 0;
+        for (let i = 0; i < remaining.length; i++) {
+          r -= itemWeights[i];
           if (r <= 0) {
-            chosenIndex = j;
+            chosenIdx = i;
             break;
           }
         }
 
-        selected.push(remaining[chosenIndex].item);
-        remaining.splice(chosenIndex, 1);
+        selected.push(remaining[chosenIdx]);
+        remaining.splice(chosenIdx, 1);
       }
-
       return selected;
     }
 
     /**
-     * Fisher-Yates 洗牌演算法
+     * 一般 Fisher-Yates 洗牌（用於錯題集訓）
      */
     function shuffleArray(list) {
       const copy = list.slice();
@@ -738,46 +1170,18 @@
     }
 
     /**
-     * 針對單題建立「選項隨機調換順序」後的題目實例
-     * 支援第 14 題（原 A、B 皆對）與第 84 題（原 B、C、D 皆對）的多組正解標記
+     * 格式化時間為 MM:SS
      */
-    function prepareShuffledQuestion(rawQ) {
-      const validOrigKeys = Array.isArray(rawQ.validOrigKeys) ? rawQ.validOrigKeys : [rawQ.answer];
-      const origEntries = Object.keys(rawQ.options).map(function (origKey) {
-        return {
-          origKey: origKey,
-          text: rawQ.options[origKey],
-          isCorrect: validOrigKeys.indexOf(origKey) !== -1
-        };
-      });
-
-      // 隨機打亂選項順序
-      const shuffledEntries = shuffleArray(origEntries);
-      const displayLetters = ['A', 'B', 'C', 'D'];
-      const newOptions = {};
-      const newValidAnswers = [];
-
-      shuffledEntries.forEach(function (entry, idx) {
-        const newKey = displayLetters[idx];
-        newOptions[newKey] = entry.text;
-        if (entry.isCorrect) {
-          newValidAnswers.push(newKey);
-        }
-      });
-
-      return {
-        id: rawQ.id,
-        question: rawQ.question,
-        options: newOptions,
-        validAnswers: newValidAnswers,
-        isMultiValid: newValidAnswers.length > 1
-      };
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
     }
 
     /**
-     * 格式化當前日期時間 YYYY/MM/DD HH:mm
+     * 格式化目前日期時間 YYYY/MM/DD HH:MM
      */
-    function formatCurrentDateTime() {
+    function getCurrentTimestamp() {
       const now = new Date();
       const y = now.getFullYear();
       const m = String(now.getMonth() + 1).padStart(2, '0');
@@ -787,18 +1191,6 @@
       return y + '/' + m + '/' + d + ' ' + hh + ':' + mm;
     }
 
-    /**
-     * 格式化秒數為 MM:SS
-     */
-    function formatTime(totalSeconds) {
-      const mins = Math.floor(totalSeconds / 60);
-      const secs = totalSeconds % 60;
-      return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
-    }
-
-    /**
-     * 啟動或重置計時器
-     */
     function startTimer() {
       stopTimer();
       state.elapsedSeconds = 0;
@@ -817,108 +1209,72 @@
     }
 
     /**
-     * 更新頂部紀錄徽章與錯題加權狀態指示
+     * 取得目前題型篩選後的題庫池
      */
-    function updateHeaderMetaBadges() {
-      const records = loadHistoryRecords();
-      const countBadge = document.getElementById('history-count-badge');
-      if (countBadge) {
-        countBadge.textContent = records.length;
+    function getFilteredPool() {
+      if (state.categoryFilter === 'vocab') {
+        return ENGLISH_BANK.filter(function (q) { return q.category === 'vocab'; });
       }
+      if (state.categoryFilter === 'trans') {
+        return ENGLISH_BANK.filter(function (q) { return q.category === 'trans'; });
+      }
+      return ENGLISH_BANK.slice();
+    }
 
-      const errorStats = loadErrorStats();
-      const hasAnyErrors = Object.keys(errorStats).some(function (id) {
-        return errorStats[id] && errorStats[id].wrongCount > 0;
-      });
-
-      const weightedBadge = document.getElementById('weighted-badge');
-      if (weightedBadge) {
-        if (hasAnyErrors && (state.mode === 'random30' || state.mode === 'custom')) {
-          weightedBadge.classList.remove('hidden');
+    /**
+     * 更新頂部題數按鈕與題型按鈕樣式
+     */
+    function updateControlButtonsUI() {
+      const presetCounts = [10, 20, 30, 61];
+      presetCounts.forEach(function (c) {
+        const btn = document.getElementById(c === 61 ? 'btn-count-all' : 'btn-count-' + c);
+        if (!btn) return;
+        if (!state.isRetryWrongMode && state.targetCount === c) {
+          btn.className = 'px-2 py-1 rounded-lg text-xs font-extrabold transition bg-gold-500 text-olive-950 shadow cursor-pointer';
         } else {
-          weightedBadge.classList.add('hidden');
+          btn.className = 'px-2 py-1 rounded-lg text-xs font-bold transition text-sand-200 hover:text-white cursor-pointer';
         }
-      }
-    }
-
-    /**
-     * 更新頂部模式切換按鈕視覺狀態
-     */
-    function updateModeButtonsUI() {
-      const btn30 = document.getElementById('btn-mode-30');
-      const btn100 = document.getElementById('btn-mode-100');
-      const btnCustom = document.getElementById('btn-mode-custom');
-      const badge = document.getElementById('mode-badge');
-
-      const inactiveClass = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition text-sand-200 hover:text-white cursor-pointer';
-      const activeClass = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-gold-500 text-olive-950 shadow cursor-pointer';
-
-      btn30.className = inactiveClass;
-      btn100.className = inactiveClass;
-      btnCustom.className = 'px-2.5 py-1.5 rounded-lg bg-olive-700 hover:bg-gold-500 text-white hover:text-olive-950 font-extrabold text-xs transition cursor-pointer whitespace-nowrap';
-
-      if (state.mode === 'all100') {
-        btn100.className = activeClass;
-        badge.textContent = '全題庫 100 題練習';
-        badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-600/30 text-emerald-300 border border-emerald-500/40';
-      } else if (state.mode === 'custom') {
-        btnCustom.className = 'px-2.5 py-1.5 rounded-lg bg-gold-500 text-olive-950 font-black text-xs shadow transition cursor-pointer whitespace-nowrap';
-        badge.textContent = '客製隨機抽測 ' + state.currentQuestions.length + ' 題';
-        badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-gold-500/25 text-gold-400 border border-gold-500/50';
-      } else if (state.mode === 'wrongRetry') {
-        badge.textContent = '錯題強化重測 (' + state.currentQuestions.length + ' 題)';
-        badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-rose-600/30 text-rose-300 border border-rose-500/40';
-      } else {
-        btn30.className = activeClass;
-        badge.textContent = '隨機抽測 30 題';
-        badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-olive-700 text-sand-100 border border-olive-600';
-      }
-
-      updateHeaderMetaBadges();
-    }
-
-    /**
-     * 初始化測驗（含錯題加權抽樣 + 每題選項 A/B/C/D 隨機洗牌）
-     */
-    function initNewQuiz(targetMode, customPool, customNum) {
-      state.mode = targetMode || 'random30';
-      let rawSelected = [];
-
-      if (state.mode === 'wrongRetry' && Array.isArray(customPool) && customPool.length > 0) {
-        rawSelected = shuffleArray(customPool);
-      } else if (state.mode === 'all100') {
-        rawSelected = QUESTION_BANK.slice();
-      } else if (state.mode === 'custom') {
-        const count = Math.max(1, Math.min(100, parseInt(customNum, 10) || 10));
-        state.customCount = count;
-        rawSelected = weightedRandomSample(QUESTION_BANK, count);
-      } else {
-        state.mode = 'random30';
-        rawSelected = weightedRandomSample(QUESTION_BANK, 30);
-      }
-
-      // 對每一道抽出的題目進行選項 A/B/C/D 隨機調換順序
-      state.currentQuestions = rawSelected.map(function (rawQ) {
-        return prepareShuffledQuestion(rawQ);
       });
+
+      ['all', 'vocab', 'trans'].forEach(function (cat) {
+        const btn = document.getElementById('cat-' + cat);
+        if (!btn) return;
+        if (state.categoryFilter === cat) {
+          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold transition bg-olive-700 text-white cursor-pointer';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-sand-200 hover:text-white cursor-pointer';
+        }
+      });
+    }
+
+    /**
+     * 啟動新測驗（支援錯題加權抽考）
+     */
+    function initQuiz(customPool) {
+      if (Array.isArray(customPool) && customPool.length > 0) {
+        state.isRetryWrongMode = true;
+        state.currentQuestions = shuffleArray(customPool);
+      } else {
+        state.isRetryWrongMode = false;
+        const pool = getFilteredPool();
+        const actualCount = Math.min(state.targetCount, pool.length);
+        state.currentQuestions = weightedSampleQuestions(pool, actualCount);
+      }
 
       state.userAnswers = {};
       state.isSubmitted = false;
       state.reviewFilter = 'all';
       state.lastResultSummary = null;
 
-      updateModeButtonsUI();
+      updateControlButtonsUI();
+      refreshStorageBadges();
 
       document.getElementById('result-dashboard').classList.add('hidden');
       document.getElementById('submit-section').classList.remove('hidden');
 
       document.getElementById('nav-legend').innerHTML =
-        '<span class="inline-flex items-center gap-1.5">' +
-        '<span class="w-3 h-3 rounded bg-sand-100 border border-sand-300 inline-block"></span>未作答' +
-        '</span>' +
-        '<span class="inline-flex items-center gap-1.5">' +
-        '<span class="w-3 h-3 rounded bg-olive-800 border border-gold-500 inline-block"></span>已作答' +
-        '</span>';
+        '<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-sand-100 border border-sand-300 inline-block"></span>未作答</span>' +
+        '<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-olive-800 border border-gold-500 inline-block"></span>已作答</span>';
 
       updateProgressUI();
       renderNavGrid();
@@ -928,298 +1284,273 @@
     }
 
     /**
-     * 客製化題數抽考啟動
+     * 預設題數按鈕點擊
      */
-    function requestCustomCountQuiz() {
-      const inputEl = document.getElementById('custom-count-input');
-      const rawVal = parseInt(inputEl.value, 10);
+    function startQuizWithCount(count) {
+      state.targetCount = count;
+      const customInput = document.getElementById('custom-count-input');
+      if (customInput) customInput.value = '';
+      initQuiz();
+    }
 
-      if (isNaN(rawVal) || rawVal < 1 || rawVal > 100) {
-        showToast('請輸入 1 到 100 之間的有效題數！');
-        inputEl.focus();
+    /**
+     * 客製化抽測題數輸入框送出
+     */
+    function startCustomCountQuiz() {
+      const input = document.getElementById('custom-count-input');
+      if (!input) return;
+      const val = parseInt(input.value, 10);
+      const pool = getFilteredPool();
+      const maxAllowed = pool.length;
+
+      if (isNaN(val) || val < 1) {
+        showToast('請輸入 1 到 ' + maxAllowed + ' 之間的抽考題數！');
+        input.focus();
         return;
       }
 
-      const answeredCount = Object.keys(state.userAnswers).length;
-      if (!state.isSubmitted && answeredCount > 0) {
-        openModal(
-          '確認啟動客製化抽測？',
-          '您目前正在作答中（已完成 <span class="font-bold text-olive-900">' + answeredCount + '</span> 題），開始「<span class="font-bold text-gold-600">客製隨機抽測 ' + rawVal + ' 題</span>」將會重置目前作答進度。',
-          '確定開始抽測',
-          function () {
-            closeModal();
-            initNewQuiz('custom', null, rawVal);
-            showToast('已為您加權隨機抽出 ' + rawVal + ' 題並打亂選項！');
-          }
-        );
+      const clamped = Math.min(val, maxAllowed);
+      if (val > maxAllowed) {
+        input.value = maxAllowed;
+        showToast('目前題型共 ' + maxAllowed + ' 題，已自動為您抽取全部 ' + maxAllowed + ' 題！');
       } else {
-        initNewQuiz('custom', null, rawVal);
-        showToast('已為您加權隨機抽出 ' + rawVal + ' 題並打亂選項！');
+        showToast('已依錯題加權隨機抽出 ' + clamped + ' 題！');
       }
+
+      state.targetCount = clamped;
+      initQuiz();
     }
 
     /**
-     * 切換標準模式請求（若有未交卷作答紀錄則先確認）
+     * 切換題型分類（全部 / 字彙 / 英翻中）
      */
-    function requestModeSwitch(nextMode) {
-      if (state.mode === nextMode && !state.isSubmitted) return;
-      const answeredCount = Object.keys(state.userAnswers).length;
-      const modeLabel = nextMode === 'all100' ? '全題庫 100 題' : '隨機抽測 30 題';
-
-      if (!state.isSubmitted && answeredCount > 0) {
-        openModal(
-          '確認切換刷題模式？',
-          '您目前正在作答中（已完成 <span class="font-bold text-olive-900">' + answeredCount + '</span> 題），切換至「<span class="font-bold text-gold-600">' + modeLabel + '</span>」將會重置目前進度。',
-          '確定切換',
-          function () {
-            closeModal();
-            initNewQuiz(nextMode);
-          }
-        );
-      } else {
-        initNewQuiz(nextMode);
-      }
+    function setCategoryFilter(cat) {
+      state.categoryFilter = cat;
+      initQuiz();
     }
 
     /**
-     * 更新作答進度計數與進度條
+     * 重新抽題
+     */
+    function restartCurrentQuiz() {
+      initQuiz();
+      showToast('已重新進行錯題加權洗牌出題！');
+    }
+
+    /**
+     * 切換雙語對照顯示
+     */
+    function toggleBilingual() {
+      state.showBilingual = !state.showBilingual;
+      const btn = document.getElementById('btn-bilingual');
+      btn.innerHTML = '<span>雙語對照：' + (state.showBilingual ? '開' : '關') + '</span>';
+      renderQuestions();
+    }
+
+    /**
+     * 切換即時練習模式 / 模擬考模式
+     */
+    function toggleExamMode() {
+      state.instantMode = !state.instantMode;
+      const badge = document.getElementById('practice-mode-badge');
+      const btn = document.getElementById('btn-exam-mode');
+      if (state.instantMode) {
+        badge.textContent = '即時練習模式';
+        badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-600/30 text-emerald-300 border border-emerald-500/40';
+        btn.innerHTML = '<span>⇄ 切換模擬考</span>';
+      } else {
+        badge.textContent = '模擬考模式（交卷批改）';
+        badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/30 text-amber-300 border border-amber-400/40';
+        btn.innerHTML = '<span>⇄ 切換即時練習</span>';
+      }
+      initQuiz();
+    }
+
+    /**
+     * 更新作答進度
      */
     function updateProgressUI() {
       const total = state.currentQuestions.length;
       const answered = Object.keys(state.userAnswers).length;
       const remaining = total - answered;
-      const percentage = total > 0 ? Math.round((answered / total) * 100) : 0;
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
 
       document.getElementById('answered-count').textContent = answered;
       document.getElementById('total-count').textContent = total;
-      document.getElementById('progress-bar').style.width = percentage + '%';
+      document.getElementById('progress-bar').style.width = pct + '%';
 
-      const submitHintEl = document.getElementById('submit-hint');
+      const hintEl = document.getElementById('submit-hint');
       if (remaining > 0) {
-        submitHintEl.innerHTML = '尚有 <span class="text-gold-600 font-bold">' + remaining + '</span> 題未作答，交卷後系統將自動記錄戰績並更新錯題加權。';
+        hintEl.innerHTML = '尚有 <span class="text-gold-600 font-bold">' + remaining + '</span> 題未作答，結算後系統將自動記錄成績並更新錯題抽考權重。';
       } else {
-        submitHintEl.innerHTML = '<span class="text-emerald-700 font-bold">全部 ' + total + ' 題皆已作答完成！</span>點擊右側按鈕立即交卷核對成績。';
+        hintEl.innerHTML = '<span class="text-emerald-700 font-bold">全部 ' + total + ' 題皆已作答完成！</span>點擊右側按鈕立即結算並儲存戰績。';
       }
-    }
-
-    /**
-     * 判斷某題作答是否正確（支援單選與第 14、84 題多組正解）
-     */
-    function isQuestionAnsweredCorrectly(qObj, userChoice) {
-      if (!userChoice) return false;
-      return qObj.validAnswers.indexOf(userChoice) !== -1;
     }
 
     /**
      * 渲染快速題號導覽格
      */
     function renderNavGrid() {
-      const navGrid = document.getElementById('nav-grid');
-      navGrid.innerHTML = '';
+      const grid = document.getElementById('nav-grid');
+      grid.innerHTML = '';
 
       state.currentQuestions.forEach(function (q, idx) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.textContent = idx + 1;
-        btn.onclick = function () {
-          scrollToQuestion(idx);
-        };
+        btn.onclick = function () { scrollToQuestion(idx); };
 
-        const userChoice = state.userAnswers[idx];
-        let btnClass = 'h-8 sm:h-9 rounded-lg font-mono text-xs sm:text-sm font-bold border transition flex items-center justify-center cursor-pointer ';
+        const choice = state.userAnswers[idx];
+        let cls = 'h-8 rounded-lg font-mono text-xs font-bold border transition flex items-center justify-center cursor-pointer ';
 
-        if (!state.isSubmitted) {
-          if (userChoice) {
-            btnClass += 'bg-olive-800 text-gold-400 border-gold-500 shadow-xs hover:bg-olive-700';
+        if (state.isSubmitted || (state.instantMode && choice)) {
+          if (choice === q.answer) {
+            cls += 'bg-emerald-100 text-emerald-800 border-emerald-500';
           } else {
-            btnClass += 'bg-sand-100 text-gray-600 border-sand-300 hover:border-olive-600 hover:text-olive-900';
+            cls += 'bg-rose-100 text-rose-800 border-rose-500';
           }
+        } else if (choice) {
+          cls += 'bg-olive-800 text-gold-400 border-gold-500';
         } else {
-          if (isQuestionAnsweredCorrectly(q, userChoice)) {
-            btnClass += 'bg-emerald-100 text-emerald-800 border-emerald-500 hover:bg-emerald-200';
-          } else {
-            btnClass += 'bg-rose-100 text-rose-800 border-rose-500 hover:bg-rose-200';
-          }
+          cls += 'bg-sand-100 text-gray-600 border-sand-300 hover:border-olive-600';
         }
 
-        btn.className = btnClass;
-        navGrid.appendChild(btn);
+        btn.className = cls;
+        grid.appendChild(btn);
       });
     }
 
-    /**
-     * 平滑捲動至指定題目
-     */
     function scrollToQuestion(index) {
       if (state.isSubmitted && state.reviewFilter === 'wrong') {
         const q = state.currentQuestions[index];
-        if (isQuestionAnsweredCorrectly(q, state.userAnswers[index])) {
+        if (state.userAnswers[index] === q.answer) {
           setReviewFilter('all');
         }
       }
-
-      const targetEl = document.getElementById('question-card-' + index);
-      if (targetEl) {
-        const headerOffset = 135;
-        const elementPosition = targetEl.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
+      const el = document.getElementById('question-card-' + index);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.pageYOffset - 125;
+        window.scrollTo({ top: y, behavior: 'smooth' });
       }
     }
 
     /**
-     * 選擇選項事件
+     * 選擇選項
      */
     function selectOption(questionIndex, optionKey) {
       if (state.isSubmitted) return;
+      if (state.instantMode && state.userAnswers[questionIndex]) return; // 即時模式下鎖定首次作答
 
       state.userAnswers[questionIndex] = optionKey;
       updateProgressUI();
       renderNavGrid();
-      updateSingleQuestionCard(questionIndex);
+      renderQuestions();
     }
 
     /**
-     * 局部更新單一題目卡片樣式
+     * 拆分選項英文與括號中文註解（支援雙語切換）
      */
-    function updateSingleQuestionCard(index) {
-      const card = document.getElementById('question-card-' + index);
-      if (!card) return;
-
-      const q = state.currentQuestions[index];
-      const userChoice = state.userAnswers[index];
-      const optionKeys = Object.keys(q.options);
-
-      if (userChoice) {
-        card.classList.remove('border-sand-300');
-        card.classList.add('border-olive-700');
+    function formatOptionText(rawText, showZh) {
+      const match = rawText.match(/^(.+?)(（.+）)$/);
+      if (!match) return rawText;
+      if (showZh) {
+        return '<span class="font-bold text-olive-950">' + match[1] + '</span> <span class="text-xs sm:text-sm text-olive-700 font-medium">' + match[2] + '</span>';
       }
-
-      const statusBadge = document.getElementById('q-status-' + index);
-      if (statusBadge && userChoice) {
-        statusBadge.textContent = '已選 (' + userChoice + ')';
-        statusBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-olive-800 text-gold-400 border border-gold-500/60';
-      }
-
-      optionKeys.forEach(function (key) {
-        const optBtn = document.getElementById('opt-btn-' + index + '-' + key);
-        const optCircle = document.getElementById('opt-circle-' + index + '-' + key);
-        if (!optBtn || !optCircle) return;
-
-        if (userChoice === key) {
-          optBtn.className = 'w-full text-left p-3.5 sm:p-4 rounded-xl border-2 border-olive-800 bg-olive-800/10 text-olive-950 shadow-xs transition flex items-start gap-3 cursor-pointer';
-          optCircle.className = 'w-7 h-7 rounded-lg bg-olive-800 text-gold-400 font-black text-sm flex items-center justify-center shrink-0 mt-0.5';
-        } else {
-          optBtn.className = 'w-full text-left p-3.5 sm:p-4 rounded-xl border border-sand-300 bg-sand-50 hover:bg-sand-100 hover:border-olive-500 text-gray-800 transition flex items-start gap-3 cursor-pointer';
-          optCircle.className = 'w-7 h-7 rounded-lg bg-white text-gray-700 border border-sand-300 font-bold text-sm flex items-center justify-center shrink-0 mt-0.5';
-        }
-      });
+      return '<span class="font-bold text-olive-950">' + match[1] + '</span>';
     }
 
     /**
-     * 渲染題目列表（動態適應洗牌後的選項、歷史錯題警示標籤、以及第 14/84 題多組正解解析）
+     * 渲染題目卡片
      */
     function renderQuestions() {
       const container = document.getElementById('questions-container');
       container.innerHTML = '';
-
-      const errorStats = loadErrorStats();
+      const weightsMap = getWrongWeights();
       let visibleCount = 0;
 
       state.currentQuestions.forEach(function (q, idx) {
         const userChoice = state.userAnswers[idx];
-        const isCorrect = isQuestionAnsweredCorrectly(q, userChoice);
+        const isCorrect = userChoice === q.answer;
+        const showFeedback = state.isSubmitted || (state.instantMode && Boolean(userChoice));
 
         if (state.isSubmitted && state.reviewFilter === 'wrong' && isCorrect) {
           return;
         }
-
         visibleCount++;
 
-        const sourceMatch = q.question.match(/(【.+?】)/);
-        const sourceTag = sourceMatch ? sourceMatch[1] : '';
-        const cleanQuestionText = q.question.replace(/(【.+?】)/, '').trim();
-
-        const pastErrCount = (errorStats[q.id] && errorStats[q.id].wrongCount) ? errorStats[q.id].wrongCount : 0;
-        const weakTagHtml = pastErrCount > 0
-          ? '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-300 font-bold text-[11px]">曾錯 ' + pastErrCount + ' 次 • 重點題</span>'
+        const wrongTimes = weightsMap[q.id] || 0;
+        const weakTagHtml = wrongTimes > 0
+          ? '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-300 font-black text-[11px]">🔥 曾錯 ' + wrongTimes + ' 次</span>'
           : '';
 
-        let cardBorderClass = 'border-sand-300';
+        let cardBorder = 'border-sand-300';
         let statusHtml = '';
 
-        if (!state.isSubmitted) {
+        if (!showFeedback) {
           if (userChoice) {
-            cardBorderClass = 'border-olive-700';
-            statusHtml = '<span id="q-status-' + idx + '" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-olive-800 text-gold-400 border border-gold-500/60">已選 (' + userChoice + ')</span>';
+            cardBorder = 'border-olive-700';
+            statusHtml = '<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-olive-800 text-gold-400 border border-gold-500/60">已選 (' + userChoice + ')</span>';
           } else {
-            statusHtml = '<span id="q-status-' + idx + '" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-sand-100 text-gray-500 border border-sand-300">未作答</span>';
+            statusHtml = '<span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-sand-100 text-gray-500 border border-sand-300">未作答</span>';
           }
         } else {
           if (isCorrect) {
-            cardBorderClass = 'border-emerald-500';
-            statusHtml = '<span class="inline-flex items-center gap-1 text-xs font-black px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-400">✓ 答對</span>';
+            cardBorder = 'border-emerald-500';
+            statusHtml = '<span class="text-xs font-black px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-400">✓ 答對</span>';
           } else {
-            cardBorderClass = 'border-rose-500';
+            cardBorder = 'border-rose-500';
             const reason = userChoice ? '誤選 (' + userChoice + ')' : '未作答';
-            statusHtml = '<span class="inline-flex items-center gap-1 text-xs font-black px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 border border-rose-400">✕ ' + reason + '</span>';
+            statusHtml = '<span class="text-xs font-black px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 border border-rose-400">✕ ' + reason + '</span>';
           }
         }
 
-        const optionKeys = Object.keys(q.options);
-        const optionsHtml = optionKeys.map(function (key) {
-          const optText = q.options[key];
+        const zhBlockHtml = state.showBilingual
+          ? '<p class="text-xs sm:text-sm font-bold text-olive-700 bg-sand-100 border-l-4 border-gold-500 px-3 py-1.5 rounded-r-lg mb-3.5">' + q.zh + '</p>'
+          : '';
 
-          if (!state.isSubmitted) {
+        const optionsHtml = Object.keys(q.options).map(function (key) {
+          const optHtml = formatOptionText(q.options[key], state.showBilingual);
+
+          if (!showFeedback) {
             const isSelected = userChoice === key;
             const btnClass = isSelected
-              ? 'w-full text-left p-3.5 sm:p-4 rounded-xl border-2 border-olive-800 bg-olive-800/10 text-olive-950 shadow-xs transition flex items-start gap-3 cursor-pointer'
-              : 'w-full text-left p-3.5 sm:p-4 rounded-xl border border-sand-300 bg-sand-50 hover:bg-sand-100 hover:border-olive-500 text-gray-800 transition flex items-start gap-3 cursor-pointer';
+              ? 'w-full text-left p-3 sm:p-3.5 rounded-xl border-2 border-olive-800 bg-olive-800/10 transition flex items-start gap-3 cursor-pointer'
+              : 'w-full text-left p-3 sm:p-3.5 rounded-xl border border-sand-300 bg-sand-50 hover:bg-sand-100 hover:border-olive-500 transition flex items-start gap-3 cursor-pointer';
             const circleClass = isSelected
               ? 'w-7 h-7 rounded-lg bg-olive-800 text-gold-400 font-black text-sm flex items-center justify-center shrink-0 mt-0.5'
               : 'w-7 h-7 rounded-lg bg-white text-gray-700 border border-sand-300 font-bold text-sm flex items-center justify-center shrink-0 mt-0.5';
 
             return (
-              '<button type="button" id="opt-btn-' + idx + '-' + key + '" onclick="selectOption(' + idx + ', \'' + key + '\')" class="' + btnClass + '">' +
-              '<span id="opt-circle-' + idx + '-' + key + '" class="' + circleClass + '">' + key + '</span>' +
-              '<span class="text-sm sm:text-base leading-relaxed font-medium pt-0.5">' + optText + '</span>' +
+              '<button type="button" onclick="selectOption(' + idx + ', \'' + key + '\')" class="' + btnClass + '">' +
+              '<span class="' + circleClass + '">' + key + '</span>' +
+              '<span class="text-sm sm:text-base leading-relaxed pt-0.5">' + optHtml + '</span>' +
               '</button>'
             );
           } else {
-            const isAnswerKey = q.validAnswers.indexOf(key) !== -1;
+            const isAnswerKey = key === q.answer;
             const isUserKey = key === userChoice;
-
-            let btnClass = 'w-full text-left p-3.5 sm:p-4 rounded-xl border-2 flex items-center justify-between gap-3 ';
-            let circleClass = 'w-7 h-7 rounded-lg font-black text-sm flex items-center justify-center shrink-0 ';
+            let btnClass = 'w-full text-left p-3 sm:p-3.5 rounded-xl border-2 flex items-center justify-between gap-2.5 ';
+            let circleClass = 'w-7 h-7 rounded-lg font-black text-sm flex items-center justify-center shrink-0 mt-0.5 ';
             let badgeRight = '';
 
             if (isAnswerKey) {
-              btnClass += 'border-emerald-500 bg-emerald-50 text-emerald-950 shadow-xs';
+              btnClass += 'border-emerald-500 bg-emerald-50';
               circleClass += 'bg-emerald-600 text-white';
-              if (isUserKey && q.isMultiValid) {
-                badgeRight = '<span class="text-xs font-black px-2.5 py-1 rounded-md bg-emerald-700 text-white shrink-0">您的選擇 • 正確</span>';
-              } else if (q.isMultiValid) {
-                badgeRight = '<span class="text-xs font-black px-2.5 py-1 rounded-md bg-emerald-600 text-white shrink-0">同文正解</span>';
-              } else {
-                badgeRight = '<span class="text-xs font-black px-2.5 py-1 rounded-md bg-emerald-600 text-white shrink-0">正確答案</span>';
-              }
+              badgeRight = '<span class="text-[11px] font-black px-2 py-0.5 rounded bg-emerald-600 text-white shrink-0">正解</span>';
             } else if (isUserKey && !isAnswerKey) {
-              btnClass += 'border-rose-500 bg-rose-50 text-rose-950';
+              btnClass += 'border-rose-500 bg-rose-50';
               circleClass += 'bg-rose-600 text-white';
-              badgeRight = '<span class="text-xs font-black px-2.5 py-1 rounded-md bg-rose-600 text-white shrink-0">您的選擇</span>';
+              badgeRight = '<span class="text-[11px] font-black px-2 py-0.5 rounded bg-rose-600 text-white shrink-0">誤選</span>';
             } else {
-              btnClass += 'border-sand-200 bg-sand-50/70 text-gray-500';
+              btnClass += 'border-sand-200 bg-sand-50/70 opacity-75';
               circleClass += 'bg-white text-gray-400 border border-sand-300';
             }
 
             return (
               '<div class="' + btnClass + '">' +
               '<div class="flex items-start gap-3">' +
-              '<span class="' + circleClass + ' mt-0.5">' + key + '</span>' +
-              '<span class="text-sm sm:text-base leading-relaxed font-medium pt-0.5">' + optText + '</span>' +
+              '<span class="' + circleClass + '">' + key + '</span>' +
+              '<span class="text-sm sm:text-base leading-relaxed pt-0.5">' + optHtml + '</span>' +
               '</div>' +
               badgeRight +
               '</div>'
@@ -1227,52 +1558,47 @@
           }
         }).join('');
 
-        let reviewFooterHtml = '';
-        if (state.isSubmitted) {
-          const userLabel = userChoice ? '(' + userChoice + ') ' + q.options[userChoice] : '未作答';
-          const correctKeysJoined = q.validAnswers.join(' 或 ');
-          const sampleCorrectText = q.options[q.validAnswers[0]];
-          const multiNote = q.isMultiValid ? ' <span class="text-xs text-emerald-800 bg-emerald-200/70 px-1.5 py-0.5 rounded font-bold">原題庫重複選項皆判定為正確</span>' : '';
-
-          reviewFooterHtml =
-            '<div class="mt-4 pt-3.5 border-t border-sand-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm bg-sand-100 rounded-xl p-3">' +
-            '<div><span class="text-gray-500 font-medium">您的選擇：</span><span class="font-bold ' + (isCorrect ? 'text-emerald-700' : 'text-rose-700') + '">' + userLabel + '</span></div>' +
-            '<div><span class="text-gray-500 font-medium">正確答案：</span><span class="font-bold text-emerald-700">(' + correctKeysJoined + ') ' + sampleCorrectText + '</span>' + multiNote + '</div>' +
+        // 若在隱藏中文模式下答題完畢，仍提供中文解析對照提示
+        let postAnswerZhHtml = '';
+        if (showFeedback && !state.showBilingual) {
+          postAnswerZhHtml =
+            '<div class="mt-3 p-3 rounded-xl bg-sand-100 border border-sand-300 text-xs text-olive-900 space-y-1">' +
+            '<div class="font-bold">題意：' + q.zh + '</div>' +
+            '<div class="text-emerald-800 font-bold">正解 (' + q.answer + ')：' + q.options[q.answer] + '</div>' +
             '</div>';
         }
 
-        const cardEl = document.createElement('article');
-        cardEl.id = 'question-card-' + idx;
-        cardEl.className = 'rounded-2xl bg-white border-2 ' + cardBorderClass + ' p-4 sm:p-6 shadow-sm transition';
-        cardEl.innerHTML =
-          '<div class="flex items-center justify-between gap-2 mb-3">' +
-          '<div class="flex items-center gap-2 flex-wrap">' +
-          '<span class="px-2.5 py-1 rounded-lg bg-olive-800 text-gold-400 font-black text-xs sm:text-sm">第 ' + (idx + 1) + ' 題</span>' +
-          '<span class="px-2.5 py-1 rounded-lg bg-sand-100 text-olive-900 border border-sand-300 font-bold text-xs">原題庫第 ' + q.id + ' 題</span>' +
+        const card = document.createElement('article');
+        card.id = 'question-card-' + idx;
+        card.className = 'rounded-2xl bg-white border-2 ' + cardBorder + ' p-4 sm:p-5 shadow-sm transition';
+        card.innerHTML =
+          '<div class="flex items-center justify-between gap-2 mb-2.5">' +
+          '<div class="flex items-center gap-1.5 flex-wrap">' +
+          '<span class="px-2.5 py-0.5 rounded-lg bg-olive-800 text-gold-400 font-black text-xs">第 ' + (idx + 1) + ' 題</span>' +
+          '<span class="px-2 py-0.5 rounded-lg bg-sand-100 text-olive-900 border border-sand-300 font-bold text-[11px]">' + q.label + '</span>' +
           weakTagHtml +
-          (sourceTag ? '<span class="text-xs text-olive-600 font-bold">' + sourceTag + '</span>' : '') +
           '</div>' +
           statusHtml +
           '</div>' +
-          '<h3 class="text-base sm:text-lg font-black text-olive-950 leading-relaxed mb-4">' + cleanQuestionText + '</h3>' +
-          '<div class="space-y-2.5">' + optionsHtml + '</div>' +
-          reviewFooterHtml;
+          '<h3 class="text-base sm:text-lg font-black text-olive-950 leading-relaxed mb-2.5">' + q.question + '</h3>' +
+          zhBlockHtml +
+          '<div class="space-y-2">' + optionsHtml + '</div>' +
+          postAnswerZhHtml;
 
-        container.appendChild(cardEl);
+        container.appendChild(card);
       });
 
       if (state.isSubmitted && state.reviewFilter === 'wrong' && visibleCount === 0) {
         container.innerHTML =
-          '<div class="rounded-2xl bg-white border-2 border-emerald-500 p-10 text-center space-y-3 shadow-sm">' +
-          '<div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 border border-emerald-400 flex items-center justify-center text-emerald-700 text-2xl font-black">✓</div>' +
-          '<h3 class="text-xl font-black text-olive-950">太棒了！本次測驗全數答對，沒有任何錯題！</h3>' +
-          '<p class="text-sm text-gray-600">您可以切換回「顯示全部題目」檢視所有題目，或重新抽取新題組繼續練習。</p>' +
+          '<div class="rounded-2xl bg-white border-2 border-emerald-500 p-8 text-center space-y-2 shadow-sm">' +
+          '<div class="text-3xl font-black text-emerald-600">✓</div>' +
+          '<h3 class="text-lg font-black text-olive-950">全數答對，本次測驗零錯題！</h3>' +
           '</div>';
       }
     }
 
     /**
-     * 點擊交卷按鈕
+     * 交卷／結算確認
      */
     function handleSubmitQuiz() {
       const total = state.currentQuestions.length;
@@ -1281,142 +1607,106 @@
 
       if (remaining > 0) {
         openModal(
-          '尚有未作答題目',
-          '您目前已完成 <span class="font-bold text-olive-900">' + answered + '</span> 題，還有 <span class="font-bold text-rose-600">' + remaining + '</span> 題尚未作答（未作答將以答錯計算）。確定要直接交卷並核對成績嗎？',
-          '確定直接交卷',
+          '尚有 ' + remaining + ' 題未作答',
+          '目前已完成 <span class="font-bold">' + answered + '</span> / ' + total + ' 題（未作答將計為答錯並列入錯題加權）。確定要立即結算並儲存戰績嗎？',
+          '確定結算',
           function () {
             closeModal();
-            gradeQuiz();
+            gradeAndRecordQuiz();
           }
         );
       } else {
-        gradeQuiz();
+        gradeAndRecordQuiz();
       }
     }
 
     /**
-     * 取得目前模式名稱
+     * 批改成績、更新錯題加權表、寫入歷史戰績紀錄
      */
-    function getCurrentModeLabel() {
-      if (state.mode === 'all100') return '全題庫 100 題練習';
-      if (state.mode === 'custom') return '客製隨機抽測 ' + state.currentQuestions.length + ' 題';
-      if (state.mode === 'wrongRetry') return '錯題強化重測 (' + state.currentQuestions.length + ' 題)';
-      return '隨機抽測 30 題';
-    }
-
-    /**
-     * 執行批改、更新錯題加權、並寫入測驗歷史紀錄
-     */
-    function gradeQuiz() {
+    function gradeAndRecordQuiz() {
       state.isSubmitted = true;
       stopTimer();
 
       const total = state.currentQuestions.length;
       let correctCount = 0;
-      const wrongOriginalIds = [];
-      const wrongIdNumbers = [];
-      const errorStats = loadErrorStats();
+      const wrongQuestions = [];
+      const weightsMap = getWrongWeights();
 
       state.currentQuestions.forEach(function (q, idx) {
-        const isCorrect = isQuestionAnsweredCorrectly(q, state.userAnswers[idx]);
-        if (!errorStats[q.id]) {
-          errorStats[q.id] = { wrongCount: 0, correctCount: 0 };
-        }
-
-        if (isCorrect) {
+        if (state.userAnswers[idx] === q.answer) {
           correctCount++;
-          errorStats[q.id].correctCount = (errorStats[q.id].correctCount || 0) + 1;
+          // 答對時適度降低一點錯題權重（最低為 0），鼓勵熟練後逐步減壓
+          if (weightsMap[q.id] && weightsMap[q.id] > 0) {
+            weightsMap[q.id] = Math.max(0, weightsMap[q.id] - 1);
+            if (weightsMap[q.id] === 0) delete weightsMap[q.id];
+          }
         } else {
-          wrongOriginalIds.push('第 ' + q.id + ' 題');
-          wrongIdNumbers.push(q.id);
-          errorStats[q.id].wrongCount = (errorStats[q.id].wrongCount || 0) + 1;
+          wrongQuestions.push({ id: q.id, label: q.label });
+          // 答錯時累計錯誤次數，大幅提高後續抽考權重
+          weightsMap[q.id] = (weightsMap[q.id] || 0) + 1;
         }
       });
 
-      // 儲存更新後的錯題權重統計
-      saveErrorStats(errorStats);
+      saveWrongWeights(weightsMap);
 
       const wrongCount = total - correctCount;
       const score = Math.round((correctCount / total) * 100);
       const timeUsedStr = formatTime(state.elapsedSeconds);
-      const timestampStr = formatCurrentDateTime();
-      const modeName = getCurrentModeLabel();
+      const catName = state.categoryFilter === 'vocab' ? '字彙' : (state.categoryFilter === 'trans' ? '英翻中' : '全科');
+      const modeTitle = state.isRetryWrongMode
+        ? '錯題集訓 (' + total + '題)'
+        : catName + '抽測 (' + total + '題)';
 
-      state.lastResultSummary = {
-        timestamp: timestampStr,
-        modeName: modeName,
+      const recordItem = {
+        timestamp: getCurrentTimestamp(),
+        mode: modeTitle,
         score: score,
-        correctCount: correctCount,
-        wrongCount: wrongCount,
+        correct: correctCount,
         total: total,
-        timeUsedStr: timeUsedStr,
-        wrongOriginalIds: wrongOriginalIds,
-        wrongIdNumbers: wrongIdNumbers
+        wrongCount: wrongCount,
+        duration: timeUsedStr,
+        wrongIds: wrongQuestions.map(function (w) { return w.id; }),
+        wrongLabels: wrongQuestions.map(function (w) { return w.label; })
       };
 
-      // 將本次測驗戰績寫入 LocalStorage 歷史紀錄
-      const historyRecords = loadHistoryRecords();
-      historyRecords.unshift({
-        id: Date.now(),
-        timestamp: timestampStr,
-        modeName: modeName,
-        score: score,
-        correctCount: correctCount,
-        wrongCount: wrongCount,
-        total: total,
-        timeUsed: timeUsedStr,
-        wrongIds: wrongIdNumbers
-      });
-      // 最多保留最近 100 筆戰績
-      if (historyRecords.length > 100) {
-        historyRecords.length = 100;
-      }
-      saveHistoryRecords(historyRecords);
-      updateHeaderMetaBadges();
+      const history = getQuizHistory();
+      history.unshift(recordItem);
+      if (history.length > 50) history.length = 50; // 最多保留最近 50 筆戰績
+      saveQuizHistory(history);
+      refreshStorageBadges();
+
+      state.lastResultSummary = recordItem;
 
       document.getElementById('result-score').textContent = score;
       document.getElementById('result-correct').textContent = correctCount;
       document.getElementById('result-wrong').textContent = wrongCount;
       document.getElementById('result-total-label').textContent = '共 ' + total + ' 題';
       document.getElementById('result-time-used').textContent = '耗時 ' + timeUsedStr;
-
       document.getElementById('filter-all-count').textContent = total;
       document.getElementById('filter-wrong-count').textContent = wrongCount;
 
       const verdictEl = document.getElementById('result-verdict');
-      const subtitleEl = document.getElementById('result-subtitle');
       if (score >= 90) {
-        verdictEl.textContent = '戰技精純！成績優異（特優）';
+        verdictEl.textContent = '成績優異！軍事美語戰力滿點';
         verdictEl.className = 'text-2xl sm:text-3xl font-black text-gold-400 tracking-tight';
-        subtitleEl.textContent = '準則熟稔度極高，已具備士官長骨幹之堅實本職學能！';
-      } else if (score >= 80) {
-        verdictEl.textContent = '表現優良！達成合格標準';
+      } else if (score >= 70) {
+        verdictEl.textContent = '表現良好！錯題已納入加權複習';
         verdictEl.className = 'text-2xl sm:text-3xl font-black text-emerald-400 tracking-tight';
-        subtitleEl.textContent = '整體掌握度良好，建議針對少數錯題再行複習以達滿分水準。';
-      } else if (score >= 60) {
-        verdictEl.textContent = '基礎尚可，仍須強化精進';
-        verdictEl.className = 'text-2xl sm:text-3xl font-black text-amber-300 tracking-tight';
-        subtitleEl.textContent = '本次答錯的題目已自動提高後續抽考機率，建議先使用「只看錯題 / 未答」檢討。';
       } else {
-        verdictEl.textContent = '尚未達標，請加強準則研讀';
+        verdictEl.textContent = '尚須加強！建議立即重測本次錯題';
         verdictEl.className = 'text-2xl sm:text-3xl font-black text-rose-400 tracking-tight';
-        subtitleEl.textContent = '本次錯題已列入高頻加權題庫，建議立即點擊「針對本次錯題重測」！';
       }
 
-      const retryWrongBtn = document.getElementById('retry-wrong-btn');
+      const retryBtn = document.getElementById('retry-wrong-btn');
       if (wrongCount === 0) {
-        retryWrongBtn.classList.add('hidden');
+        retryBtn.classList.add('hidden');
       } else {
-        retryWrongBtn.classList.remove('hidden');
+        retryBtn.classList.remove('hidden');
       }
 
       document.getElementById('nav-legend').innerHTML =
-        '<span class="inline-flex items-center gap-1.5">' +
-        '<span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-500 inline-block"></span>答對' +
-        '</span>' +
-        '<span class="inline-flex items-center gap-1.5">' +
-        '<span class="w-3 h-3 rounded bg-rose-100 border border-rose-500 inline-block"></span>答錯 / 未答' +
-        '</span>';
+        '<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-100 border border-emerald-500 inline-block"></span>答對</span>' +
+        '<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-rose-100 border border-rose-500 inline-block"></span>答錯</span>';
 
       document.getElementById('result-dashboard').classList.remove('hidden');
       document.getElementById('submit-section').classList.add('hidden');
@@ -1426,189 +1716,106 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /**
-     * 切換檢視篩選器 ('all' | 'wrong')
-     */
     function setReviewFilter(filterType) {
       state.reviewFilter = filterType;
       const allBtn = document.getElementById('filter-all-btn');
       const wrongBtn = document.getElementById('filter-wrong-btn');
-
       if (filterType === 'all') {
-        allBtn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-olive-700 text-white shadow cursor-pointer';
-        wrongBtn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-sand-300 hover:text-white cursor-pointer';
+        allBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-olive-700 text-white cursor-pointer';
+        wrongBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-sand-300 hover:text-white cursor-pointer';
       } else {
-        wrongBtn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-rose-600 text-white shadow cursor-pointer';
-        allBtn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-sand-300 hover:text-white cursor-pointer';
+        wrongBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-rose-600 text-white cursor-pointer';
+        allBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-sand-300 hover:text-white cursor-pointer';
       }
-
       renderQuestions();
     }
 
-    /**
-     * 針對本次錯題發起重測（從原始 QUESTION_BANK 撈出並重新洗牌選項）
-     */
     function startWrongQuestionsQuiz() {
-      const wrongIds = [];
-      state.currentQuestions.forEach(function (q, idx) {
-        if (!isQuestionAnsweredCorrectly(q, state.userAnswers[idx])) {
-          wrongIds.push(q.id);
-        }
+      const wrongPool = state.currentQuestions.filter(function (q, idx) {
+        return state.userAnswers[idx] !== q.answer;
       });
-      if (wrongIds.length === 0) return;
-
-      const wrongPool = QUESTION_BANK.filter(function (rawQ) {
-        return wrongIds.indexOf(rawQ.id) !== -1;
-      });
-      initNewQuiz('wrongRetry', wrongPool);
+      if (wrongPool.length === 0) return;
+      initQuiz(wrongPool);
     }
 
     /**
-     * 針對特定原題庫題號陣列發起錯題重測（供測驗紀錄視窗呼叫）
-     */
-    function startQuizByOriginalIds(idList) {
-      if (!Array.isArray(idList) || idList.length === 0) return;
-      const pool = QUESTION_BANK.filter(function (rawQ) {
-        return idList.indexOf(rawQ.id) !== -1;
-      });
-      if (pool.length === 0) return;
-      closeHistoryModal();
-      initNewQuiz('wrongRetry', pool);
-      showToast('已載入 ' + pool.length + ' 題錯題進行強化重測！');
-    }
-
-    /**
-     * 一鍵重測所有歷史錯題
-     */
-    function startAllHistoricalWeakQuiz() {
-      const errorStats = loadErrorStats();
-      const weakIds = Object.keys(errorStats)
-        .map(function (k) { return parseInt(k, 10); })
-        .filter(function (id) { return errorStats[id] && errorStats[id].wrongCount > 0; });
-
-      if (weakIds.length === 0) {
-        showToast('目前沒有任何歷史錯題紀錄！');
-        return;
-      }
-      startQuizByOriginalIds(weakIds);
-    }
-
-    /**
-     * 開啟測驗紀錄與錯題分析視窗
+     * 開啟「歷史戰績與錯題加權統計」彈窗
      */
     function openHistoryModal() {
-      const records = loadHistoryRecords();
-      const errorStats = loadErrorStats();
+      const history = getQuizHistory();
+      const weights = getWrongWeights();
 
-      // 1. 計算總體統計指標
-      const attempts = records.length;
-      document.getElementById('hist-stat-attempts').textContent = attempts + ' 次';
-
-      if (attempts > 0) {
-        let sumScore = 0;
-        let maxScore = 0;
-        records.forEach(function (rec) {
-          sumScore += rec.score;
-          if (rec.score > maxScore) maxScore = rec.score;
-        });
-        document.getElementById('hist-stat-avg').textContent = Math.round(sumScore / attempts) + ' 分';
-        document.getElementById('hist-stat-best').textContent = maxScore + ' 分';
+      document.getElementById('stat-total-runs').textContent = history.length;
+      if (history.length > 0) {
+        const sumScore = history.reduce(function (acc, item) { return acc + item.score; }, 0);
+        document.getElementById('stat-avg-score').textContent = Math.round(sumScore / history.length) + ' 分';
       } else {
-        document.getElementById('hist-stat-avg').textContent = '-- 分';
-        document.getElementById('hist-stat-best').textContent = '-- 分';
+        document.getElementById('stat-avg-score').textContent = '--';
       }
 
-      // 2. 整理高頻錯題排行
-      const weakEntries = [];
-      Object.keys(errorStats).forEach(function (idStr) {
-        const idNum = parseInt(idStr, 10);
-        const st = errorStats[idStr];
-        if (st && st.wrongCount > 0) {
-          const rawQ = QUESTION_BANK.find(function (item) { return item.id === idNum; });
-          if (rawQ) {
-            weakEntries.push({
-              id: idNum,
-              wrongCount: st.wrongCount,
-              weight: getQuestionWeight(idNum, errorStats).toFixed(1),
-              questionText: rawQ.question.replace(/(【.+?】)/, '').trim()
-            });
-          }
-        }
-      });
+      // 整理高頻錯題
+      const weakEntries = Object.keys(weights)
+        .filter(function (id) { return weights[id] > 0; })
+        .map(function (id) {
+          const numId = parseInt(id, 10);
+          const qObj = ENGLISH_BANK.find(function (item) { return item.id === numId; });
+          return { id: numId, count: weights[id], q: qObj };
+        })
+        .filter(function (item) { return Boolean(item.q); })
+        .sort(function (a, b) { return b.count - a.count; });
 
-      weakEntries.sort(function (a, b) {
-        return b.wrongCount - a.wrongCount || a.id - b.id;
-      });
+      document.getElementById('stat-weak-count').textContent = weakEntries.length + ' 題';
 
-      document.getElementById('hist-stat-weak').textContent = weakEntries.length + ' 題';
+      const weakListEl = document.getElementById('weak-questions-list');
+      const drillAllBtn = document.getElementById('btn-drill-all-weak');
 
-      const freqBox = document.getElementById('frequent-errors-box');
-      const freqListEl = document.getElementById('frequent-errors-list');
-
-      if (weakEntries.length > 0) {
-        freqBox.classList.remove('hidden');
-        freqListEl.innerHTML = weakEntries.map(function (item) {
+      if (weakEntries.length === 0) {
+        weakListEl.innerHTML = '<div class="text-gray-500 py-1">目前尚無累計錯題紀錄，完成測驗後答錯題目將自動列入加權排行！</div>';
+        drillAllBtn.classList.add('hidden');
+      } else {
+        drillAllBtn.classList.remove('hidden');
+        weakListEl.innerHTML = weakEntries.map(function (item) {
           return (
-            '<div class="flex items-center justify-between gap-2 bg-white border border-rose-200 rounded-lg px-3 py-2 text-xs">' +
-            '<div class="min-w-0 flex-1">' +
-            '<span class="font-black text-olive-900 mr-1.5">原題庫第 ' + item.id + ' 題</span>' +
-            '<span class="text-gray-700 truncate inline-block align-bottom max-w-[65%]">' + item.questionText + '</span>' +
-            '</div>' +
-            '<div class="flex items-center gap-1.5 shrink-0">' +
-            '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-black">錯 ' + item.wrongCount + ' 次</span>' +
-            '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold hidden sm:inline">權重 ' + item.weight + 'x</span>' +
-            '</div>' +
+            '<div class="flex items-center justify-between gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-rose-200">' +
+            '<span class="truncate font-medium text-gray-800"><strong class="text-olive-900">[' + item.q.label + ']</strong> ' + item.q.question + '</span>' +
+            '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-black shrink-0">錯 ' + item.count + ' 次</span>' +
             '</div>'
           );
         }).join('');
-      } else {
-        freqBox.classList.add('hidden');
-        freqListEl.innerHTML = '';
       }
 
-      // 3. 渲染歷次測驗紀錄列表
-      const recordsListEl = document.getElementById('history-records-list');
-      if (records.length === 0) {
-        recordsListEl.innerHTML =
-          '<div class="rounded-xl bg-sand-50 border border-sand-300 p-8 text-center text-sm text-gray-500">' +
-          '尚無任何測驗紀錄，完成測驗並交卷後，系統會自動在此記錄時間、分數與錯題明細！' +
+      // 渲染歷史紀錄卡片
+      const recordsContainer = document.getElementById('history-records-container');
+      if (history.length === 0) {
+        recordsContainer.innerHTML =
+          '<div class="text-center py-8 text-xs sm:text-sm text-gray-500 bg-sand-50 rounded-xl border border-sand-200">' +
+          '尚無測驗紀錄。請先完成一輪刷題並點擊「結算成績並儲存戰績」！' +
           '</div>';
       } else {
-        recordsListEl.innerHTML = records.map(function (rec, index) {
-          const scoreColor = rec.score >= 80
-            ? 'text-emerald-700 bg-emerald-50 border-emerald-300'
-            : rec.score >= 60
-              ? 'text-amber-700 bg-amber-50 border-amber-300'
-              : 'text-rose-700 bg-rose-50 border-rose-300';
+        recordsContainer.innerHTML = history.map(function (rec, idx) {
+          const scoreColor = rec.score >= 80 ? 'text-emerald-700' : (rec.score >= 60 ? 'text-amber-700' : 'text-rose-700');
+          const wrongTags = (rec.wrongLabels && rec.wrongLabels.length > 0)
+            ? '<div class="text-[11px] text-rose-700 mt-1.5 leading-relaxed">錯題：' + rec.wrongLabels.join('、') + '</div>'
+            : '<div class="text-[11px] text-emerald-700 font-bold mt-1">✓ 全數答對，無錯題</div>';
 
-          const wrongIds = Array.isArray(rec.wrongIds) ? rec.wrongIds : [];
-          const wrongText = wrongIds.length > 0
-            ? '錯題（原題庫）：' + wrongIds.map(function (n) { return '第 ' + n + ' 題'; }).join('、')
-            : '全數答對，無錯題！';
-
-          const retryBtnHtml = wrongIds.length > 0
-            ? '<button type="button" onclick="startQuizByOriginalIds([' + wrongIds.join(',') + '])" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-[11px] shrink-0 transition cursor-pointer">重測這 ' + wrongIds.length + ' 題</button>'
+          const retryBtnHtml = (rec.wrongIds && rec.wrongIds.length > 0)
+            ? '<button type="button" onclick="retryFromHistoryRecord(' + idx + ')" class="px-2.5 py-1 rounded-lg bg-olive-800 hover:bg-olive-700 text-gold-400 font-bold text-[11px] shrink-0 cursor-pointer">重測這 ' + rec.wrongIds.length + ' 題</button>'
             : '';
 
           return (
-            '<div class="rounded-xl bg-sand-50 border border-sand-300 p-3.5 space-y-2">' +
-            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<div class="rounded-xl bg-sand-50 border border-sand-300 p-3 space-y-1">' +
+            '<div class="flex items-center justify-between gap-2">' +
             '<div class="flex items-center gap-2 flex-wrap">' +
-            '<span class="px-2 py-0.5 rounded bg-olive-800 text-gold-400 font-mono text-xs font-bold">#' + (records.length - index) + '</span>' +
-            '<span class="text-xs font-bold text-gray-700">' + rec.timestamp + '</span>' +
-            '<span class="text-xs font-bold px-2 py-0.5 rounded bg-white border border-sand-300 text-olive-900">' + rec.modeName + '</span>' +
+            '<span class="text-xs font-mono font-bold text-gray-500">' + rec.timestamp + '</span>' +
+            '<span class="px-2 py-0.5 rounded bg-olive-800/10 text-olive-900 font-bold text-xs">' + rec.mode + '</span>' +
             '</div>' +
             '<div class="flex items-center gap-2">' +
-            '<span class="text-xs text-gray-500 font-mono">耗時 ' + rec.timeUsed + '</span>' +
-            '<span class="px-2.5 py-0.5 rounded-lg border font-black text-sm ' + scoreColor + '">' + rec.score + ' 分</span>' +
-            '</div>' +
-            '</div>' +
-            '<div class="flex items-start justify-between gap-2 pt-1 border-t border-sand-200">' +
-            '<p class="text-xs leading-relaxed ' + (wrongIds.length > 0 ? 'text-rose-800 font-medium' : 'text-emerald-700 font-bold') + '">' +
-            '答對 ' + rec.correctCount + ' / ' + rec.total + ' 題 • ' + wrongText +
-            '</p>' +
+            '<span class="text-base font-black ' + scoreColor + '">' + rec.score + ' 分</span>' +
             retryBtnHtml +
             '</div>' +
+            '</div>' +
+            '<div class="text-xs text-gray-600">答對 ' + rec.correct + ' / ' + rec.total + ' 題 • 耗時 ' + rec.duration + '</div>' +
+            wrongTags +
             '</div>'
           );
         }).join('');
@@ -1626,18 +1833,55 @@
     }
 
     /**
-     * 清除全部測驗紀錄與錯題權重
+     * 從歷史戰績某一筆紀錄直接重測當次錯題
+     */
+    function retryFromHistoryRecord(recordIndex) {
+      const history = getQuizHistory();
+      const rec = history[recordIndex];
+      if (!rec || !rec.wrongIds || rec.wrongIds.length === 0) return;
+
+      const pool = ENGLISH_BANK.filter(function (q) {
+        return rec.wrongIds.indexOf(q.id) !== -1;
+      });
+      closeHistoryModal();
+      if (pool.length > 0) {
+        initQuiz(pool);
+        showToast('已載入該次測驗的 ' + pool.length + ' 道錯題進行集訓！');
+      }
+    }
+
+    /**
+     * 一鍵集訓所有累計錯題
+     */
+    function startAllWeakQuestionsQuiz() {
+      const weights = getWrongWeights();
+      const weakIds = Object.keys(weights)
+        .filter(function (id) { return weights[id] > 0; })
+        .map(function (id) { return parseInt(id, 10); });
+
+      const pool = ENGLISH_BANK.filter(function (q) {
+        return weakIds.indexOf(q.id) !== -1;
+      });
+      closeHistoryModal();
+      if (pool.length > 0) {
+        initQuiz(pool);
+        showToast('已啟動全題庫累計錯題集訓（共 ' + pool.length + ' 題）！');
+      }
+    }
+
+    /**
+     * 清除歷史戰績與錯題權重
      */
     function confirmClearHistory() {
       openModal(
-        '確認清除全部測驗紀錄？',
-        '此動作將會刪除所有歷次測驗戰績與錯題加權統計資料（無法復原），確定要清除嗎？',
-        '確定全部清除',
+        '確認清除全部戰績與錯題權重？',
+        '此動作將清空所有歷史測驗紀錄，並將所有題目的抽考權重恢復為預設值。確定要清除嗎？',
+        '確定清除',
         function () {
+          localStorage.removeItem(STORAGE_HISTORY_KEY);
+          localStorage.removeItem(STORAGE_WEIGHTS_KEY);
           closeModal();
-          saveHistoryRecords([]);
-          saveErrorStats({});
-          updateHeaderMetaBadges();
+          refreshStorageBadges();
           openHistoryModal();
           renderQuestions();
           showToast('已清除全部測驗紀錄與錯題權重！');
@@ -1646,97 +1890,30 @@
     }
 
     /**
-     * 重新抽題 / 重新洗牌確認
+     * 複製戰報
      */
-    function confirmRestartQuiz() {
-      const answeredCount = Object.keys(state.userAnswers).length;
-      const restartTarget = state.mode === 'all100'
-        ? 'all100'
-        : state.mode === 'custom'
-          ? 'custom'
-          : 'random30';
-
-      if (!state.isSubmitted && answeredCount > 0) {
-        openModal(
-          '確認重新抽題並洗牌？',
-          '您目前正在作答中（已完成 <span class="font-bold text-olive-900">' + answeredCount + '</span> 題），重新開始將會清空目前進度並重新隨機排列選項。',
-          '確定重新開始',
-          function () {
-            closeModal();
-            initNewQuiz(restartTarget, null, state.customCount);
-          }
-        );
-      } else {
-        initNewQuiz(restartTarget, null, state.customCount);
-        showToast('已重新抽取題目並打亂 A/B/C/D 選項順序！');
-      }
+    function copyScoreReport() {
+      if (!state.lastResultSummary) return;
+      const r = state.lastResultSummary;
+      const wrongText = r.wrongLabels.length > 0 ? '待加強題目：' + r.wrongLabels.join('、') : '全數答對，零錯題！';
+      const report =
+        '【士官長正規班「軍事美語」測驗戰報】\n' +
+        '測驗時間：' + r.timestamp + '\n' +
+        '測驗模式：' + r.mode + '\n' +
+        '測驗成績：' + r.score + ' 分（答對 ' + r.correct + '/' + r.total + ' 題，耗時 ' + r.duration + '）\n' +
+        wrongText;
+      copyText(report, '已複製本次軍事美語成績戰報！');
     }
 
-    /**
-     * 偵測當前頁面真實網址
-     */
-    function detectPageUrl() {
-      const candidates = [];
-      try {
-        if (window.location && window.location.href) candidates.push(window.location.href);
-      } catch (e) {}
-      try {
-        if (window.top && window.top.location && window.top.location.href) candidates.push(window.top.location.href);
-      } catch (e) {}
-      try {
-        if (document.referrer) candidates.push(document.referrer);
-      } catch (e) {}
-
-      for (let i = 0; i < candidates.length; i++) {
-        const u = candidates[i];
-        if (typeof u === 'string' && (u.indexOf('http://') === 0 || u.indexOf('https://') === 0) && u.indexOf('srcdoc') === -1) {
-          return u;
-        }
-      }
-      return '';
-    }
-
-    /**
-     * 組合分享邀請文案並同步更新 LINE 分享超連結
-     */
-    function updateShareInvitePreview() {
-      const urlInput = document.getElementById('share-url-input');
-      const customUrl = urlInput ? urlInput.value.trim() : detectPageUrl();
-      const baseText = '【陸軍步兵訓練指揮部｜士官長正規班「兵科準則」線上刷題】收錄完整 100 題選擇題庫，支援錯題加權抽考、選項隨機洗牌與測驗戰績紀錄！同袍們一起來練題吧：';
-      const fullInvite = customUrl
-        ? baseText + '\n' + customUrl
-        : baseText + '\n（請將分享連結貼入上方網址欄位，或直接點開群組中的離線刷題 .html 檔案練習）';
-
-      const previewEl = document.getElementById('share-invite-preview');
-      if (previewEl) {
-        previewEl.textContent = fullInvite;
-      }
-
-      const lineAnchor = document.getElementById('line-share-anchor');
-      if (lineAnchor) {
-        lineAnchor.href = 'https://line.me/R/msg/text/?' + encodeURIComponent(fullInvite);
-      }
-    }
-
-    /**
-     * 開啟分享同袍視窗
-     */
     function openShareModal() {
-      const detectedUrl = detectPageUrl();
-      const urlInput = document.getElementById('share-url-input');
-      const badgeEl = document.getElementById('url-detect-badge');
-
-      urlInput.value = detectedUrl;
-      if (detectedUrl) {
-        badgeEl.textContent = '已自動帶入網址';
-        badgeEl.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-400';
-      } else {
-        badgeEl.textContent = '預覽視窗（可手動貼上網址）';
-        badgeEl.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-400';
-      }
-
+      let url = '';
+      try {
+        if (window.location && window.location.href && window.location.href.indexOf('http') === 0) {
+          url = window.location.href;
+        }
+      } catch (e) {}
+      document.getElementById('share-url-input').value = url;
       updateShareInvitePreview();
-
       const modal = document.getElementById('share-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1748,157 +1925,50 @@
       modal.classList.remove('flex');
     }
 
-    /**
-     * 複製文字到剪貼簿（相容 iFrame 與手機瀏覽器）
-     */
-    function copyTextToClipboard(text, successMsg) {
-      try {
-        const textArea = document.createElement('textarea');
-        textArea.value = text;
-        textArea.style.position = 'fixed';
-        textArea.style.top = '-9999px';
-        textArea.style.left = '-9999px';
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-        const copied = document.execCommand('copy');
-        document.body.removeChild(textArea);
-
-        if (copied) {
-          showToast(successMsg);
-          return;
-        }
-      } catch (e) {}
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          showToast(successMsg);
-        });
-      }
+    function updateShareInvitePreview() {
+      const url = document.getElementById('share-url-input').value.trim();
+      const base = '【士官長正規班「軍事美語」線上刷題系統】完整收錄 61 題雙語註解題庫，支援錯題加權抽考與歷史戰績追蹤！同袍們一起來刷題：';
+      const full = url ? base + '\n' + url : base;
+      document.getElementById('share-invite-preview').textContent = full;
+      document.getElementById('line-share-anchor').href = 'https://line.me/R/msg/text/?' + encodeURIComponent(full);
     }
 
-    /**
-     * 一鍵複製分享邀請文案與網址
-     */
     function copyShareInvite() {
-      const previewEl = document.getElementById('share-invite-preview');
-      const text = previewEl ? previewEl.textContent.trim() : '';
-      copyTextToClipboard(text, '已複製邀請文案與網址，可直接貼到 LINE 群組！');
+      const text = document.getElementById('share-invite-preview').textContent;
+      copyText(text, '已複製分享邀請文案，可直接貼到 LINE 群組！');
     }
 
-    /**
-     * 一鍵複製本次測驗成績戰報
-     */
-    function copyScoreReport() {
-      if (!state.lastResultSummary) return;
-      const summary = state.lastResultSummary;
-
-      const wrongLine = summary.wrongOriginalIds.length > 0
-        ? '待加強原題庫題號：' + summary.wrongOriginalIds.join('、')
-        : '全數答對，零錯題！';
-
-      const urlInput = document.getElementById('share-url-input');
-      const shareUrl = (urlInput && urlInput.value.trim()) ? urlInput.value.trim() : detectPageUrl();
-      const urlLine = shareUrl ? '\n刷題網址：' + shareUrl : '';
-
-      const reportText =
-        '【陸軍步兵訓練指揮部｜士官長正規班「兵科準則」測驗戰報】\n' +
-        '測驗時間：' + summary.timestamp + '\n' +
-        '測驗模式：' + summary.modeName + '\n' +
-        '測驗成績：' + summary.score + ' 分（答對 ' + summary.correctCount + ' / ' + summary.total + ' 題，錯/未答 ' + summary.wrongCount + ' 題）\n' +
-        '測驗耗時：' + summary.timeUsedStr + '\n' +
-        wrongLine +
-        urlLine;
-
-      copyTextToClipboard(reportText, '已複製本次成績單，可貼到群組與同袍分享！');
+    function copyText(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg);
     }
 
-    /**
-     * 安全產生乾淨的離線單檔 HTML 內容
-     */
-    function buildCleanOfflineHtml() {
-      const clonedRoot = document.documentElement.cloneNode(true);
-      const modalIds = ['#share-modal', '#custom-modal', '#history-modal', '#toast-banner'];
-      modalIds.forEach(function (sel) {
-        const el = clonedRoot.querySelector(sel);
-        if (el) {
-          el.classList.add('hidden');
-          el.classList.remove('flex');
-        }
-      });
-      const resultDash = clonedRoot.querySelector('#result-dashboard');
-      if (resultDash) {
-        resultDash.classList.add('hidden');
-      }
-      return '<!DOCTYPE html>\n' + clonedRoot.outerHTML;
-    }
-
-    /**
-     * 下載離線網頁檔 (.html)
-     */
-    function downloadOfflineHtml(method) {
-      const fileName = '士官長正規班_兵科準則100題刷題.html';
-      const htmlContent = buildCleanOfflineHtml();
-
-      if (method === 'datauri') {
-        const dataUri = 'data:text/html;charset=utf-8,' + encodeURIComponent(htmlContent);
-        const link = document.createElement('a');
-        link.href = dataUri;
-        link.download = fileName;
-        link.target = '_blank';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        showToast('已觸發備用下載！若開啟新視窗，請按 Ctrl+S 或瀏覽器選單另存網頁。');
-        return;
-      }
-
-      try {
-        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-        const blobUrl = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = blobUrl;
-        link.download = fileName;
-        link.rel = 'noopener';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        setTimeout(function () {
-          URL.revokeObjectURL(blobUrl);
-        }, 5000);
-        showToast('已開始下載離線網頁檔 (.html)！');
-      } catch (err) {
-        downloadOfflineHtml('datauri');
-      }
-    }
-
-    /**
-     * 顯示輕量浮動提示訊息 (Toast)
-     */
     let toastTimer = null;
-    function showToast(message) {
+    function showToast(msg) {
       const toast = document.getElementById('toast-banner');
-      document.getElementById('toast-message').textContent = message;
+      document.getElementById('toast-message').textContent = msg;
       toast.classList.remove('hidden');
       toast.classList.add('flex');
-
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(function () {
         toast.classList.add('hidden');
         toast.classList.remove('flex');
-      }, 3200);
+      }, 3000);
     }
 
-    /**
-     * 自訂確認視窗控制函式
-     */
-    function openModal(title, htmlMessage, confirmText, onConfirmCallback) {
+    function openModal(title, htmlMsg, confirmText, cb) {
       document.getElementById('modal-title').textContent = title;
-      document.getElementById('modal-message').innerHTML = htmlMessage;
-      const confirmBtn = document.getElementById('modal-confirm-btn');
-      confirmBtn.textContent = confirmText;
-      confirmBtn.onclick = onConfirmCallback;
-
+      document.getElementById('modal-message').innerHTML = htmlMsg;
+      const btn = document.getElementById('modal-confirm-btn');
+      btn.textContent = confirmText;
+      btn.onclick = cb;
       const modal = document.getElementById('custom-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1910,21 +1980,16 @@
       modal.classList.remove('flex');
     }
 
-    // 捲動時顯示/隱藏回到頂部按鈕
     window.addEventListener('scroll', function () {
-      const scrollTopBtn = document.getElementById('scroll-top-btn');
-      if (window.scrollY > 400) {
-        scrollTopBtn.classList.remove('hidden');
-      } else {
-        scrollTopBtn.classList.add('hidden');
-      }
+      const btn = document.getElementById('scroll-top-btn');
+      if (window.scrollY > 400) btn.classList.remove('hidden');
+      else btn.classList.add('hidden');
     });
 
-    // 網頁載入完成後立即啟動第一輪 30 題隨機抽測
     window.onload = function () {
-      updateHeaderMetaBadges();
-      initNewQuiz('random30');
+      refreshStorageBadges();
+      initQuiz();
     };
   </script>
 </body>
-</html>
+  </html>
