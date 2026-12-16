@@ -74,8 +74,8 @@
               <span class="text-[11px] font-bold tracking-wider px-2 py-0.5 rounded bg-gold-500/20 text-gold-400 border border-gold-500/40">
                 陸軍教育訓練暨準則發展指揮部
               </span>
-              <span id="practice-mode-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-600/30 text-emerald-300 border border-emerald-500/40">
-                即時練習模式
+              <span id="practice-mode-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/30 text-amber-300 border border-amber-400/40">
+                模擬考模式（交卷批改）
               </span>
               <span id="weighted-badge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded bg-rose-600/30 text-rose-300 border border-rose-500/40">
                 錯題加權啟動中
@@ -94,7 +94,7 @@
           </button>
 
           <button type="button" onclick="toggleExamMode()" id="btn-exam-mode" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-olive-700 hover:bg-olive-600 text-white font-bold text-xs border border-olive-500 transition cursor-pointer">
-            <span>⇄ 切換模擬考</span>
+            <span>⇄ 切換即時練習</span>
           </button>
 
           <button type="button" onclick="openHistoryModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-olive-950/90 hover:bg-olive-700 text-sand-100 font-bold text-xs border border-olive-600 transition cursor-pointer">
@@ -173,7 +173,7 @@
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div class="space-y-1.5">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-400 text-xs font-bold">
-            <span>測驗結算與戰績已存檔</span>
+            <span>測驗批改完成與戰績已存檔</span>
             <span>•</span>
             <span id="result-time-used">耗時 00:00</span>
           </div>
@@ -195,7 +195,7 @@
           <div class="bg-olive-950/90 border border-rose-500/40 rounded-2xl p-3 text-center min-w-[85px] sm:min-w-[105px]">
             <div class="text-xs text-rose-300">答錯 / 未答</div>
             <div id="result-wrong" class="text-2xl sm:text-3xl font-black text-rose-400 mt-1">0</div>
-            <div class="text-[11px] text-gray-400">權重已提升</div>
+            <div id="result-wrong-hint" class="text-[11px] text-gray-400">權重已提升</div>
           </div>
         </div>
       </div>
@@ -243,11 +243,11 @@
     <section id="submit-section" class="pt-2 pb-10">
       <div class="rounded-2xl bg-white border-2 border-olive-800/20 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
         <div class="text-center sm:text-left">
-          <p id="submit-title" class="text-base font-black text-olive-900">完成本輪練習？</p>
-          <p id="submit-hint" class="text-xs sm:text-sm text-gray-600 mt-0.5">作答完成後點擊右側按鈕，系統將結算成績並記錄至歷史戰績。</p>
+          <p id="submit-title" class="text-base font-black text-olive-900">已完成作答檢查？</p>
+          <p id="submit-hint" class="text-xs sm:text-sm text-gray-600 mt-0.5">作答期間可隨時更改選項，點擊右側交卷按鈕後統一批改並儲存戰績。</p>
         </div>
         <button type="button" onclick="handleSubmitQuiz()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-olive-800 hover:bg-olive-700 active:scale-95 text-white font-black text-sm sm:text-base border-b-4 border-olive-950 shadow-lg transition cursor-pointer">
-          <span id="submit-btn-text">結算成績並儲存戰績</span>
+          <span id="submit-btn-text">交卷並核對成績</span>
         </button>
       </div>
     </section>
@@ -320,7 +320,7 @@
       <h3 id="modal-title" class="text-lg font-black text-olive-900 mb-2">確認提示</h3>
       <p id="modal-message" class="text-sm text-gray-700 leading-relaxed mb-6"></p>
       <div class="flex items-center justify-end gap-3">
-        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-sand-200 hover:bg-sand-300 text-gray-800 font-bold text-sm cursor-pointer">取消</button>
+        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-sand-200 hover:bg-sand-300 text-gray-800 font-bold text-sm cursor-pointer">返回繼續作答</button>
         <button type="button" id="modal-confirm-btn" class="px-5 py-2 rounded-xl bg-olive-800 hover:bg-olive-700 text-white font-black text-sm shadow cursor-pointer">確定</button>
       </div>
     </div>
@@ -1046,12 +1046,12 @@
     const STORAGE_HISTORY_KEY = 'army_english_quiz_history_v1';
     const STORAGE_WEIGHTS_KEY = 'army_english_wrong_weights_v1';
 
-    // 應用程式全域狀態
+    // 應用程式全域狀態（預設為模擬考模式：送出考卷後再統一評斷對錯）
     const state = {
       targetCount: 20,
       categoryFilter: 'all', // 'all' | 'vocab' | 'trans'
       showBilingual: true,
-      instantMode: true, // true: 即時練習模式 | false: 模擬考模式
+      instantMode: false, // false: 模擬考模式（交卷後批改） | true: 即時練習模式
       currentQuestions: [],
       userAnswers: {},
       isSubmitted: false,
@@ -1062,9 +1062,6 @@
       isRetryWrongMode: false
     };
 
-    /**
-     * 讀取 / 儲存錯題權重表 { [questionId]: wrongCount }
-     */
     function getWrongWeights() {
       try {
         const raw = localStorage.getItem(STORAGE_WEIGHTS_KEY);
@@ -1080,9 +1077,6 @@
       } catch (e) {}
     }
 
-    /**
-     * 讀取 / 儲存歷史測驗紀錄陣列
-     */
     function getQuizHistory() {
       try {
         const raw = localStorage.getItem(STORAGE_HISTORY_KEY);
@@ -1098,9 +1092,6 @@
       } catch (e) {}
     }
 
-    /**
-     * 更新頂部「測驗紀錄」徽章數字與「錯題加權啟動中」標籤
-     */
     function refreshStorageBadges() {
       const history = getQuizHistory();
       const weights = getWrongWeights();
@@ -1122,7 +1113,6 @@
 
     /**
      * 錯題加權無放回抽樣演算法
-     * 基礎權重 = 1，每答錯 1 次權重 +4（即錯 1 次權重為 5，錯 2 次為 9）
      */
     function weightedSampleQuestions(pool, count) {
       const weightsMap = getWrongWeights();
@@ -1155,9 +1145,6 @@
       return selected;
     }
 
-    /**
-     * 一般 Fisher-Yates 洗牌（用於錯題集訓）
-     */
     function shuffleArray(list) {
       const copy = list.slice();
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1169,18 +1156,12 @@
       return copy;
     }
 
-    /**
-     * 格式化時間為 MM:SS
-     */
     function formatTime(totalSeconds) {
       const mins = Math.floor(totalSeconds / 60);
       const secs = totalSeconds % 60;
       return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
     }
 
-    /**
-     * 格式化目前日期時間 YYYY/MM/DD HH:MM
-     */
     function getCurrentTimestamp() {
       const now = new Date();
       const y = now.getFullYear();
@@ -1208,9 +1189,6 @@
       }
     }
 
-    /**
-     * 取得目前題型篩選後的題庫池
-     */
     function getFilteredPool() {
       if (state.categoryFilter === 'vocab') {
         return ENGLISH_BANK.filter(function (q) { return q.category === 'vocab'; });
@@ -1221,9 +1199,6 @@
       return ENGLISH_BANK.slice();
     }
 
-    /**
-     * 更新頂部題數按鈕與題型按鈕樣式
-     */
     function updateControlButtonsUI() {
       const presetCounts = [10, 20, 30, 61];
       presetCounts.forEach(function (c) {
@@ -1247,9 +1222,6 @@
       });
     }
 
-    /**
-     * 啟動新測驗（支援錯題加權抽考）
-     */
     function initQuiz(customPool) {
       if (Array.isArray(customPool) && customPool.length > 0) {
         state.isRetryWrongMode = true;
@@ -1283,9 +1255,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /**
-     * 預設題數按鈕點擊
-     */
     function startQuizWithCount(count) {
       state.targetCount = count;
       const customInput = document.getElementById('custom-count-input');
@@ -1293,9 +1262,6 @@
       initQuiz();
     }
 
-    /**
-     * 客製化抽測題數輸入框送出
-     */
     function startCustomCountQuiz() {
       const input = document.getElementById('custom-count-input');
       if (!input) return;
@@ -1321,25 +1287,16 @@
       initQuiz();
     }
 
-    /**
-     * 切換題型分類（全部 / 字彙 / 英翻中）
-     */
     function setCategoryFilter(cat) {
       state.categoryFilter = cat;
       initQuiz();
     }
 
-    /**
-     * 重新抽題
-     */
     function restartCurrentQuiz() {
       initQuiz();
       showToast('已重新進行錯題加權洗牌出題！');
     }
 
-    /**
-     * 切換雙語對照顯示
-     */
     function toggleBilingual() {
       state.showBilingual = !state.showBilingual;
       const btn = document.getElementById('btn-bilingual');
@@ -1347,28 +1304,25 @@
       renderQuestions();
     }
 
-    /**
-     * 切換即時練習模式 / 模擬考模式
-     */
     function toggleExamMode() {
       state.instantMode = !state.instantMode;
       const badge = document.getElementById('practice-mode-badge');
       const btn = document.getElementById('btn-exam-mode');
+      const submitBtnText = document.getElementById('submit-btn-text');
       if (state.instantMode) {
         badge.textContent = '即時練習模式';
         badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-600/30 text-emerald-300 border border-emerald-500/40';
         btn.innerHTML = '<span>⇄ 切換模擬考</span>';
+        submitBtnText.textContent = '結算成績並儲存戰績';
       } else {
         badge.textContent = '模擬考模式（交卷批改）';
         badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/30 text-amber-300 border border-amber-400/40';
         btn.innerHTML = '<span>⇄ 切換即時練習</span>';
+        submitBtnText.textContent = '交卷並核對成績';
       }
       initQuiz();
     }
 
-    /**
-     * 更新作答進度
-     */
     function updateProgressUI() {
       const total = state.currentQuestions.length;
       const answered = Object.keys(state.userAnswers).length;
@@ -1381,15 +1335,12 @@
 
       const hintEl = document.getElementById('submit-hint');
       if (remaining > 0) {
-        hintEl.innerHTML = '尚有 <span class="text-gold-600 font-bold">' + remaining + '</span> 題未作答，結算後系統將自動記錄成績並更新錯題抽考權重。';
+        hintEl.innerHTML = '尚有 <span class="text-gold-600 font-bold">' + remaining + '</span> 題未作答，作答期間可隨時更改選項，交卷後統一批改並儲存戰績。';
       } else {
-        hintEl.innerHTML = '<span class="text-emerald-700 font-bold">全部 ' + total + ' 題皆已作答完成！</span>點擊右側按鈕立即結算並儲存戰績。';
+        hintEl.innerHTML = '<span class="text-emerald-700 font-bold">全部 ' + total + ' 題皆已作答完成！</span>點擊右側按鈕立即交卷核對成績。';
       }
     }
 
-    /**
-     * 渲染快速題號導覽格
-     */
     function renderNavGrid() {
       const grid = document.getElementById('nav-grid');
       grid.innerHTML = '';
@@ -1434,12 +1385,9 @@
       }
     }
 
-    /**
-     * 選擇選項
-     */
     function selectOption(questionIndex, optionKey) {
       if (state.isSubmitted) return;
-      if (state.instantMode && state.userAnswers[questionIndex]) return; // 即時模式下鎖定首次作答
+      if (state.instantMode && state.userAnswers[questionIndex]) return;
 
       state.userAnswers[questionIndex] = optionKey;
       updateProgressUI();
@@ -1447,9 +1395,6 @@
       renderQuestions();
     }
 
-    /**
-     * 拆分選項英文與括號中文註解（支援雙語切換）
-     */
     function formatOptionText(rawText, showZh) {
       const match = rawText.match(/^(.+?)(（.+）)$/);
       if (!match) return rawText;
@@ -1459,9 +1404,6 @@
       return '<span class="font-bold text-olive-950">' + match[1] + '</span>';
     }
 
-    /**
-     * 渲染題目卡片
-     */
     function renderQuestions() {
       const container = document.getElementById('questions-container');
       container.innerHTML = '';
@@ -1558,7 +1500,6 @@
           }
         }).join('');
 
-        // 若在隱藏中文模式下答題完畢，仍提供中文解析對照提示
         let postAnswerZhHtml = '';
         if (showFeedback && !state.showBilingual) {
           postAnswerZhHtml =
@@ -1597,9 +1538,6 @@
       }
     }
 
-    /**
-     * 交卷／結算確認
-     */
     function handleSubmitQuiz() {
       const total = state.currentQuestions.length;
       const answered = Object.keys(state.userAnswers).length;
@@ -1608,8 +1546,8 @@
       if (remaining > 0) {
         openModal(
           '尚有 ' + remaining + ' 題未作答',
-          '目前已完成 <span class="font-bold">' + answered + '</span> / ' + total + ' 題（未作答將計為答錯並列入錯題加權）。確定要立即結算並儲存戰績嗎？',
-          '確定結算',
+          '目前已完成 <span class="font-bold">' + answered + '</span> / ' + total + ' 題（未作答將計為答錯並列入錯題加權）。確定要立即交卷並核對成績嗎？',
+          '確定交卷',
           function () {
             closeModal();
             gradeAndRecordQuiz();
@@ -1620,9 +1558,6 @@
       }
     }
 
-    /**
-     * 批改成績、更新錯題加權表、寫入歷史戰績紀錄
-     */
     function gradeAndRecordQuiz() {
       state.isSubmitted = true;
       stopTimer();
@@ -1635,14 +1570,12 @@
       state.currentQuestions.forEach(function (q, idx) {
         if (state.userAnswers[idx] === q.answer) {
           correctCount++;
-          // 答對時適度降低一點錯題權重（最低為 0），鼓勵熟練後逐步減壓
           if (weightsMap[q.id] && weightsMap[q.id] > 0) {
             weightsMap[q.id] = Math.max(0, weightsMap[q.id] - 1);
             if (weightsMap[q.id] === 0) delete weightsMap[q.id];
           }
         } else {
           wrongQuestions.push({ id: q.id, label: q.label });
-          // 答錯時累計錯誤次數，大幅提高後續抽考權重
           weightsMap[q.id] = (weightsMap[q.id] || 0) + 1;
         }
       });
@@ -1671,7 +1604,7 @@
 
       const history = getQuizHistory();
       history.unshift(recordItem);
-      if (history.length > 50) history.length = 50; // 最多保留最近 50 筆戰績
+      if (history.length > 50) history.length = 50;
       saveQuizHistory(history);
       refreshStorageBadges();
 
@@ -1738,9 +1671,6 @@
       initQuiz(wrongPool);
     }
 
-    /**
-     * 開啟「歷史戰績與錯題加權統計」彈窗
-     */
     function openHistoryModal() {
       const history = getQuizHistory();
       const weights = getWrongWeights();
@@ -1753,7 +1683,6 @@
         document.getElementById('stat-avg-score').textContent = '--';
       }
 
-      // 整理高頻錯題
       const weakEntries = Object.keys(weights)
         .filter(function (id) { return weights[id] > 0; })
         .map(function (id) {
@@ -1770,7 +1699,7 @@
       const drillAllBtn = document.getElementById('btn-drill-all-weak');
 
       if (weakEntries.length === 0) {
-        weakListEl.innerHTML = '<div class="text-gray-500 py-1">目前尚無累計錯題紀錄，完成測驗後答錯題目將自動列入加權排行！</div>';
+        weakListEl.innerHTML = '<div class="text-gray-500 py-1">目前尚無累計錯題紀錄，交卷批改後答錯題目將自動列入加權排行！</div>';
         drillAllBtn.classList.add('hidden');
       } else {
         drillAllBtn.classList.remove('hidden');
@@ -1784,12 +1713,11 @@
         }).join('');
       }
 
-      // 渲染歷史紀錄卡片
       const recordsContainer = document.getElementById('history-records-container');
       if (history.length === 0) {
         recordsContainer.innerHTML =
           '<div class="text-center py-8 text-xs sm:text-sm text-gray-500 bg-sand-50 rounded-xl border border-sand-200">' +
-          '尚無測驗紀錄。請先完成一輪刷題並點擊「結算成績並儲存戰績」！' +
+          '尚無測驗紀錄。請先完成一輪刷題並點擊「交卷並核對成績」！' +
           '</div>';
       } else {
         recordsContainer.innerHTML = history.map(function (rec, idx) {
@@ -1832,9 +1760,6 @@
       modal.classList.remove('flex');
     }
 
-    /**
-     * 從歷史戰績某一筆紀錄直接重測當次錯題
-     */
     function retryFromHistoryRecord(recordIndex) {
       const history = getQuizHistory();
       const rec = history[recordIndex];
@@ -1850,9 +1775,6 @@
       }
     }
 
-    /**
-     * 一鍵集訓所有累計錯題
-     */
     function startAllWeakQuestionsQuiz() {
       const weights = getWrongWeights();
       const weakIds = Object.keys(weights)
@@ -1869,9 +1791,6 @@
       }
     }
 
-    /**
-     * 清除歷史戰績與錯題權重
-     */
     function confirmClearHistory() {
       openModal(
         '確認清除全部戰績與錯題權重？',
@@ -1889,9 +1808,6 @@
       );
     }
 
-    /**
-     * 複製戰報
-     */
     function copyScoreReport() {
       if (!state.lastResultSummary) return;
       const r = state.lastResultSummary;
