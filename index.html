@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>士官長正規班「軍事美語」線上刷題系統（語音發音＋雙語＋戰績加權版）</title>
+  <title>士官長正規班「軍事美語」線上刷題系統（可收合儀表板＋語音發音版）</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -56,121 +56,146 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-gold-500 selection:text-white">
 
-  <!-- 頂部戰術儀表板 -->
-  <header class="sticky top-0 z-40 bg-gradient-to-r from-olive-900 via-olive-800 to-olive-900 text-white border-b-2 border-gold-500/80 shadow-lg">
-    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-3 space-y-2.5">
-      <!-- 第一列：標題與功能按鈕 -->
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-olive-950/90 border border-gold-500/70 flex items-center justify-center shrink-0 shadow-inner">
-            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 頂部戰術儀表板（支援一鍵縮小／展開） -->
+  <header id="main-header" class="sticky top-0 z-40 bg-gradient-to-r from-olive-900 via-olive-800 to-olive-900 text-white border-b-2 border-gold-500/80 shadow-lg transition-all duration-200">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2 sm:py-2.5">
+
+      <!-- 永遠顯示的精簡頂部控制列（手機版收合時僅佔此單行高度） -->
+      <div class="flex items-center justify-between gap-2">
+        <!-- 左側識別與精簡標題 -->
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-olive-950/90 border border-gold-500/70 flex items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-5 h-5 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="12 2 14.1 6.6 19.2 7.3 15.5 10.9 16.4 16 12 13.5 7.6 16 8.5 10.9 4.8 7.3 9.9 6.6 12 2" fill="rgba(223, 182, 66, 0.25)" />
               <line x1="4" y1="21" x2="20" y2="9" />
               <line x1="20" y1="21" x2="4" y2="9" />
             </svg>
           </div>
           <div class="min-w-0">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="text-[11px] font-bold tracking-wider px-2 py-0.5 rounded bg-gold-500/20 text-gold-400 border border-gold-500/40">
-                陸軍教育訓練暨準則發展指揮部
+            <h1 class="text-sm sm:text-base font-black tracking-wide text-white truncate">
+              軍事美語線上刷題
+            </h1>
+            <div id="header-sub-badges" class="hidden sm:flex items-center gap-1.5 mt-0.5">
+              <span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-gold-500/20 text-gold-400 border border-gold-500/40">
+                陸軍教準部士官長正規班
               </span>
-              <span id="practice-mode-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/30 text-amber-300 border border-amber-400/40">
-                模擬考模式（交卷批改）
-              </span>
-              <span id="weighted-badge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded bg-rose-600/30 text-rose-300 border border-rose-500/40">
-                錯題加權啟動中
+              <span id="practice-mode-badge-desktop" class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-amber-500/30 text-amber-300 border border-amber-400/40">
+                模擬考模式
               </span>
             </div>
-            <h1 class="text-base sm:text-lg font-black tracking-wide text-white mt-0.5 truncate">
-              士官長正規班「軍事美語」線上刷題
-            </h1>
           </div>
         </div>
 
-        <!-- 右側快捷工具列 -->
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <button type="button" onclick="toggleSpeechRate()" id="btn-speech-rate" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-olive-950/90 hover:bg-olive-700 text-sky-300 font-bold text-xs border border-sky-500/50 transition cursor-pointer" title="切換英文語音朗讀速度">
-            <span>🔊 語速：1.0x</span>
-          </button>
-
-          <button type="button" onclick="toggleBilingual()" id="btn-bilingual" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-olive-950/90 hover:bg-olive-700 text-gold-400 font-bold text-xs border border-gold-500/50 transition cursor-pointer">
-            <span>雙語對照：開</span>
-          </button>
-
-          <button type="button" onclick="toggleExamMode()" id="btn-exam-mode" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-olive-700 hover:bg-olive-600 text-white font-bold text-xs border border-olive-500 transition cursor-pointer">
-            <span>⇄ 切換即時練習</span>
-          </button>
-
-          <button type="button" onclick="openHistoryModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-olive-950/90 hover:bg-olive-700 text-sand-100 font-bold text-xs border border-olive-600 transition cursor-pointer">
-            <span>📊 測驗紀錄</span>
-            <span id="history-count-badge" class="px-1.5 py-0.2 rounded-full bg-gold-500 text-olive-950 font-black text-[10px]">0</span>
-          </button>
-
-          <button type="button" onclick="openShareModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-gold-500 hover:bg-gold-400 active:scale-95 text-olive-950 font-black text-xs shadow transition cursor-pointer">
-            <span>分享同袍</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 第二列：抽測題數、客製化題數輸入框、題型分類與進度 -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pt-2 border-t border-olive-700/80">
-        <!-- 題數選擇 + 客製化輸入框 -->
-        <div class="flex flex-wrap items-center gap-1.5">
-          <div class="inline-flex rounded-xl bg-olive-950/90 p-1 border border-olive-700">
-            <button type="button" id="btn-count-10" onclick="startQuizWithCount(10)" class="px-2 py-1 rounded-lg text-xs font-bold transition text-sand-200 hover:text-white cursor-pointer">抽測 10</button>
-            <button type="button" id="btn-count-20" onclick="startQuizWithCount(20)" class="px-2 py-1 rounded-lg text-xs font-extrabold transition bg-gold-500 text-olive-950 shadow cursor-pointer">抽測 20</button>
-            <button type="button" id="btn-count-30" onclick="startQuizWithCount(30)" class="px-2 py-1 rounded-lg text-xs font-bold transition text-sand-200 hover:text-white cursor-pointer">抽測 30</button>
-            <button type="button" id="btn-count-all" onclick="startQuizWithCount(61)" class="px-2 py-1 rounded-lg text-xs font-bold transition text-sand-200 hover:text-white cursor-pointer">全測 61</button>
-          </div>
-
-          <!-- 客製化題數輸入框 -->
-          <div class="inline-flex items-center bg-olive-950/90 border border-olive-600 rounded-xl px-2 py-1 gap-1.5">
-            <label for="custom-count-input" class="text-[11px] font-bold text-sand-200 shrink-0">自訂題數</label>
-            <input
-              type="number"
-              id="custom-count-input"
-              min="1"
-              max="61"
-              placeholder="1~61"
-              onkeydown="if(event.key==='Enter'){ startCustomCountQuiz(); }"
-              class="w-14 px-1.5 py-0.5 rounded bg-olive-900 border border-olive-600 focus:border-gold-400 focus:outline-none text-xs text-center font-mono font-bold text-gold-400"
-            />
-            <button type="button" onclick="startCustomCountQuiz()" class="px-2 py-0.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-olive-950 font-black text-xs transition cursor-pointer">
-              抽測
-            </button>
-          </div>
-        </div>
-
-        <!-- 題型分類 + 作答計數與重抽 -->
-        <div class="flex flex-wrap items-center justify-between md:justify-end gap-2">
-          <div class="inline-flex rounded-xl bg-olive-950/90 p-1 border border-olive-700">
-            <button type="button" id="cat-all" onclick="setCategoryFilter('all')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition bg-olive-700 text-white cursor-pointer">全部(61)</button>
-            <button type="button" id="cat-vocab" onclick="setCategoryFilter('vocab')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition text-sand-200 hover:text-white cursor-pointer">字彙(31)</button>
-            <button type="button" id="cat-trans" onclick="setCategoryFilter('trans')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition text-sand-200 hover:text-white cursor-pointer">英翻中(30)</button>
-          </div>
-
-          <div class="flex items-center gap-2 bg-olive-950/90 border border-olive-700 rounded-xl px-2.5 py-1">
-            <span class="text-xs font-bold text-sand-100">
+        <!-- 右側：隨身進度、計時、語速與「縮小／展開」切換按鈕 -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- 精簡題數與計時膠囊 -->
+          <div class="flex items-center gap-1.5 bg-olive-950/90 border border-olive-700 rounded-lg px-2 py-1 text-xs">
+            <span class="font-bold text-sand-100">
               <span id="answered-count" class="text-gold-400 font-black">0</span>/<span id="total-count">20</span>
             </span>
-            <span class="h-3.5 w-px bg-olive-700"></span>
-            <span id="timer-display" class="text-xs font-mono font-bold text-gold-400">00:00</span>
-            <button type="button" onclick="restartCurrentQuiz()" class="ml-1 px-2 py-0.5 rounded bg-olive-700 hover:bg-olive-600 text-gold-400 font-bold text-xs cursor-pointer" title="重新抽題">
-              ↻ 重抽
+            <span class="h-3 w-px bg-olive-700"></span>
+            <span id="timer-display" class="font-mono font-bold text-gold-400">00:00</span>
+          </div>
+
+          <!-- 快捷語速切換（收合時也能直接調整語速） -->
+          <button type="button" onclick="toggleSpeechRate()" id="btn-speech-rate" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-olive-950/90 hover:bg-olive-700 text-sky-300 font-bold text-xs border border-sky-500/50 transition cursor-pointer" title="切換英文語音朗讀速度">
+            <span>🔊 1.0x</span>
+          </button>
+
+          <!-- 收合／展開主按鈕 -->
+          <button type="button" onclick="toggleHeaderPanel()" id="btn-toggle-header" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gold-500 hover:bg-gold-400 active:scale-95 text-olive-950 font-black text-xs shadow transition cursor-pointer" aria-expanded="false">
+            <span id="toggle-header-text">▼ 展開選單</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 可摺疊的完整設定面板（包含圖片框選區域的所有功能） -->
+      <div id="header-collapsible-panel" class="hidden pt-2.5 mt-2 border-t border-olive-700/80 space-y-2.5">
+        <!-- 狀態標籤與快捷操作列 -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[11px] font-bold tracking-wider px-2 py-0.5 rounded bg-gold-500/20 text-gold-400 border border-gold-500/40">
+              陸軍教育訓練暨準則發展指揮部
+            </span>
+            <span id="practice-mode-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/30 text-amber-300 border border-amber-400/40">
+              模擬考模式（交卷批改）
+            </span>
+            <span id="weighted-badge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded bg-rose-600/30 text-rose-300 border border-rose-500/40">
+              錯題加權啟動中
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="toggleBilingual()" id="btn-bilingual" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-olive-950/90 hover:bg-olive-700 text-gold-400 font-bold text-xs border border-gold-500/50 transition cursor-pointer">
+              <span>雙語對照：開</span>
+            </button>
+
+            <button type="button" onclick="toggleExamMode()" id="btn-exam-mode" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-olive-700 hover:bg-olive-600 text-white font-bold text-xs border border-olive-500 transition cursor-pointer">
+              <span>⇄ 切換即時練習</span>
+            </button>
+
+            <button type="button" onclick="openHistoryModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-olive-950/90 hover:bg-olive-700 text-sand-100 font-bold text-xs border border-olive-600 transition cursor-pointer">
+              <span>📊 測驗紀錄</span>
+              <span id="history-count-badge" class="px-1.5 py-0.2 rounded-full bg-gold-500 text-olive-950 font-black text-[10px]">0</span>
+            </button>
+
+            <button type="button" onclick="openShareModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-gold-500 hover:bg-gold-400 active:scale-95 text-olive-950 font-black text-xs shadow transition cursor-pointer">
+              <span>分享同袍</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 抽測題數、自訂題數輸入框與題型分類 -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pt-2 border-t border-olive-700/60">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <div class="inline-flex rounded-xl bg-olive-950/90 p-1 border border-olive-700">
+              <button type="button" id="btn-count-10" onclick="startQuizWithCount(10)" class="px-2 py-1 rounded-lg text-xs font-bold transition text-sand-200 hover:text-white cursor-pointer">抽測 10</button>
+              <button type="button" id="btn-count-20" onclick="startQuizWithCount(20)" class="px-2 py-1 rounded-lg text-xs font-extrabold transition bg-gold-500 text-olive-950 shadow cursor-pointer">抽測 20</button>
+              <button type="button" id="btn-count-30" onclick="startQuizWithCount(30)" class="px-2 py-1 rounded-lg text-xs font-bold transition text-sand-200 hover:text-white cursor-pointer">抽測 30</button>
+              <button type="button" id="btn-count-all" onclick="startQuizWithCount(61)" class="px-2 py-1 rounded-lg text-xs font-bold transition text-sand-200 hover:text-white cursor-pointer">全測 61</button>
+            </div>
+
+            <!-- 客製化題數輸入框 -->
+            <div class="inline-flex items-center bg-olive-950/90 border border-olive-600 rounded-xl px-2 py-1 gap-1.5">
+              <label for="custom-count-input" class="text-[11px] font-bold text-sand-200 shrink-0">自訂題數</label>
+              <input
+                type="number"
+                id="custom-count-input"
+                min="1"
+                max="61"
+                placeholder="1~61"
+                onkeydown="if(event.key==='Enter'){ startCustomCountQuiz(); }"
+                class="w-14 px-1.5 py-0.5 rounded bg-olive-900 border border-olive-600 focus:border-gold-400 focus:outline-none text-xs text-center font-mono font-bold text-gold-400"
+              />
+              <button type="button" onclick="startCustomCountQuiz()" class="px-2 py-0.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-olive-950 font-black text-xs transition cursor-pointer">
+                抽測
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between md:justify-end gap-2">
+            <div class="inline-flex rounded-xl bg-olive-950/90 p-1 border border-olive-700">
+              <button type="button" id="cat-all" onclick="setCategoryFilter('all')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition bg-olive-700 text-white cursor-pointer">全部(61)</button>
+              <button type="button" id="cat-vocab" onclick="setCategoryFilter('vocab')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition text-sand-200 hover:text-white cursor-pointer">字彙(31)</button>
+              <button type="button" id="cat-trans" onclick="setCategoryFilter('trans')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition text-sand-200 hover:text-white cursor-pointer">英翻中(30)</button>
+            </div>
+
+            <button type="button" onclick="restartCurrentQuiz()" class="px-2.5 py-1.5 rounded-xl bg-olive-700 hover:bg-olive-600 text-gold-400 border border-olive-500 font-bold text-xs cursor-pointer" title="重新抽題">
+              ↻ 重新洗牌抽題
             </button>
           </div>
         </div>
       </div>
 
-      <!-- 作答進度條 -->
-      <div class="w-full bg-olive-950 h-1.5 rounded-full overflow-hidden border border-olive-700/70">
+      <!-- 作答進度條（永遠保留在最底緣，不佔高度） -->
+      <div class="w-full bg-olive-950 h-1 rounded-full overflow-hidden border border-olive-700/70 mt-2">
         <div id="progress-bar" class="bg-gradient-to-r from-olive-500 via-gold-500 to-gold-400 h-full transition-all duration-300" style="width: 0%"></div>
       </div>
     </div>
   </header>
 
   <!-- 主內容區塊 -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-5 space-y-5">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-4 space-y-4">
 
     <!-- 交卷／結算成績儀表板 -->
     <section id="result-dashboard" class="hidden rounded-2xl bg-olive-900 text-white border-2 border-gold-500 p-5 sm:p-6 shadow-xl">
@@ -228,16 +253,17 @@
       </div>
     </section>
 
-    <!-- 快速題號導覽格 -->
-    <section class="rounded-2xl bg-white border border-sand-300 p-4 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-        <div class="flex items-center gap-2">
+    <!-- 快速題號導覽格（也支援收合，節省空間） -->
+    <section class="rounded-2xl bg-white border border-sand-300 p-3.5 shadow-sm">
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" onclick="toggleNavGrid()" class="flex items-center gap-2 text-left cursor-pointer">
           <span class="w-2 h-4 rounded-full bg-olive-800"></span>
-          <h2 class="text-xs sm:text-sm font-black text-olive-900">快速題號導覽（點擊跳轉）</h2>
-        </div>
-        <div id="nav-legend" class="flex items-center gap-3 text-xs text-gray-600"></div>
+          <h2 class="text-xs sm:text-sm font-black text-olive-900">快速題號導覽</h2>
+          <span id="nav-grid-toggle-label" class="text-[11px] font-bold text-olive-700 bg-sand-100 px-2 py-0.5 rounded border border-sand-300">▲ 收合</span>
+        </button>
+        <div id="nav-legend" class="flex items-center gap-2.5 text-xs text-gray-600"></div>
       </div>
-      <div id="nav-grid" class="grid grid-cols-6 sm:grid-cols-10 gap-1.5 max-h-48 overflow-y-auto pr-1"></div>
+      <div id="nav-grid" class="grid grid-cols-6 sm:grid-cols-10 gap-1.5 max-h-44 overflow-y-auto pr-1 mt-2.5"></div>
     </section>
 
     <!-- 試題列表容器 -->
@@ -276,7 +302,6 @@
         <button type="button" onclick="closeHistoryModal()" class="text-gray-500 hover:text-gray-900 p-1.5 rounded-lg cursor-pointer">✕</button>
       </div>
 
-      <!-- 總覽數據卡片 -->
       <div class="grid grid-cols-3 gap-2.5 shrink-0">
         <div class="rounded-xl bg-sand-100 border border-sand-300 p-3 text-center">
           <div class="text-xs text-gray-600 font-bold">累計測驗次數</div>
@@ -292,7 +317,6 @@
         </div>
       </div>
 
-      <!-- 高頻錯題加權清單 -->
       <div class="rounded-xl bg-rose-50/70 border border-rose-200 p-3.5 space-y-2 shrink-0">
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-black text-rose-900">🔥 高頻錯題排行（抽考時優先出現）</span>
@@ -303,10 +327,8 @@
         <div id="weak-questions-list" class="text-xs text-gray-700 max-h-28 overflow-y-auto space-y-1"></div>
       </div>
 
-      <!-- 歷史測驗紀錄列表 -->
       <div class="flex-1 overflow-y-auto space-y-2.5 pr-1 min-h-[140px]" id="history-records-container"></div>
 
-      <!-- 底部操作 -->
       <div class="pt-3 border-t border-sand-200 flex items-center justify-between gap-2 shrink-0">
         <button type="button" onclick="confirmClearHistory()" class="px-3 py-2 rounded-xl bg-sand-200 hover:bg-rose-100 text-gray-700 hover:text-rose-700 font-bold text-xs transition cursor-pointer">
           清除全部紀錄與權重
@@ -367,7 +389,6 @@
   <script>
     /**
      * 完整 61 題「軍事美語」雙語註解題庫
-     * category: 'vocab' (一、字彙 31 題) | 'trans' (二、英翻中 30 題)
      */
     const ENGLISH_BANK = [
       // 一、字彙（31 題）
@@ -1046,17 +1067,17 @@
       }
     ];
 
-    // LocalStorage 儲存鍵名
     const STORAGE_HISTORY_KEY = 'army_english_quiz_history_v1';
     const STORAGE_WEIGHTS_KEY = 'army_english_wrong_weights_v1';
 
-    // 應用程式全域狀態（預設為模擬考模式：送出考卷後再統一評斷對錯）
     const state = {
       targetCount: 20,
-      categoryFilter: 'all', // 'all' | 'vocab' | 'trans'
+      categoryFilter: 'all',
       showBilingual: true,
-      instantMode: false, // false: 模擬考模式（交卷後批改） | true: 即時練習模式
-      speechRate: 1.0, // 1.0 | 0.8
+      instantMode: false,
+      speechRate: 1.0,
+      headerExpanded: false, // 預設收合，釋放手機版閱讀空間
+      navGridExpanded: true,
       currentQuestions: [],
       userAnswers: {},
       isSubmitted: false,
@@ -1066,6 +1087,46 @@
       lastResultSummary: null,
       isRetryWrongMode: false
     };
+
+    /**
+     * 切換頂部設定面板（縮小／展開）
+     */
+    function toggleHeaderPanel(forceState) {
+      if (typeof forceState === 'boolean') {
+        state.headerExpanded = forceState;
+      } else {
+        state.headerExpanded = !state.headerExpanded;
+      }
+      const panel = document.getElementById('header-collapsible-panel');
+      const btn = document.getElementById('btn-toggle-header');
+      const label = document.getElementById('toggle-header-text');
+
+      if (state.headerExpanded) {
+        panel.classList.remove('hidden');
+        label.textContent = '▲ 收合選單';
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        panel.classList.add('hidden');
+        label.textContent = '▼ 展開選單';
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    /**
+     * 切換快速題號導覽格（縮小／展開）
+     */
+    function toggleNavGrid() {
+      state.navGridExpanded = !state.navGridExpanded;
+      const grid = document.getElementById('nav-grid');
+      const label = document.getElementById('nav-grid-toggle-label');
+      if (state.navGridExpanded) {
+        grid.classList.remove('hidden');
+        label.textContent = '▲ 收合';
+      } else {
+        grid.classList.add('hidden');
+        label.textContent = '▼ 展開';
+      }
+    }
 
     /**
      * 美式英語語音朗讀核心（Web Speech API）
@@ -1080,10 +1141,8 @@
         return;
       }
 
-      // 停止前一段正在朗讀的語音
       window.speechSynthesis.cancel();
 
-      // 清理填空底線並移除括號內中文註解
       let cleanText = String(rawText || '')
         .replace(/（[^）]*）/g, '')
         .replace(/\([^)]*\)/g, '')
@@ -1097,7 +1156,6 @@
       utterance.rate = state.speechRate;
       utterance.pitch = 1.0;
 
-      // 優先挑選美式英語自然語音
       const voices = window.speechSynthesis.getVoices();
       if (voices && voices.length > 0) {
         const enUsVoice =
@@ -1110,14 +1168,11 @@
       window.speechSynthesis.speak(utterance);
     }
 
-    /**
-     * 切換語音朗讀速度（1.0x / 0.8x）
-     */
     function toggleSpeechRate() {
       state.speechRate = state.speechRate === 1.0 ? 0.8 : 1.0;
       const btn = document.getElementById('btn-speech-rate');
       if (btn) {
-        btn.innerHTML = '<span>🔊 語速：' + state.speechRate.toFixed(1) + 'x</span>';
+        btn.innerHTML = '<span>🔊 ' + state.speechRate.toFixed(1) + 'x</span>';
       }
       showToast('英語語音朗讀速度已切換為 ' + state.speechRate.toFixed(1) + 'x');
     }
@@ -1171,9 +1226,6 @@
       }
     }
 
-    /**
-     * 錯題加權無放回抽樣演算法
-     */
     function weightedSampleQuestions(pool, count) {
       const weightsMap = getWrongWeights();
       const remaining = pool.slice();
@@ -1307,8 +1359,8 @@
       document.getElementById('submit-section').classList.remove('hidden');
 
       document.getElementById('nav-legend').innerHTML =
-        '<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-sand-100 border border-sand-300 inline-block"></span>未作答</span>' +
-        '<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-olive-800 border border-gold-500 inline-block"></span>已作答</span>';
+        '<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-sand-100 border border-sand-300 inline-block"></span>未答</span>' +
+        '<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-olive-800 border border-gold-500 inline-block"></span>已答</span>';
 
       updateProgressUI();
       renderNavGrid();
@@ -1322,6 +1374,7 @@
       const customInput = document.getElementById('custom-count-input');
       if (customInput) customInput.value = '';
       initQuiz();
+      toggleHeaderPanel(false); // 選完題數自動收合選單，騰出閱讀空間
     }
 
     function startCustomCountQuiz() {
@@ -1347,6 +1400,7 @@
 
       state.targetCount = clamped;
       initQuiz();
+      toggleHeaderPanel(false); // 抽題完成自動收合選單
     }
 
     function setCategoryFilter(cat) {
@@ -1356,6 +1410,7 @@
 
     function restartCurrentQuiz() {
       initQuiz();
+      toggleHeaderPanel(false);
       showToast('已重新進行錯題加權洗牌出題！');
     }
 
@@ -1369,20 +1424,30 @@
     function toggleExamMode() {
       state.instantMode = !state.instantMode;
       const badge = document.getElementById('practice-mode-badge');
+      const desktopBadge = document.getElementById('practice-mode-badge-desktop');
       const btn = document.getElementById('btn-exam-mode');
       const submitBtnText = document.getElementById('submit-btn-text');
       if (state.instantMode) {
         badge.textContent = '即時練習模式';
         badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-600/30 text-emerald-300 border border-emerald-500/40';
+        if (desktopBadge) {
+          desktopBadge.textContent = '即時練習模式';
+          desktopBadge.className = 'text-[10px] font-bold px-1.5 py-0.2 rounded bg-emerald-600/30 text-emerald-300 border border-emerald-500/40';
+        }
         btn.innerHTML = '<span>⇄ 切換模擬考</span>';
         submitBtnText.textContent = '結算成績並儲存戰績';
       } else {
         badge.textContent = '模擬考模式（交卷批改）';
         badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/30 text-amber-300 border border-amber-400/40';
+        if (desktopBadge) {
+          desktopBadge.textContent = '模擬考模式';
+          desktopBadge.className = 'text-[10px] font-bold px-1.5 py-0.2 rounded bg-amber-500/30 text-amber-300 border border-amber-400/40';
+        }
         btn.innerHTML = '<span>⇄ 切換即時練習</span>';
         submitBtnText.textContent = '交卷並核對成績';
       }
       initQuiz();
+      toggleHeaderPanel(false);
     }
 
     function updateProgressUI() {
@@ -1442,7 +1507,8 @@
       }
       const el = document.getElementById('question-card-' + index);
       if (el) {
-        const y = el.getBoundingClientRect().top + window.pageYOffset - 125;
+        const headerHeight = document.getElementById('main-header').offsetHeight || 60;
+        const y = el.getBoundingClientRect().top + window.pageYOffset - headerHeight - 12;
         window.scrollTo({ top: y, behavior: 'smooth' });
       }
     }
@@ -1514,7 +1580,6 @@
 
         const optionsHtml = Object.keys(q.options).map(function (key) {
           const optHtml = formatOptionText(q.options[key], state.showBilingual);
-          // 字彙題選項為英文，附帶單字／片語發音按鈕
           const optSpeakBtnHtml = q.category === 'vocab'
             ? '<button type="button" onclick="speakEnglish(ENGLISH_BANK.find(x => x.id === ' + q.id + ').options[\'' + key + '\'], event)" class="px-2 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 font-bold text-[11px] shrink-0 transition cursor-pointer" title="朗讀此選項英文發音">🔊 發音</button>'
             : '';
@@ -1846,6 +1911,7 @@
         return rec.wrongIds.indexOf(q.id) !== -1;
       });
       closeHistoryModal();
+      toggleHeaderPanel(false);
       if (pool.length > 0) {
         initQuiz(pool);
         showToast('已載入該次測驗的 ' + pool.length + ' 道錯題進行集訓！');
@@ -1862,6 +1928,7 @@
         return weakIds.indexOf(q.id) !== -1;
       });
       closeHistoryModal();
+      toggleHeaderPanel(false);
       if (pool.length > 0) {
         initQuiz(pool);
         showToast('已啟動全題庫累計錯題集訓（共 ' + pool.length + ' 題）！');
@@ -1979,7 +2046,6 @@
       else btn.classList.add('hidden');
     });
 
-    // 預載瀏覽器語音清單
     if ('speechSynthesis' in window) {
       window.speechSynthesis.getVoices();
       window.speechSynthesis.onvoiceschanged = function () {
@@ -1993,4 +2059,4 @@
     };
   </script>
 </body>
-</html>
+  </html>
