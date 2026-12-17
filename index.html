@@ -1704,19 +1704,47 @@
       return `${m}:${s}`;
     }
 
+    let speakQueueTimer = null;
+
     function speakText(text) {
       if (!("speechSynthesis" in window)) {
         showToast("此瀏覽器不支援語音朗讀功能");
         return;
       }
       window.speechSynthesis.cancel();
-      const clean = text.replace(/________/g, "blank").replace(/[「」()]/g, " ").trim();
-      if (!clean || clean === "空白") return;
-      const utter = new SpeechSynthesisUtterance(clean);
-      utter.rate = state.speechRate;
-      const hasEn = /[A-Za-z]/.test(clean);
-      utter.lang = hasEn ? "en-US" : "zh-TW";
-      window.speechSynthesis.speak(utter);
+      clearTimeout(speakQueueTimer);
+
+      // Split by blank underscores (3 or more underscores) to insert a 1-second pause
+      const parts = text.split(/_{3,}/).map(s => s.replace(/[「」()]/g, " ").trim());
+      const nonEmptyParts = parts.filter(s => s && s !== "空白");
+      if (!nonEmptyParts.length) return;
+
+      let idx = 0;
+      const playNext = () => {
+        if (idx >= parts.length) return;
+        const segment = parts[idx++];
+        if (!segment || segment === "空白") {
+          // Blank at start or consecutive blanks: pause 1 second
+          speakQueueTimer = setTimeout(playNext, 1000);
+          return;
+        }
+        const utter = new SpeechSynthesisUtterance(segment);
+        utter.rate = state.speechRate;
+        utter.lang = /[A-Za-z]/.test(segment) ? "en-US" : "zh-TW";
+        utter.onend = () => {
+          if (idx < parts.length) {
+            speakQueueTimer = setTimeout(playNext, 1000);
+          }
+        };
+        utter.onerror = () => {
+          if (idx < parts.length) {
+            speakQueueTimer = setTimeout(playNext, 1000);
+          }
+        };
+        window.speechSynthesis.speak(utter);
+      };
+
+      playNext();
     }
 
     function saveStorage() {
