@@ -1859,28 +1859,33 @@
       window.speechSynthesis.cancel();
       clearTimeout(speakQueueTimer);
 
-      const parts = text.split(/_{3,}/).map(s => s.replace(/[「」()]/g, " ").trim());
-      const nonEmptyParts = parts.filter(s => s && s !== "空白");
-      if (!nonEmptyParts.length) return;
+      const parts = text
+        .split(/_{3,}/)
+        .map(s => s.replace(/[「」()]/g, " ").replace(/^[.\s。]+|[.\s。]+$/g, "").trim());
+
+      const hasSpeakable = parts.some(s => s && s !== "空白" && /[A-Za-z0-9\u4e00-\u9fa5]/.test(s));
+      if (!hasSpeakable) return;
 
       let idx = 0;
       const playNext = () => {
         if (idx >= parts.length) return;
         const segment = parts[idx++];
-        if (!segment || segment === "空白") {
-          speakQueueTimer = setTimeout(playNext, 1000);
+        if (!segment || segment === "空白" || !/[A-Za-z0-9\u4e00-\u9fa5]/.test(segment)) {
+          if (parts.slice(idx).some(s => s && s !== "空白" && /[A-Za-z0-9\u4e00-\u9fa5]/.test(s))) {
+            speakQueueTimer = setTimeout(playNext, 1000);
+          }
           return;
         }
         const utter = new SpeechSynthesisUtterance(segment);
         utter.rate = state.speechRate;
         utter.lang = /[A-Za-z]/.test(segment) ? "en-US" : "zh-TW";
         utter.onend = () => {
-          if (idx < parts.length) {
+          if (parts.slice(idx).some(s => s && s !== "空白" && /[A-Za-z0-9\u4e00-\u9fa5]/.test(s))) {
             speakQueueTimer = setTimeout(playNext, 1000);
           }
         };
         utter.onerror = () => {
-          if (idx < parts.length) {
+          if (parts.slice(idx).some(s => s && s !== "空白" && /[A-Za-z0-9\u4e00-\u9fa5]/.test(s))) {
             speakQueueTimer = setTimeout(playNext, 1000);
           }
         };
