@@ -736,6 +736,11 @@
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
     }
 
+    .modal.modal-lg {
+      max-width: 820px;
+      max-height: 88vh;
+    }
+
     .modal-head {
       background: var(--bg-dark);
       color: var(--gold-soft);
@@ -764,6 +769,123 @@
       align-items: center;
       gap: 10px;
       font-size: 0.88rem;
+    }
+
+    /* Bank Overview Styles */
+    .bank-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 16px;
+      background: #f2efe2;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .bank-search {
+      flex: 1;
+      min-width: 180px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid #c9c5b6;
+      background: #fff;
+      font-size: 0.88rem;
+      color: var(--text-dark);
+      outline: none;
+    }
+
+    .bank-search:focus {
+      border-color: var(--gold-dark);
+    }
+
+    .bank-filter-btn {
+      border: 1px solid #c9c5b6;
+      background: #fff;
+      color: var(--text-dark);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bank-filter-btn.active {
+      background: var(--bg-panel);
+      color: var(--gold-soft);
+      border-color: var(--bg-panel);
+    }
+
+    .bank-item {
+      border: 1px solid var(--card-border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bank-item.is-wrong {
+      border-color: #f87171;
+      background: #fff9f9;
+    }
+
+    .bank-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bank-stem {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #171c16;
+    }
+
+    .bank-zh {
+      font-size: 0.86rem;
+      color: #4b5246;
+      background: #f6f4ec;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .bank-opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .bank-opt {
+      font-size: 0.86rem;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: #f7f5ee;
+      border: 1px solid #e2dfd2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .bank-opt.is-ans {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+      font-weight: 700;
+    }
+
+    .bank-ans-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--correct-bg);
+      color: var(--correct-text);
     }
 
     .toast {
@@ -829,6 +951,7 @@
         <div class="chip-row">
           <button class="chip" id="bilingualBtn">雙語對照：開</button>
           <button class="chip" id="switchModeBtn">⇄ 切換即時練習</button>
+          <button class="chip" id="bankOverviewBtn">📚 題庫總覽</button>
           <button class="chip" id="historyBtn">📊 測驗紀錄 <span class="badge-num" id="historyCount">0</span></button>
           <button class="chip gold" id="shareBtn">分享同袍</button>
         </div>
@@ -921,6 +1044,25 @@
         </div>
         <div id="historyList" style="display:flex;flex-direction:column;gap:8px;"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- Question Bank Overview Modal -->
+  <div class="modal-backdrop" id="bankModal">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <span id="bankModalTitle">📚 題庫總覽（共 61 題）</span>
+        <button class="btn-header" id="closeBankBtn">關閉</button>
+      </div>
+      <div class="bank-toolbar">
+        <input type="text" class="bank-search" id="bankSearchInput" placeholder="搜尋題目、中文、縮寫或選項..." />
+        <button class="bank-filter-btn active" data-bcat="all">全部(61)</button>
+        <button class="bank-filter-btn" data-bcat="vocab">字彙(31)</button>
+        <button class="bank-filter-btn" data-bcat="trans">英翻中(30)</button>
+        <button class="bank-filter-btn" data-bcat="wrong" id="bankWrongFilterBtn">錯題(0)</button>
+        <button class="bank-filter-btn active" id="bankShowAnsBtn">顯示答案：開</button>
+      </div>
+      <div class="modal-body" id="bankList"></div>
     </div>
   </div>
 
@@ -1684,7 +1826,10 @@
       timerHandle: null,
       speechRate: 1.0,
       wrongWeights: JSON.parse(localStorage.getItem(LS_WRONG) || "{}"),
-      history: JSON.parse(localStorage.getItem(LS_HISTORY) || "[]")
+      history: JSON.parse(localStorage.getItem(LS_HISTORY) || "[]"),
+      bankCat: "all",
+      bankQuery: "",
+      bankShowAns: true
     };
 
     const RATES = [0.8, 1.0, 1.2, 1.5];
@@ -1714,7 +1859,6 @@
       window.speechSynthesis.cancel();
       clearTimeout(speakQueueTimer);
 
-      // Split by blank underscores (3 or more underscores) to insert a 1-second pause
       const parts = text.split(/_{3,}/).map(s => s.replace(/[「」()]/g, " ").trim());
       const nonEmptyParts = parts.filter(s => s && s !== "空白");
       if (!nonEmptyParts.length) return;
@@ -1724,7 +1868,6 @@
         if (idx >= parts.length) return;
         const segment = parts[idx++];
         if (!segment || segment === "空白") {
-          // Blank at start or consecutive blanks: pause 1 second
           speakQueueTimer = setTimeout(playNext, 1000);
           return;
         }
@@ -1757,6 +1900,8 @@
       document.getElementById("weightedChip").textContent = `錯題加權中 (${wrongCount}題)`;
       document.getElementById("historyCount").textContent = state.history.length;
       document.getElementById("wrongSummaryText").textContent = `目前錯題庫：${wrongCount} 題`;
+      const bwf = document.getElementById("bankWrongFilterBtn");
+      if (bwf) bwf.textContent = `錯題(${wrongCount})`;
     }
 
     function getPool() {
@@ -1971,6 +2116,81 @@
       updateWrongUI();
     }
 
+    function renderBankOverview() {
+      const wrap = document.getElementById("bankList");
+      const query = state.bankQuery.trim().toLowerCase();
+
+      const filtered = QUESTION_BANK.filter(q => {
+        if (state.bankCat === "vocab" && q.category !== "vocab") return false;
+        if (state.bankCat === "trans" && q.category !== "trans") return false;
+        if (state.bankCat === "wrong" && !state.wrongWeights[q.id]) return false;
+        if (!query) return true;
+        const optText = q.options.map(o => `${o.key} ${o.en} ${o.zh}`).join(" ");
+        return `${q.label} ${q.q} ${q.zh} ${optText}`.toLowerCase().includes(query);
+      });
+
+      document.getElementById("bankModalTitle").textContent =
+        `📚 題庫總覽（符合 ${filtered.length} / ${QUESTION_BANK.length} 題）`;
+
+      wrap.innerHTML = "";
+      if (!filtered.length) {
+        wrap.innerHTML = `<div style="color:#6b7280;font-size:0.9rem;text-align:center;padding:24px 0;">找不到符合條件的題目</div>`;
+        return;
+      }
+
+      filtered.forEach(q => {
+        const isWrong = !!state.wrongWeights[q.id];
+        const div = document.createElement("div");
+        div.className = `bank-item${isWrong ? " is-wrong" : ""}`;
+
+        const optsHtml = q.options.map(o => {
+          const isAns = state.bankShowAns && o.key === q.ans;
+          const zhStr = o.zh ? `（${o.zh}）` : "";
+          const optSpeak = q.category === "vocab"
+            ? `<button type="button" class="opt-speak" data-opt-speak="${o.en.replace(/"/g, '&quot;')}">🔊</button>`
+            : "";
+          return `
+            <div class="bank-opt${isAns ? " is-ans" : ""}">
+              <span><strong>${o.key}.</strong> ${o.en}${zhStr}</span>
+              ${optSpeak}
+            </div>
+          `;
+        }).join("");
+
+        const wrongBadge = isWrong
+          ? `<span class="q-status-badge wrong">錯題 ×${state.wrongWeights[q.id]}</span>`
+          : "";
+        const ansTag = state.bankShowAns
+          ? `<span class="bank-ans-tag">正解：${q.ans}</span>`
+          : "";
+
+        div.innerHTML = `
+          <div class="bank-item-head">
+            <div class="q-meta-left">
+              <span class="q-source-badge">${q.label}</span>
+              ${wrongBadge}
+              ${ansTag}
+            </div>
+            <button type="button" class="opt-speak" data-q-speak="${q.q.replace(/"/g, '&quot;')}">🔊 朗讀</button>
+          </div>
+          <div class="bank-stem">${q.q}</div>
+          <div class="bank-zh">${q.zh}</div>
+          <div class="bank-opts">${optsHtml}</div>
+        `;
+
+        div.querySelector("[data-q-speak]").addEventListener("click", (e) => {
+          speakText(e.currentTarget.getAttribute("data-q-speak"));
+        });
+        div.querySelectorAll("[data-opt-speak]").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            speakText(e.currentTarget.getAttribute("data-opt-speak"));
+          });
+        });
+
+        wrap.appendChild(div);
+      });
+    }
+
     function submitExam() {
       if (state.submitted) return;
       state.submitted = true;
@@ -2172,6 +2392,7 @@
       showToast(`已載入 ${wrongList.length} 題錯題`);
     });
 
+    // History Modal
     document.getElementById("historyBtn").addEventListener("click", () => {
       renderHistoryModal();
       document.getElementById("historyModal").classList.add("open");
@@ -2201,6 +2422,45 @@
       showToast("已清空測驗紀錄");
     });
 
+    // Bank Overview Modal
+    document.getElementById("bankOverviewBtn").addEventListener("click", () => {
+      updateWrongUI();
+      renderBankOverview();
+      document.getElementById("bankModal").classList.add("open");
+    });
+
+    document.getElementById("closeBankBtn").addEventListener("click", () => {
+      document.getElementById("bankModal").classList.remove("open");
+    });
+
+    document.getElementById("bankSearchInput").addEventListener("input", (e) => {
+      state.bankQuery = e.target.value;
+      renderBankOverview();
+    });
+
+    document.querySelectorAll("[data-bcat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-bcat]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.bankCat = btn.getAttribute("data-bcat");
+        renderBankOverview();
+      });
+    });
+
+    document.getElementById("bankShowAnsBtn").addEventListener("click", (e) => {
+      state.bankShowAns = !state.bankShowAns;
+      e.currentTarget.classList.toggle("active", state.bankShowAns);
+      e.currentTarget.textContent = `顯示答案：${state.bankShowAns ? "開" : "關"}`;
+      renderBankOverview();
+    });
+
+    // Close modals when clicking backdrop
+    document.querySelectorAll(".modal-backdrop").forEach(bd => {
+      bd.addEventListener("click", (e) => {
+        if (e.target === bd) bd.classList.remove("open");
+      });
+    });
+
     document.getElementById("shareBtn").addEventListener("click", async () => {
       const text = "陸軍教育訓練暨準則發展指揮部｜軍事美語刷題系統（字彙 31 題 + 英翻中 30 題，共 61 題）";
       if (navigator.share) {
@@ -2221,4 +2481,4 @@
     buildQuiz();
   </script>
 </body>
-  </html>
+</html>
