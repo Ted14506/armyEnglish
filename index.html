@@ -2236,10 +2236,19 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    const PERFECT_SCORE_AUDIO_DATA = "";
+    // 滿分音效：請將 Screen_Recording_20261217_225835_Chrome_2.mp3 與本 html 放在同一個資料夾
+    const perfectAudio = new Audio("Screen_Recording_20261217_225835_Chrome_2.mp3");
+    perfectAudio.preload = "auto";
 
     function playPerfectScoreSound() {
-      playFallbackFanfare();
+      perfectAudio.currentTime = 0;
+      const playPromise = perfectAudio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // 若找不到檔案或瀏覽器阻擋自動播放，自動改用內建合成音效
+          playFallbackFanfare();
+        });
+      }
     }
 
     function playFallbackFanfare() {
